@@ -4804,7 +4804,7 @@ export default function App() {
   return (
     <div 
       data-theme={isDarkMode ? 'dark' : 'light'}
-      className="min-h-screen flex bg-[var(--bg-app)] text-[var(--text-main)] font-sans transition-colors duration-200 overflow-x-hidden selection:bg-amber-500 selection:text-slate-950"
+      className={`min-h-screen flex bg-[var(--bg-app)] text-[var(--text-main)] font-sans transition-colors duration-200 overflow-x-hidden selection:bg-amber-500 selection:text-slate-950 ${patioGlass ? 'wz-app-glass' : ''}`}
     >
       {/* Barra lateral izquierda colapsable (Sidebar) */}
       <Sidebar
@@ -4827,6 +4827,7 @@ export default function App() {
         onToggleTheme={toggleDarkMode}
         contrastLevel={contrastLevel}
         onSelectContrastLevel={handleSelectContrastLevel}
+        glass={patioGlass}
       />
 
       {/* Columna Principal de Trabajo (TopNavbar + Espacio Centrado Amplio) */}

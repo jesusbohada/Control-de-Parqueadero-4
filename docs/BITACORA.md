@@ -51,6 +51,7 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 | #20 | 2026-11-27 | Rediseño de **Usuarios y permisos** (`UsersManagementModal`): lista de usuarios, perfiles, matriz de permisos por perfil, formulario de alta/edición, modales y casillas de permisos/visibilidad, solo estilos |
 | #21 | 2026-11-27 | Rediseño de **Configuración**: Tarifas (`RatesSettingsModal`), Medios de pago (`PaymentMethodsSettings`, QR con fondo blanco), Categorías de vehículo, Convenios comerciales y Conceptos de gasto, solo estilos |
 | #22 | 2026-11-27 | Rediseño de **Gestión de plazas**, **Impresoras** (ticket de prueba imprimible intacto) y **Modo de trabajo**, solo estilos |
+| #23 | 2026-12-01 | **Barra lateral vidriosa**: con Cristal activado, la barra lateral es de vidrio (translúcida con desenfoque) y el fondo de la app lleva color suave; con fallback sólido sin `backdrop-filter` o con transparencia reducida |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 

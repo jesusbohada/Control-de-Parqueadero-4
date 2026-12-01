@@ -63,6 +63,8 @@ interface SidebarProps {
   isDarkMode?: boolean;
   contrastLevel?: ContrastLevel;
   onSelectContrastLevel?: (level: ContrastLevel) => void;
+  /** Efecto cristal (mismo ajuste por usuario que el patio). */
+  glass?: boolean;
 }
 
 interface NavItem {
@@ -94,7 +96,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onToggleTheme,
   isDarkMode,
   contrastLevel = 'medium',
-  onSelectContrastLevel
+  onSelectContrastLevel,
+  glass = false,
 }) => {
   const navSections: { title: string; items: NavItem[] }[] = [
     {
@@ -340,7 +343,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <aside 
-      className={`uupm-sidebar relative z-30 shrink-0 flex flex-col h-screen sticky top-0 transition-all duration-300 select-none overflow-hidden ${
+      className={`uupm-sidebar ${glass ? 'wz-sidebar-glass' : ''} relative z-30 shrink-0 flex flex-col h-screen sticky top-0 transition-all duration-300 select-none overflow-hidden ${
         isCollapsed ? 'w-[72px]' : 'w-[260px]'
       }`}
     >
