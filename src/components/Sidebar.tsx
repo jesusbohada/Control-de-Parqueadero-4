@@ -15,6 +15,7 @@ import {
   Users, 
   UserCheck,
   Package,
+  ShoppingCart,
   Database, 
   Sparkles, 
   LogOut, 
@@ -129,6 +130,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
           shortLabel: 'Abonados',
           icon: UserCheck,
           requiredPermission: (currentUser.permissions.canViewSubscribers ?? (currentUser.role === 'master' || currentUser.role === 'supervisor')) && (currentUser.permissions.uiVisibility?.showSubscribersModule !== false),
+        },
+        {
+          id: 'pos_sale',
+          category: 'operations',
+          label: 'Vender (Tienda)',
+          shortLabel: 'Vender',
+          icon: ShoppingCart,
+          requiredPermission: currentUser.role === 'master' || Boolean(currentUser.permissions.canSellProducts),
         },
         {
           id: 'pos_products',

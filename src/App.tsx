@@ -124,6 +124,7 @@ import { SpotsManagementModal } from './components/SpotsManagementModal';
 import { GlobalErrorBoundary } from './components/GlobalErrorBoundary';
 import { SubscribersModal } from './components/SubscribersModal';
 import { ProductsCatalogModal } from './components/pos/ProductsCatalogModal';
+import { PosSaleModal, PosSaleResult } from './components/pos/PosSaleModal';
 import { CentralHubModal } from './components/CentralHubModal';
 import { BranchSyncModal } from './components/BranchSyncModal';
 import { SoftwareUpdaterModal } from './components/SoftwareUpdaterModal';
@@ -3042,6 +3043,7 @@ export default function App() {
       mensualidades: { view: 'subscribers', category: 'operations' },
       productos: { view: 'pos_products', category: 'operations' },
       tienda: { view: 'pos_products', category: 'operations' },
+      vender: { view: 'pos_sale', category: 'operations' },
     };
 
     if (requested && viewCategoryMap[requested]) {
@@ -3103,6 +3105,7 @@ export default function App() {
       case 'database': return 'Base de Datos';
       case 'subscribers': return 'Abonados / Mensualidades';
       case 'pos_products': return 'Productos (Tienda)';
+      case 'pos_sale': return 'Vender (Tienda)';
       case 'agreements': return 'Convenios Comerciales';
       default: return 'Espacio de Trabajo';
     }
@@ -3116,6 +3119,7 @@ export default function App() {
       case 'anpr_camera':
       case 'subscribers':
       case 'pos_products':
+      case 'pos_sale':
         return 'operations';
       case 'cash':
       case 'cash_history':
@@ -3287,6 +3291,11 @@ export default function App() {
           return { allowed: false, name: 'Abonados y Mensualidades' };
         }
         break;
+      case 'pos_sale':
+        if (!perms.canSellProducts) {
+          return { allowed: false, name: 'Vender (Tienda)' };
+        }
+        break;
       case 'pos_products':
         if (!perms.canManageProducts) {
           return { allowed: false, name: 'Productos (Tienda)' };
@@ -3437,6 +3446,7 @@ export default function App() {
         printer_config: 'config',
         subscribers: 'operations',
         pos_products: 'operations',
+        pos_sale: 'operations',
       };
       setActiveCategory(catMap[newView] || 'operations');
     }
@@ -4202,6 +4212,41 @@ export default function App() {
       `Caja (${type}): $${amount} - ${description}${attachmentName ? ` [Comprobante adjunto: ${attachmentName}]` : ''}`,
       currentShift.operatorName
     ).catch(console.error);
+    playSound('cash', soundEnabled);
+  };
+
+  // --- POS de tienda: cada venta suma al turno como ingresos (uno por medio de pago; el efectivo neto de vueltas) ---
+  const handlePosSaleRegistered = (sale: PosSaleResult) => {
+    const now = new Date().toISOString();
+    const byMethod = new Map<string, { amount: number; refs: string[] }>();
+    for (const p of sale.payments) {
+      const cur = byMethod.get(p.method) || { amount: 0, refs: [] };
+      cur.amount += p.amount;
+      if (p.reference) cur.refs.push(p.reference);
+      byMethod.set(p.method, cur);
+    }
+    if (sale.change > 0 && byMethod.has('cash')) byMethod.get('cash')!.amount -= sale.change;
+    const movements: CashMovement[] = [...byMethod.entries()]
+      .filter(([, v]) => v.amount > 0)
+      .map(([method, v], i) => ({
+        id: `mov-pos-${sale.saleNumber}-${i}`,
+        timestamp: now,
+        type: 'income' as const,
+        amount: Math.round(v.amount * 100) / 100,
+        description: `Venta tienda #${sale.saleNumber}`,
+        operator: currentUser?.name || currentShift.operatorName || 'Cajero',
+        conceptId: 'pos-sale',
+        conceptName: 'Venta tienda',
+        voucherNumber: String(sale.saleNumber),
+        paymentMethod: method,
+        paymentReference: v.refs.join(', ') || undefined,
+      }));
+    if (!movements.length) return;
+    setCurrentShift(prev => {
+      const updated: CashShift = { ...prev, cashMovements: [...movements, ...prev.cashMovements] };
+      dbSaveCashShift(updated).catch(console.error);
+      return updated;
+    });
     playSound('cash', soundEnabled);
   };
 
@@ -5540,6 +5585,17 @@ export default function App() {
           onDelete={handleDeletePrinter}
           businessInfo={businessInfo}
           onUpdateBusinessInfo={handleSaveBusinessInfo}
+        />
+
+        {/* POS de tienda: venta de mostrador */}
+        <PosSaleModal
+          isOpen={activeView === 'pos_sale'}
+          onClose={() => handleSwitchView('operations', 'operations')}
+          shiftId={currentShift?.status === 'open' ? currentShift.id : null}
+          terminalId={terminalConfig.terminalId}
+          canDiscount={currentUser?.role === 'master' || Boolean(currentUser?.permissions?.canManageProducts)}
+          business={{ name: effectiveBusinessInfo.name, nit: effectiveBusinessInfo.nit, address: effectiveBusinessInfo.address, phone: effectiveBusinessInfo.phone }}
+          onSaleRegistered={handlePosSaleRegistered}
         />
 
         {/* POS de tienda: catálogo de productos */}

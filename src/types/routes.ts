@@ -24,6 +24,7 @@ export type ActiveWorkspaceView =
   | 'agent_skills'
   | 'subscribers'
   | 'pos_products'
+  | 'pos_sale'
   | 'agreements';
 
 export interface ProtectedRouteConfig {

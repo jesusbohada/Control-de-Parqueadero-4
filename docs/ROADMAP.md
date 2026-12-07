@@ -53,8 +53,7 @@ La app vende productos además de tickets. Diseño completo: [`superpowers/specs
 
 | # | Tarea | Depende de | Terminado cuando |
 |---|---|---|---|
-| 4.2 | **Venta de mostrador**: cálculo de totales e impuestos probado, venta transaccional, pantalla Vender, ticket térmico, turno y cierre | 4.1 | Turno de prueba con parqueo + tienda; el cierre cuadra al peso |
-| 4.3 | **Inventario**: libro de movimientos, kardex, ajustes, conteo físico, alertas de mínimo | 4.2 | Existencias = suma del libro (prueba); ajustes auditados |
+| 4.3 | **Inventario**: libro de movimientos (las ventas descuentan existencias en la misma transacción), kardex, ajustes, conteo físico, alertas de mínimo | — | Existencias = suma del libro (prueba); ajustes auditados |
 | 4.4 | **Compras y proveedores** con costo promedio ponderado | 4.3 | Prueba de costo promedio; márgenes correctos |
 | 4.5 | **DIAN y clientes**: documento equivalente POS electrónico / factura, devoluciones y notas crédito | 4.2 | Validado en simulador y en pruebas del proveedor. **Requisito para vender productos en operación real** |
 | 4.6 | **Multi-sede y reportes**: sync del catálogo, existencias por sede, traslados, reportes, asientos PUC | 4.3, 0.2 | El Central ve ventas y existencias de cada sede |
