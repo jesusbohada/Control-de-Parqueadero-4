@@ -372,17 +372,17 @@ export const LoginView: React.FC<LoginViewProps> = ({
         initial={{ opacity: 0, x: 40, scale: 0.96 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-[460px] lg:max-w-[490px] bg-slate-950/95 border-2 border-cyan-400/80 rounded-3xl p-7 sm:p-9 backdrop-blur-2xl shadow-[0_0_60px_rgba(6,182,212,0.45)] relative z-20 overflow-hidden"
+        className="w-full max-w-[460px] lg:max-w-[490px] wz-surface bg-slate-900 border border-white/10 rounded-[22px] p-7 sm:p-9 shadow-[0_1px_2px_rgba(15,23,42,.05),0_24px_48px_-28px_rgba(0,0,0,.8)] relative z-20 overflow-hidden"
       >
         {/* Línea Luminosa Superior Neón */}
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_15px_#22d3ee]" />
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent" />
 
         {/* Encabezado Holográfico */}
         <div className="mb-6 flex flex-col items-center text-center">
           {/* Logo Oficial Wolfzone con Resplandor */}
           <div className="relative mb-3.5 group cursor-pointer" onClick={handleMascotClick}>
-            <div className="absolute inset-0 bg-cyan-400/30 blur-md rounded-full" />
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-slate-900 to-slate-950 border border-cyan-400/70 p-1 shadow-2xl relative z-10 flex items-center justify-center overflow-hidden">
+            <div className="absolute inset-0 bg-blue-500/20 blur-md rounded-full" />
+            <div className="w-20 h-20 rounded-full bg-white border border-slate-200 p-1 shadow-md relative z-10 flex items-center justify-center overflow-hidden">
               <img
                 src="/assets/wolfzone_ticket_logo.png"
                 alt="Logo Oficial Farmanorte Wolfzone"
@@ -393,7 +393,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
 
           {/* Título Principal con Máximo Contraste y Blindaje Total */}
           <h1 
-            className="wolfzone-title text-2xl sm:text-[28px] font-black uppercase text-white tracking-wider font-sans drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]"
+            className="wolfzone-title font-display text-2xl sm:text-[28px] font-bold text-white"
             style={{ color: '#ffffff', WebkitTextFillColor: '#ffffff' }}
           >
             WOLFZONE PARKING
@@ -401,17 +401,17 @@ export const LoginView: React.FC<LoginViewProps> = ({
 
           {/* Badge de Estado y Sucursal (Estático, informativo, sin selector en login) */}
           <div className="flex flex-wrap items-center justify-center gap-2 mt-3 relative">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/90 border border-cyan-500/40 text-[11px] font-mono text-cyan-300 shadow-[0_0_10px_rgba(6,182,212,0.25)]">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 border border-slate-600 text-[13px] text-slate-200">
               {isServer ? (
-                <Server className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <Server className="w-3.5 h-3.5 text-blue-300 shrink-0" />
               ) : (
                 <Building2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               )}
               <span className="font-semibold">{stationLabel}</span>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-[10px] font-mono text-emerald-300">
-              <Radio className="w-3 h-3 text-emerald-400 animate-pulse" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
+              <Radio className="w-3 h-3 text-emerald-400 motion-safe:animate-pulse" />
               <span>TERMINAL EN LÍNEA</span>
             </div>
           </div>
@@ -424,9 +424,9 @@ export const LoginView: React.FC<LoginViewProps> = ({
               initial={{ opacity: 0, height: 0, y: -6 }}
               animate={{ opacity: 1, height: 'auto', y: 0 }}
               exit={{ opacity: 0, height: 0, y: -6 }}
-              className="mb-4 p-3 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs flex items-center gap-2.5 overflow-hidden shadow-[0_0_15px_rgba(244,63,94,0.35)]"
+              className="mb-4 px-3.5 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm flex items-center gap-2.5 overflow-hidden"
             >
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
               <span className="font-semibold">{error}</span>
             </motion.div>
           )}
@@ -436,11 +436,11 @@ export const LoginView: React.FC<LoginViewProps> = ({
         <form onSubmit={handleFormSubmit} className="space-y-4">
           {/* Campo de Usuario */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-cyan-300 uppercase tracking-wider font-mono">
+            <label className="block text-[13px] font-medium text-slate-300">
               Usuario
             </label>
             <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-cyan-400/60 group-focus-within:text-cyan-300 transition-colors">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-300 transition-colors">
                 <User className="w-4 h-4" />
               </div>
               <input
@@ -451,18 +451,18 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 disabled={isLoggingIn}
                 autoFocus
                 required
-                className="w-full bg-slate-900/90 border border-cyan-500/40 focus:border-cyan-300 rounded-xl pl-10 pr-4 py-3 text-sm text-cyan-100 placeholder-cyan-500/35 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 font-mono shadow-inner transition-all"
+                className="w-full min-h-[48px] bg-slate-800 border border-slate-600 focus:border-blue-500 rounded-xl pl-10 pr-4 text-base text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-500/25 transition-all"
               />
             </div>
           </div>
 
           {/* Campo de Contraseña */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-cyan-300 uppercase tracking-wider font-mono">
+            <label className="block text-[13px] font-medium text-slate-300">
               Contraseña
             </label>
             <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-cyan-400/60 group-focus-within:text-cyan-300 transition-colors">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-300 transition-colors">
                 <Lock className="w-4 h-4" />
               </div>
               <input
@@ -472,13 +472,13 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 placeholder="••••••••"
                 disabled={isLoggingIn}
                 required
-                className="w-full bg-slate-900/90 border border-cyan-500/40 focus:border-cyan-300 rounded-xl pl-10 pr-11 py-3 text-sm text-cyan-100 placeholder-cyan-500/35 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 font-mono shadow-inner transition-all"
+                className="w-full min-h-[48px] bg-slate-800 border border-slate-600 focus:border-blue-500 rounded-xl pl-10 pr-12 text-base text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-500/25 transition-all"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 tabIndex={-1}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-cyan-400/60 hover:text-cyan-200 transition-colors cursor-pointer"
+                className="absolute inset-y-0 right-0 w-12 justify-center flex items-center text-slate-400 hover:text-white transition-colors cursor-pointer"
                 aria-label={showPassword ? "Ocultar contraseña" : "Ver contraseña"}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -492,11 +492,11 @@ export const LoginView: React.FC<LoginViewProps> = ({
             whileTap={{ scale: 0.98 }}
             type="submit"
             disabled={isLoggingIn}
-            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-teal-300 to-cyan-400 hover:from-cyan-300 hover:to-teal-200 active:from-cyan-500 active:to-teal-400 disabled:opacity-50 text-slate-950 font-black text-sm tracking-wider uppercase shadow-[0_0_25px_rgba(6,182,212,0.85)] hover:shadow-[0_0_35px_rgba(34,211,238,1)] flex items-center justify-center gap-2 transition-all cursor-pointer mt-5 border border-cyan-100/90"
+            className="w-full min-h-[56px] px-4 rounded-2xl bg-gradient-to-b from-blue-600 to-blue-700 hover:-translate-y-0.5 disabled:opacity-50 text-white font-bold text-base shadow-[0_14px_28px_-14px_rgba(29,78,216,.9)] dark:from-blue-500 dark:to-blue-600 flex items-center justify-center gap-2 transition cursor-pointer mt-5"
           >
             {isLoggingIn ? (
               <>
-                <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 <span>Verificando acceso...</span>
               </>
             ) : (
@@ -509,12 +509,12 @@ export const LoginView: React.FC<LoginViewProps> = ({
         </form>
 
         {/* Pie de Página */}
-        <div className="mt-6 pt-4 border-t border-cyan-500/20 text-center flex items-center justify-between text-[11px] font-mono text-cyan-400/70">
+        <div className="mt-6 pt-4 border-t border-slate-700 text-center flex items-center justify-between text-xs text-slate-300">
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
             <span>Terminal Segura Wolfzone</span>
           </span>
-          <span className="text-slate-500">v4.0 POS</span>
+          <span className="text-slate-400">v4.0 POS</span>
         </div>
       </motion.div>
 
@@ -526,7 +526,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
           type="button"
           onClick={toggleFullScreen}
           title={isFullscreen ? "Salir de pantalla completa" : "Ver en pantalla completa"}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-950/85 border border-cyan-500/40 hover:border-cyan-300 text-cyan-300 hover:text-white text-xs font-mono backdrop-blur-md shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all cursor-pointer"
+          className="flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-slate-900/90 border border-slate-600 hover:border-blue-400 text-slate-200 hover:text-white text-sm backdrop-blur-md transition-all cursor-pointer"
         >
           {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
           <span className="hidden sm:inline">{isFullscreen ? 'Salir de Pantalla Completa' : 'Pantalla Completa (F11)'}</span>
@@ -535,21 +535,21 @@ export const LoginView: React.FC<LoginViewProps> = ({
 
       {/* Cambio obligatorio de contraseña (clave de fábrica o trivial) */}
       {pendingChange && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="pwd-change-title">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="pwd-change-title">
           <form
             onSubmit={handleChangePassword}
-            className="w-full max-w-sm rounded-2xl border border-cyan-500/40 bg-slate-950/95 p-6 shadow-[0_0_30px_rgba(6,182,212,0.25)] space-y-4"
+            className="wz-surface w-full max-w-sm rounded-[22px] border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900 p-6 shadow-[0_1px_2px_rgba(15,23,42,.05),0_24px_48px_-28px_rgba(15,23,42,.35)] space-y-4"
           >
             <div className="flex items-center gap-2">
-              <Lock className="w-5 h-5 text-cyan-300" />
-              <h2 id="pwd-change-title" className="text-base font-bold text-white">Cambie su contraseña</h2>
+              <Lock className="w-5 h-5 text-blue-700 dark:text-blue-300" />
+              <h2 id="pwd-change-title" className="font-display text-lg font-bold text-slate-900 dark:text-white">Cambie su contraseña</h2>
             </div>
-            <p className="text-xs text-slate-300">
+            <p className="text-sm text-slate-700 dark:text-slate-300">
               Hola {pendingChange.user.name}. Ingresó con una contraseña de fábrica o muy común. Por seguridad debe
               definir una nueva (mínimo 6 caracteres, distinta del usuario) antes de continuar.
             </p>
             <div className="space-y-1">
-              <label htmlFor="new-password" className="block text-[11px] font-semibold uppercase tracking-wide text-cyan-300">Nueva contraseña</label>
+              <label htmlFor="new-password" className="block text-[13px] font-medium text-slate-600 dark:text-slate-400">Nueva contraseña</label>
               <input
                 id="new-password"
                 type="password"
@@ -557,36 +557,36 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 autoFocus
                 value={newPassword}
                 onChange={e => setNewPassword(e.target.value)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900 focus:outline-none focus:ring-4 focus:ring-blue-500/25 focus:border-blue-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
             <div className="space-y-1">
-              <label htmlFor="confirm-password" className="block text-[11px] font-semibold uppercase tracking-wide text-cyan-300">Confirmar contraseña</label>
+              <label htmlFor="confirm-password" className="block text-[13px] font-medium text-slate-600 dark:text-slate-400">Confirmar contraseña</label>
               <input
                 id="confirm-password"
                 type="password"
                 autoComplete="new-password"
                 value={confirmPassword}
                 onChange={e => setConfirmPassword(e.target.value)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900 focus:outline-none focus:ring-4 focus:ring-blue-500/25 focus:border-blue-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
             {changeError && (
-              <div className="rounded-lg border border-red-500/40 bg-red-950/50 px-3 py-2 text-xs text-red-300" role="alert">{changeError}</div>
+              <div className="rounded-xl border px-3.5 py-3 text-sm bg-rose-50 border-rose-200 text-rose-900 dark:bg-rose-500/10 dark:border-rose-500/30 dark:text-rose-200" role="alert">{changeError}</div>
             )}
             <div className="flex gap-2 pt-1">
               <button
                 type="button"
                 onClick={handleCancelPasswordChange}
                 disabled={isChangingPassword}
-                className="flex-1 rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 hover:bg-slate-800 cursor-pointer disabled:opacity-50"
+                className="flex-1 min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 cursor-pointer disabled:opacity-50"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={isChangingPassword}
-                className="flex-1 rounded-lg bg-cyan-500 px-3 py-2 text-sm font-bold text-slate-950 hover:bg-cyan-400 cursor-pointer disabled:opacity-50"
+                className="flex-1 min-h-[48px] rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 px-4 text-sm font-bold text-white shadow-[0_14px_28px_-14px_rgba(29,78,216,.9)] hover:-translate-y-0.5 dark:from-blue-500 dark:to-blue-600 cursor-pointer disabled:opacity-50"
               >
                 {isChangingPassword ? 'Guardando…' : 'Guardar y entrar'}
               </button>
