@@ -4,7 +4,7 @@ Documento vivo: qué es el sistema, qué se ha hecho, en qué estado está cada 
 **Regla:** se LEE al empezar a trabajar y se ACTUALIZA al cerrar cada cambio (PR integrado, despliegue, decisión), en el mismo commit/PR. Vale para cualquier persona o herramienta de IA que trabaje en el proyecto (ver [`AGENTS.md`](../AGENTS.md)).
 Nunca escribir aquí claves, tokens ni contenido de `.env`.
 
-_Última actualización: 2026-11-27 (tarde)_
+_Última actualización: 2026-12-07_
 
 ---
 
@@ -57,7 +57,8 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 | #23 | 2026-12-01 | `5cd8d26` | **Barra lateral vidriosa**: con Cristal activado, la barra lateral es de vidrio (translúcida con desenfoque) y el fondo de la app lleva color suave; con fallback sólido sin `backdrop-filter` o con transparencia reducida |
 | #24 | 2026-12-01 | `5a94d55` | Rediseño de **Sedes**, **Hub central** (con variantes de modo oscuro añadidas), **Sincronización**, **Panel central** (sigue oscuro por diseño), **Cámaras ANPR** y **Actualizador de software**, solo estilos |
 | #25 | 2026-12-07 | `3880026` | **Memoria compartida para varias herramientas de IA:** `AGENTS.md` (entrada común), `GEMINI.md` (puntero para Antigravity/Gemini), `CLAUDE.md` reducido a lo específico de Claude; la bitácora gana la columna de commit |
-| #26 | 2026-12-07 | (al integrar) | Rediseño de **barra superior**, **pestañas de trabajo**, **ventana del ticket** (ticket imprimible intacto), **QR de pago**, **escáner de tickets** e **inicio de sesión**, solo estilos. Guía de estilo movida al repo (`docs/GUIA_ESTILO.md`); política de modelos completada en `CLAUDE.md` |
+| #26 | 2026-12-07 | `4edabbf` | Rediseño de **barra superior**, **pestañas de trabajo**, **ventana del ticket** (ticket imprimible intacto), **QR de pago**, **escáner de tickets** e **inicio de sesión**, solo estilos. Guía de estilo movida al repo (`docs/GUIA_ESTILO.md`); política de modelos completada en `CLAUDE.md` |
+| #27 | 2026-12-07 | (al integrar) | **Diseño del POS de productos e inventario** (`docs/superpowers/specs/2026-12-07-pos-inventario-design.md`): la app venderá productos además de tickets; fases P1–P7 agregadas al roadmap (Fase 4). Solo documentación |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 
@@ -99,3 +100,4 @@ Ver [`docs/ROADMAP.md`](ROADMAP.md) (fases, prioridades, dependencias y criterio
 - 2026-11-27 — El efecto Cristal aplica desenfoque solo a superficies grandes, para no penalizar PCs de caja modestas.
 - 2026-11-27 — **Regla de rediseño:** cambiar el aspecto sin quitar nada de lo que se muestra ni de lo que se puede hacer. Se rediseña la pantalla existente cambiando solo estilos (`className`), comprobado con `npx tsx scripts/check-style-only.ts <archivo>`; no se crean pantallas paralelas recortadas.
 - 2026-12-07 — El proyecto se trabaja con varias herramientas de IA (Claude, Antigravity/Gemini, Cursor, Copilot…). La memoria compartida vive en el repositorio (`docs/BITACORA.md`, `docs/ROADMAP.md`) y la entrada común es `AGENTS.md`; cada herramienta tiene solo un archivo corto con lo suyo.
+- 2026-12-07 — **La app pasa a ser también POS de tienda** (productos e inventario) en la misma aplicación. Tablas relacionales propias con libro de movimientos como única fuente del stock (nunca se edita a mano), costo promedio ponderado, catálogo maestro en el Central, ventas en el mismo turno y cierre que el parqueo, dinero en centavos enteros y totales recalculados en el servidor. Diseño: `docs/superpowers/specs/2026-12-07-pos-inventario-design.md`.
