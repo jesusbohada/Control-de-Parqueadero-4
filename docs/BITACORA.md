@@ -56,7 +56,8 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 | #22 | 2026-11-27 | `0917a92` | Rediseño de **Gestión de plazas**, **Impresoras** (ticket de prueba imprimible intacto) y **Modo de trabajo**, solo estilos |
 | #23 | 2026-12-01 | `5cd8d26` | **Barra lateral vidriosa**: con Cristal activado, la barra lateral es de vidrio (translúcida con desenfoque) y el fondo de la app lleva color suave; con fallback sólido sin `backdrop-filter` o con transparencia reducida |
 | #24 | 2026-12-01 | `5a94d55` | Rediseño de **Sedes**, **Hub central** (con variantes de modo oscuro añadidas), **Sincronización**, **Panel central** (sigue oscuro por diseño), **Cámaras ANPR** y **Actualizador de software**, solo estilos |
-| #25 | 2026-12-07 | (al integrar) | **Memoria compartida para varias herramientas de IA:** `AGENTS.md` (entrada común), `GEMINI.md` (puntero para Antigravity/Gemini), `CLAUDE.md` reducido a lo específico de Claude; la bitácora gana la columna de commit |
+| #25 | 2026-12-07 | `3880026` | **Memoria compartida para varias herramientas de IA:** `AGENTS.md` (entrada común), `GEMINI.md` (puntero para Antigravity/Gemini), `CLAUDE.md` reducido a lo específico de Claude; la bitácora gana la columna de commit |
+| #26 | 2026-12-07 | (al integrar) | Rediseño de **barra superior**, **pestañas de trabajo**, **ventana del ticket** (ticket imprimible intacto), **QR de pago**, **escáner de tickets** e **inicio de sesión**, solo estilos. Guía de estilo movida al repo (`docs/GUIA_ESTILO.md`); política de modelos completada en `CLAUDE.md` |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 

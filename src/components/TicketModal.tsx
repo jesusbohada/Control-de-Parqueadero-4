@@ -138,27 +138,27 @@ export const TicketModal: React.FC<TicketModalProps> = ({
   const shiftNumberVal = ticket.shiftNumber || currentShift?.shiftNumber || 1;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm">
       <div 
         id="ticket-modal-container"
-        className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-2xl shadow-2xl max-w-md w-full overflow-hidden flex flex-col border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150"
+        className="wz-surface bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-[22px] shadow-[0_1px_2px_rgba(15,23,42,.05),0_24px_48px_-28px_rgba(15,23,42,.35)] dark:shadow-[0_24px_48px_-28px_rgba(0,0,0,.8)] max-w-md w-full overflow-hidden flex flex-col border border-slate-900/[0.06] dark:border-white/[0.07] animate-in fade-in zoom-in-95 duration-150"
       >
         {/* Modal Top Bar (hidden during printing) */}
-        <div className="print:hidden bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <div className="print:hidden bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-5 pt-5 pb-4 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-            <h3 className="font-bold text-sm tracking-wide">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <h3 className="font-display text-lg font-bold">
               {mode === 'entry' ? 'Ticket de Entrada Generado' : 'Comprobante de Salida y Pago'}
             </h3>
           </div>
           <div className="flex items-center gap-2.5">
             {/* Selector de Papel Térmico 80mm vs 58mm */}
-            <div className="flex bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-xs font-mono">
+            <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-900 text-xs">
               <button
                 type="button"
                 onClick={() => setPaperWidth('80mm')}
-                className={`px-2 py-0.5 rounded font-bold transition-all cursor-pointer ${
-                  paperWidth === '80mm' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                className={`min-h-[44px] px-3 rounded-lg font-semibold transition-all cursor-pointer ${
+                  paperWidth === '80mm' ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
                 title="Rollo Estándar de 80mm"
               >
@@ -167,8 +167,8 @@ export const TicketModal: React.FC<TicketModalProps> = ({
               <button
                 type="button"
                 onClick={() => setPaperWidth('58mm')}
-                className={`px-2 py-0.5 rounded font-bold transition-all cursor-pointer ${
-                  paperWidth === '58mm' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                className={`min-h-[44px] px-3 rounded-lg font-semibold transition-all cursor-pointer ${
+                  paperWidth === '58mm' ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
                 title="Rollo Compacto de 58mm"
               >
@@ -177,7 +177,7 @@ export const TicketModal: React.FC<TicketModalProps> = ({
             </div>
             <button
               onClick={onClose}
-              className="text-slate-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
               title="Cerrar ventana"
             >
               <X className="w-5 h-5" />
@@ -521,8 +521,8 @@ export const TicketModal: React.FC<TicketModalProps> = ({
         </div>
 
         {/* Modal Actions (hidden during print) */}
-        <div className="print:hidden p-4 bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
+        <div className="print:hidden px-5 py-4 bg-white dark:bg-slate-900 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-sm text-slate-600 dark:text-slate-400">
             {escPosStatus && (
               <span className="text-emerald-600 dark:text-emerald-400 font-bold">{escPosStatus}</span>
             )}
@@ -530,14 +530,14 @@ export const TicketModal: React.FC<TicketModalProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+              className="min-h-[44px] px-4 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl transition-colors cursor-pointer"
             >
               Cerrar
             </button>
             <button
               onClick={handlePrintEscPos}
               disabled={isEscPosPrinting}
-              className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 active:scale-95 rounded-lg transition-all cursor-pointer shadow-xs disabled:opacity-50"
+              className="flex min-h-[44px] items-center gap-1.5 px-4 text-sm font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-600 active:scale-95 rounded-xl transition-all cursor-pointer disabled:opacity-50"
               title="Enviar directo al servicio de impresión ESC/POS"
             >
               <Printer className="w-3.5 h-3.5 text-emerald-600" />
@@ -545,7 +545,7 @@ export const TicketModal: React.FC<TicketModalProps> = ({
             </button>
             <button
               onClick={handlePrint}
-              className="flex items-center gap-2 px-5 py-2 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 active:scale-95 rounded-lg shadow-md transition-all cursor-pointer"
+              className="flex min-h-[56px] items-center gap-2 px-5 text-base font-bold text-white bg-gradient-to-b from-blue-600 to-blue-700 dark:from-blue-500 dark:to-blue-600 shadow-[0_14px_28px_-14px_rgba(29,78,216,.9)] hover:-translate-y-0.5 active:scale-95 rounded-2xl transition-all cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>Imprimir Ticket (Ctrl+P)</span>

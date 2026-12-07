@@ -106,14 +106,14 @@ export const ThemeToggleDropdown: React.FC<{ isDarkMode?: boolean }> = ({ isDark
     <button
       type="button"
       onClick={handleQuickToggle}
-      className="p-1.5 sm:px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 hover:border-amber-500 dark:hover:border-amber-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs group focus-visible:ring-2 focus-visible:ring-amber-500"
+      className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-900/[0.08] bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.09] dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 sm:px-3 group"
       title={theme === 'dark' ? 'Cambiar a Modo Claro' : 'Cambiar a Modo Oscuro'}
       aria-label="Alternar Tema Claro / Oscuro"
     >
       {theme === 'dark' ? (
-        <Moon className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
+        <Moon className="w-4 h-4 text-amber-400 motion-safe:group-hover:scale-110 transition-transform" />
       ) : (
-        <Sun className="w-4 h-4 text-amber-500 group-hover:scale-110 transition-transform" />
+        <Sun className="w-4 h-4 text-amber-500 motion-safe:group-hover:scale-110 transition-transform" />
       )}
       <span className="text-[11px] font-bold hidden md:inline">
         {theme === 'dark' ? 'Oscuro' : 'Claro'}
@@ -225,14 +225,14 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
 
   return (
     <header className="sticky top-2 sm:top-3 z-30 mx-2 sm:mx-6 mb-3 sm:mb-4 select-none">
-      <div className="uupm-floating-navbar rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between gap-3 transition-all">
+      <div className="uupm-floating-navbar rounded-2xl border border-slate-900/[0.06] bg-white/90 px-3 sm:px-5 py-2 flex items-center justify-between gap-3 transition-colors shadow-[0_1px_2px_rgba(15,23,42,.05),0_10px_24px_-16px_rgba(15,23,42,.3)] dark:border-white/[0.07] dark:bg-slate-900/90">
         
         {/* Zone 1: Brand & Breadcrumb */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={onToggleSidebar}
-            className="md:hidden p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="md:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
             aria-label="Alternar barra lateral"
           >
             <Menu className="w-5 h-5" />
@@ -243,10 +243,10 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             <button
               type="button"
               onClick={() => handleSwitchView('operations')}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs ${
+              className={`min-h-[44px] flex items-center gap-2 px-3.5 rounded-xl text-[13px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 ${
                 activeView === 'operations'
-                  ? 'bg-indigo-600 text-white shadow-indigo-600/25 ring-2 ring-indigo-500/30'
-                  : 'bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
+                  ? 'bg-indigo-600 text-white hover:bg-indigo-500'
+                  : 'bg-white text-slate-800 border border-slate-900/[0.08] hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-200 dark:border-white/[0.09] dark:hover:bg-slate-700'
               }`}
               title="Ir a Taquilla Patio POS"
             >
@@ -256,7 +256,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           )}
 
           {/* Unboxed Breadcrumb Trail */}
-          <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 font-medium truncate">
+          <div className="flex items-center gap-1.5 text-[13px] text-slate-600 dark:text-slate-400 font-medium truncate">
             <span className="hidden lg:inline">{getCategoryLabel(activeCategory)}</span>
             <span className="hidden lg:inline opacity-60">·</span>
             <span className="font-bold text-slate-900 dark:text-white truncate">
@@ -265,7 +265,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           </div>
 
           {/* Sede & Turno context */}
-          <div className="hidden xl:flex items-center gap-2 pl-3 border-l border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300">
+          <div className="hidden xl:flex items-center gap-2 pl-3 border-l border-slate-900/[0.08] dark:border-white/[0.09] text-xs font-mono text-slate-700 dark:text-slate-300">
             {currentBranch && currentUser.permissions?.uiVisibility?.showBranchIdentifierBadge !== false && (
               <>
                 <span className="flex items-center gap-1 font-semibold truncate max-w-[130px]">
@@ -281,7 +281,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveView('cash', 'finance')}
-                    className="flex items-center gap-1 font-semibold hover:text-amber-500 transition-colors cursor-pointer"
+                    className="min-h-[44px] flex items-center gap-1 font-semibold hover:text-amber-600 dark:hover:text-amber-300 transition-colors cursor-pointer rounded-lg px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
                     title="Ver turno en caja"
                   >
                     <Calendar className="w-3 h-3 text-amber-500 shrink-0" />
@@ -304,10 +304,10 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
                   <button
                     type="button"
                     onClick={() => handleSwitchView('work_mode')}
-                    className={`flex items-center gap-1 font-bold px-2 py-0.5 rounded-lg border text-[10px] transition-all cursor-pointer ${
+                    className={`min-h-[44px] flex items-center gap-1 font-semibold px-2.5 rounded-full border text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 ${
                       systemNodeConfig?.workMode === 'server'
-                        ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30 hover:bg-sky-500/20'
-                        : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/20'
+                        ? 'bg-sky-50 text-sky-800 border-sky-200 hover:bg-sky-100 dark:bg-sky-500/10 dark:text-sky-300 dark:border-sky-500/30 dark:hover:bg-sky-500/20'
+                        : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30 dark:hover:bg-emerald-500/20'
                     }`}
                     title="Configurar Modo de Trabajo & Enlace Central de este equipo"
                   >
@@ -320,10 +320,10 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
                   </button>
                 ) : (
                   <span
-                    className={`flex items-center gap-1 font-bold px-2 py-0.5 rounded-lg border text-[10px] ${
+                    className={`flex items-center gap-1 font-semibold px-2.5 py-1 rounded-full border text-xs ${
                       systemNodeConfig?.workMode === 'server'
-                        ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30'
-                        : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+                        ? 'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-500/10 dark:text-sky-300 dark:border-sky-500/30'
+                        : 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30'
                     }`}
                     title="Modo de red asignado a este equipo"
                   >
@@ -347,17 +347,17 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             <button
               type="button"
               onClick={() => setActiveView('map', 'operations')}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer text-xs"
+              className="min-h-[44px] flex items-center gap-2 px-3.5 rounded-xl border border-slate-900/[0.08] bg-white hover:bg-slate-50 dark:border-white/[0.09] dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors cursor-pointer text-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
               title="Ver mapa de plazas"
             >
-              <span className="text-[10px] uppercase font-mono font-bold text-slate-500 dark:text-slate-400">Plazas</span>
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Plazas</span>
               <span className="font-extrabold font-mono tabular-nums text-slate-950 dark:text-white">
                 {occupiedSpots}/{totalSpots}
               </span>
-              <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md ${
+              <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                 occupancyRate > 85
-                  ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
-                  : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                  ? 'bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/30'
+                  : 'bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30'
               }`}>
                 {availableSpots} libres
               </span>
@@ -369,12 +369,12 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             <button
               type="button"
               onClick={() => setActiveView('cash', 'finance')}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer text-xs"
+              className="min-h-[44px] flex items-center gap-2 px-3.5 rounded-xl border border-slate-900/[0.08] bg-white hover:bg-slate-50 dark:border-white/[0.09] dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors cursor-pointer text-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
               title="Ver arqueo de caja"
             >
               <DollarSign className="w-3.5 h-3.5 text-emerald-500" />
-              <span className="text-[10px] uppercase font-mono font-bold text-slate-500 dark:text-slate-400">Recaudo</span>
-              <span className="font-mono font-black tabular-nums text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Recaudo</span>
+              <span className="font-mono font-black tabular-nums text-emerald-700 dark:text-emerald-400">
                 {formatCurrency(totalCollectedToday)}
               </span>
             </button>
@@ -386,16 +386,16 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           {/* Widget Visual de Almacenamiento */}
           {diskSpaceInfo && (
             <div
-              className={`hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-mono font-bold border transition-all select-none ${
+              className={`hidden md:flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl text-xs font-mono font-semibold border transition-colors select-none ${
                 isDiskCritical
-                  ? 'bg-rose-500/20 text-rose-500 dark:text-rose-400 border-rose-500/50 shadow-xs shadow-rose-900/30 animate-pulse'
+                  ? 'bg-rose-50 text-rose-800 border-rose-300 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/40 motion-safe:animate-pulse'
                   : isDiskWarning
-                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40'
-                  : 'bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                  ? 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30'
+                  : 'bg-white text-slate-700 border-slate-900/[0.08] dark:bg-slate-800 dark:text-slate-300 dark:border-white/[0.09]'
               }`}
               title={`Almacenamiento: ${diskUsedPercent}% usado (${(diskUsedMB / 1024).toFixed(1)} GB usados de ${(diskTotalMB / 1024).toFixed(1)} GB totales). Espacio libre: ${diskSpaceInfo.freeGB >= 1 ? `${diskSpaceInfo.freeGB} GB` : `${diskSpaceInfo.freeMB} MB`}`}
             >
-              <HardDrive className={`w-3.5 h-3.5 shrink-0 ${isDiskCritical ? 'text-rose-500 animate-bounce' : isDiskWarning ? 'text-amber-500' : 'text-slate-500 dark:text-slate-400'}`} />
+              <HardDrive className={`w-3.5 h-3.5 shrink-0 ${isDiskCritical ? 'text-rose-600 motion-safe:animate-bounce' : isDiskWarning ? 'text-amber-500' : 'text-slate-500 dark:text-slate-400'}`} />
               
               {isDiskCritical || isDiskWarning ? (
                 /* Alerta de espacio bajo con barra de progreso */
@@ -422,7 +422,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
 
           {/* Clock */}
           {currentUser.permissions?.uiVisibility?.showLiveClockWidget !== false && (
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-mono tabular-nums font-bold text-slate-800 dark:text-slate-200">
+            <div className="hidden sm:flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl bg-white border border-slate-900/[0.08] dark:bg-slate-800 dark:border-white/[0.09] text-[13px] font-mono tabular-nums font-semibold text-slate-800 dark:text-slate-200">
               <Clock className="w-3.5 h-3.5 text-indigo-500" />
               <span>{formattedTime}</span>
             </div>
@@ -433,12 +433,12 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             <button
               type="button"
               onClick={onOpenSyncModal}
-              className="p-1.5 sm:p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 transition-all cursor-pointer relative"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-900/[0.08] bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.09] dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 relative"
               title="Alertas & Sincronización de Red"
               aria-label="Alertas de Red"
             >
               <Radio className="w-3.5 h-3.5 text-emerald-500" />
-              <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+              <span className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-emerald-500 motion-safe:animate-ping" />
             </button>
           )}
 
@@ -447,7 +447,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             <button
               type="button"
               onClick={onOpenPrinterModal}
-              className="p-1.5 sm:p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 transition-all cursor-pointer relative"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-900/[0.08] bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.09] dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 relative"
               title="Configuración de Impresora Térmica (80mm/58mm)"
               aria-label="Configuración de Impresora"
             >
@@ -460,7 +460,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             <button
               type="button"
               onClick={onOpenCashDrawer}
-              className="p-1.5 sm:p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:border-emerald-500/40 text-slate-800 dark:text-slate-200 transition-all cursor-pointer relative"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-900/[0.08] bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.09] dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 relative hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
               title="Abrir Cajón Monedero / Gaveta (Pulso directo a impresora)"
               aria-label="Abrir Cajón Monedero"
             >
@@ -473,7 +473,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             <button
               type="button"
               onClick={onOpenSubscribersModal}
-              className="p-1.5 sm:p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:border-emerald-500/40 text-slate-800 dark:text-slate-200 transition-all cursor-pointer relative"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-900/[0.08] bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.09] dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 relative hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
               title="Gestión de Mensualidades y Abonados"
               aria-label="Mensualidades y Abonados"
             >
@@ -486,7 +486,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             <button
               type="button"
               onClick={() => setActiveView('branch_sync', 'central')}
-              className="p-1.5 px-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-800 dark:text-amber-300 transition-all cursor-pointer text-xs flex items-center gap-1.5 animate-pulse"
+              className="min-h-[44px] px-3.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 dark:bg-amber-500/10 dark:hover:bg-amber-500/20 dark:border-amber-500/30 dark:text-amber-300 transition-colors cursor-pointer text-xs flex items-center gap-1.5 motion-safe:animate-pulse focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
               title={`${pendingCentralUpdatesCount} paquete(s) de cambios y parámetros listos para aplicar en esta sucursal`}
             >
               <RefreshCw className="w-3.5 h-3.5 text-amber-500" />
@@ -499,7 +499,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             <button
               type="button"
               onClick={() => setActiveView('software_updater', 'updates')}
-              className="p-1.5 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition-all cursor-pointer text-xs flex items-center gap-1.5 shadow-sm shadow-indigo-600/30 animate-pulse font-bold"
+              className="min-h-[44px] min-w-[44px] justify-center px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition-colors cursor-pointer text-xs flex items-center gap-1.5 motion-safe:animate-pulse font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
               title="Nueva versión de software disponible. Clic para actualizar."
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
@@ -512,10 +512,10 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             <button
               type="button"
               onClick={() => handleSwitchView('vnc_remote')}
-              className={`p-1.5 sm:px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs ${
+              className={`min-h-[44px] min-w-[44px] justify-center px-3 rounded-xl border text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 ${
                 activeView === 'vnc_remote'
-                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-indigo-600/30 ring-2 ring-indigo-500/30'
-                  : 'bg-white dark:bg-slate-800/80 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200'
+                  ? 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-500'
+                  : 'bg-white hover:bg-indigo-50 border-slate-900/[0.08] text-slate-800 dark:bg-slate-800 dark:hover:bg-indigo-500/10 dark:border-white/[0.09] dark:text-slate-200'
               }`}
               title="Consola de Escritorio Remoto FarmaDesk Pro"
               aria-label="FarmaDesk Remoto"
@@ -537,7 +537,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
                 const nextIdx = (levels.indexOf(contrastLevel) + 1) % levels.length;
                 onSelectContrastLevel(levels[nextIdx]);
               }}
-              className="p-1.5 px-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 transition-all cursor-pointer flex items-center gap-1"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-900/[0.08] bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.09] dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 px-3"
               title={`Contraste: ${contrastLevel.toUpperCase()}`}
             >
               <Sliders className="w-3.5 h-3.5 text-indigo-500" />
@@ -551,10 +551,10 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           <button
             type="button"
             onClick={() => setSoundEnabled(!soundEnabled)}
-            className={`p-1.5 sm:p-2 rounded-xl border transition-colors cursor-pointer ${
+            className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-xl border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 ${
               soundEnabled
-                ? 'bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700'
-                : 'bg-rose-100 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-300'
+                ? 'bg-white hover:bg-slate-50 text-slate-700 border-slate-900/[0.08] dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:border-white/[0.09]'
+                : 'bg-rose-50 hover:bg-rose-100 border-rose-200 text-rose-800 dark:bg-rose-500/10 dark:border-rose-500/30 dark:text-rose-300'
             }`}
             title={soundEnabled ? 'Sonido activado' : 'Sonido silenciado'}
           >
@@ -566,7 +566,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             <button
               type="button"
               onClick={onLockTerminal}
-              className="p-1.5 sm:p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-700 hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-700 hover:border-rose-300 transition-all cursor-pointer"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-900/[0.08] bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.09] dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-500/10 dark:hover:text-rose-300"
               title="Bloquear Terminal"
             >
               <Lock className="w-3.5 h-3.5" />
