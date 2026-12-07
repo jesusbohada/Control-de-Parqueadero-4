@@ -104,3 +104,64 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 
 CREATE INDEX IF NOT EXISTS idx_audit_logs_timestamp ON audit_logs(timestamp);
 CREATE INDEX IF NOT EXISTS idx_audit_logs_action ON audit_logs(action);
+
+-- POS de tienda (Fase 4.1): catálogo de productos
+CREATE TABLE IF NOT EXISTS pos_taxes (
+    id VARCHAR(100) PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    kind VARCHAR(20) NOT NULL DEFAULT 'IVA',
+    rate NUMERIC(6,3) NOT NULL DEFAULT 0,
+    puc_account VARCHAR(20),
+    is_active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS pos_categories (
+    id VARCHAR(100) PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    parent_id VARCHAR(100),
+    is_active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS pos_products (
+    id VARCHAR(100) PRIMARY KEY,
+    sku VARCHAR(60) NOT NULL UNIQUE,
+    name VARCHAR(255) NOT NULL,
+    category_id VARCHAR(100),
+    brand VARCHAR(120),
+    unit VARCHAR(20) NOT NULL DEFAULT 'UND',
+    product_type VARCHAR(20) NOT NULL DEFAULT 'stock',
+    tax_id VARCHAR(100),
+    sale_price NUMERIC(14,2) NOT NULL DEFAULT 0,
+    average_cost NUMERIC(14,4) NOT NULL DEFAULT 0,
+    min_stock NUMERIC(14,3) NOT NULL DEFAULT 0,
+    tracks_lots BOOLEAN NOT NULL DEFAULT FALSE,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_pos_products_name ON pos_products(LOWER(name));
+CREATE INDEX IF NOT EXISTS idx_pos_products_category ON pos_products(category_id);
+
+CREATE TABLE IF NOT EXISTS pos_product_barcodes (
+    barcode VARCHAR(64) PRIMARY KEY,
+    product_id VARCHAR(100) NOT NULL REFERENCES pos_products(id) ON DELETE CASCADE,
+    pack_factor NUMERIC(12,3) NOT NULL DEFAULT 1
+);
+CREATE INDEX IF NOT EXISTS idx_pos_barcodes_product ON pos_product_barcodes(product_id);
+
+CREATE TABLE IF NOT EXISTS pos_warehouses (
+    id VARCHAR(100) PRIMARY KEY,
+    branch_id VARCHAR(100),
+    name VARCHAR(150) NOT NULL,
+    is_default BOOLEAN NOT NULL DEFAULT FALSE,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+INSERT INTO pos_taxes (id, name, kind, rate) VALUES
+    ('iva-0', 'Excluido / IVA 0%', 'IVA', 0),
+    ('iva-5', 'IVA 5%', 'IVA', 5),
+    ('iva-19', 'IVA 19%', 'IVA', 19),
+    ('inc-8', 'Impoconsumo 8%', 'INC', 8)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO pos_warehouses (id, name, is_default) VALUES ('bodega-principal', 'Bodega principal', TRUE)
+ON CONFLICT (id) DO NOTHING;

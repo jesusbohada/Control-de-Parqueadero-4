@@ -53,7 +53,6 @@ La app vende productos además de tickets. Diseño completo: [`superpowers/specs
 
 | # | Tarea | Depende de | Terminado cuando |
 |---|---|---|---|
-| 4.1 | **Catálogo**: migración (categorías, productos, códigos de barras, impuestos, bodegas), rutas, permisos y pantalla Productos con importación CSV | — | Se crean, editan y buscan productos por código; pruebas de rutas y permisos |
 | 4.2 | **Venta de mostrador**: cálculo de totales e impuestos probado, venta transaccional, pantalla Vender, ticket térmico, turno y cierre | 4.1 | Turno de prueba con parqueo + tienda; el cierre cuadra al peso |
 | 4.3 | **Inventario**: libro de movimientos, kardex, ajustes, conteo físico, alertas de mínimo | 4.2 | Existencias = suma del libro (prueba); ajustes auditados |
 | 4.4 | **Compras y proveedores** con costo promedio ponderado | 4.3 | Prueba de costo promedio; márgenes correctos |
