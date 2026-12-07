@@ -26,7 +26,6 @@ Los puertos 3000/3001 están expuestos a internet y el Central y las sedes sigue
 |---|---|---|---|
 | 1.1 | Probar el **Patio rediseñado** y el **Mapa nuevo** con un cajero real | 0.2 | Un turno completo (entradas, todos los medios de pago, cierre) sin errores ni funciones faltantes |
 | 1.2 | Medir el **efecto Cristal** en las PCs de caja | 1.1 | Sin lentitud perceptible; si la hay, se documenta en qué equipos apagarlo |
-| 1.4 | Revisar el bloque **"Día 1 Operativo Simulado"** de Reportes | — | Solo muestra datos reales o se retira |
 | 1.3 | Revisar el **valor actual de la tabla del Patio** (se calcula sin categorías de vehículo) | — | Prueba automática que compara tabla, mapa y cobro con tarifas por categoría; mismos valores |
 
 ## Fase 2 — Interfaz nueva, siguientes pantallas · P1

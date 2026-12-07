@@ -2124,7 +2124,7 @@ export const RealTimeReports: React.FC<RealTimeReportsProps> = ({
             </div>
           </div>
 
-          {/* Showcase Directo de Cierres & Arqueos de Caja (Día 1 Operativo Simulado) */}
+          {/* Últimos cierres de jornada y arqueos de turno (solo registros reales) */}
           <div className="wz-surface rounded-[22px] border border-slate-900/[0.06] bg-gradient-to-b from-white to-slate-50/60 shadow-[0_1px_2px_rgba(15,23,42,.05),0_24px_48px_-28px_rgba(15,23,42,.35)] dark:border-white/[0.07] dark:from-slate-900 dark:to-slate-900/80 dark:shadow-[0_24px_48px_-28px_rgba(0,0,0,.8)] p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/70 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
@@ -2139,7 +2139,7 @@ export const RealTimeReports: React.FC<RealTimeReportsProps> = ({
                     </span>
                   </h4>
                   <p className="text-[13px] text-slate-600 dark:text-slate-400">
-                    Comprobantes térmicos SAT 22TUS y actas fiscales de la simulación operativa
+                    Últimos cierres de jornada (Reporte Z) y arqueos de turno registrados
                   </p>
                 </div>
               </div>
@@ -2154,8 +2154,11 @@ export const RealTimeReports: React.FC<RealTimeReportsProps> = ({
             </div>
 
             {/* Quick Cards Grid */}
+            {safeClosedShifts.length + safeClosedDays.length === 0 && (
+              <p className="text-sm text-slate-600 dark:text-slate-400">Aún no hay cierres de jornada ni arqueos de turno registrados.</p>
+            )}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              {/* Day Z-0001 */}
+              {/* Último cierre de jornada */}
               {safeClosedDays.slice(0, 1).map((day) => (
                 <div
                   key={day.id}
@@ -2163,7 +2166,7 @@ export const RealTimeReports: React.FC<RealTimeReportsProps> = ({
                 >
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold px-2 py-0.5 rounded-lg bg-emerald-600 text-white font-mono">
-                      {day.consecutiveCode || 'Z-0001'} (Reporte Z)
+                      {day.consecutiveCode || `Jornada #${day.dayNumber}`} (Reporte Z)
                     </span>
                     <button
                       type="button"
@@ -2178,8 +2181,8 @@ export const RealTimeReports: React.FC<RealTimeReportsProps> = ({
                     </button>
                   </div>
                   <div className="text-sm text-slate-700 dark:text-slate-300">
-                    <div className="font-bold text-slate-900 dark:text-white truncate">Día 1 Operativo Completo</div>
-                    <div className="text-[13px] text-slate-600 dark:text-slate-400">Supervisor: {day.closedByOperator || (day as any).closedByName || 'Carlos Mario Zapata'}</div>
+                    <div className="font-bold text-slate-900 dark:text-white truncate">Jornada #{day.dayNumber} · {day.formattedDate || day.date}</div>
+                    <div className="text-[13px] text-slate-600 dark:text-slate-400">Supervisor: {day.closedByOperator || (day as any).closedByName || 'No registrado'}</div>
                   </div>
                   <div className="pt-2 border-t border-emerald-200/60 dark:border-emerald-800/40 flex items-center justify-between text-sm">
                     <span className="text-slate-600 dark:text-slate-400">Recaudo Total:</span>
