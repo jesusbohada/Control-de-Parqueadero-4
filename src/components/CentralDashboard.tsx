@@ -329,26 +329,26 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
   };
 
   return (
-    <div className={`flex flex-col h-full w-full bg-slate-950 text-slate-100 rounded-3xl overflow-hidden border border-slate-800 shadow-2xl relative ${embedded ? 'min-h-[700px]' : 'min-h-[820px]'}`}>
+    <div className={`wz-surface flex flex-col h-full w-full bg-slate-950 text-slate-100 rounded-[22px] overflow-hidden border border-white/[0.07] shadow-[0_24px_48px_-28px_rgba(0,0,0,.8)] relative ${embedded ? 'min-h-[700px]' : 'min-h-[820px]'}`}>
       {/* 1. Header Ejecutivo y Barra de Acciones */}
-      <header className="p-4 md:px-6 bg-slate-900/90 border-b border-slate-800/80 backdrop-blur-md flex flex-wrap items-center justify-between gap-4">
+      <header className="px-4 md:px-6 pt-5 pb-4 bg-slate-900 border-b border-white/[0.07] flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-2xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 shadow-inner">
-            <Radio className="w-6 h-6 animate-pulse" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-slate-700 to-slate-800 text-white">
+            <Radio className="w-6 h-6 motion-safe:animate-pulse" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-black tracking-tight text-white flex items-center gap-2">
+              <h2 className="font-display text-lg font-bold text-white flex items-center gap-2">
                 <span>Central Telemetry & Operations Dashboard</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 uppercase font-mono font-bold">
+                <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-semibold">
                   En Vivo
                 </span>
               </h2>
             </div>
-            <p className="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
+            <p className="text-[13px] text-slate-400 flex items-center gap-2 mt-0.5">
               <span>Monitoreo telemático de red satelital y enlaces de sucursales</span>
               <span className="text-slate-600">•</span>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="tabular-nums text-[13px] text-slate-400">
                 Última señal: {lastUpdated.toLocaleTimeString()}
               </span>
             </p>
@@ -361,10 +361,10 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
           <button
             type="button"
             onClick={() => setAutoRefresh(!autoRefresh)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`min-h-[44px] px-4 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/30 ${
               autoRefresh 
-                ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40' 
-                : 'bg-slate-800 text-slate-400 border border-slate-700'
+                ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/40' 
+                : 'bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800'
             }`}
             title={autoRefresh ? 'Pausar actualización continua' : 'Activar actualización continua (8s)'}
           >
@@ -377,7 +377,7 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
             type="button"
             onClick={handlePingAllBranches}
             disabled={isRefreshing}
-            className="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/30 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="min-h-[44px] px-4 rounded-xl text-sm font-bold bg-gradient-to-b from-blue-600 to-blue-700 text-white shadow-[0_14px_28px_-14px_rgba(29,78,216,.9)] hover:-translate-y-0.5 transition flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/30 disabled:opacity-50"
             title="Ejecutar prueba de ping activa a la IP pública o dominio de cada sede"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-white' : ''}`} />
@@ -385,14 +385,14 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
           </button>
 
           {/* Selector de Métrica Activa */}
-          <div className="bg-slate-800/80 p-0.5 rounded-xl border border-slate-700 flex items-center text-xs">
+          <div className="inline-flex rounded-xl border border-slate-700 bg-slate-900 p-1 items-center text-sm">
             <button
               type="button"
               onClick={() => setActiveMetricView('latency')}
-              className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
+              className={`min-h-[44px] px-3.5 rounded-lg font-semibold transition ${
                 activeMetricView === 'latency'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-white text-slate-900'
+                  : 'text-slate-300 hover:bg-slate-800'
               }`}
             >
               Latencia
@@ -400,10 +400,10 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
             <button
               type="button"
               onClick={() => setActiveMetricView('occupancy')}
-              className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
+              className={`min-h-[44px] px-3.5 rounded-lg font-semibold transition ${
                 activeMetricView === 'occupancy'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-white text-slate-900'
+                  : 'text-slate-300 hover:bg-slate-800'
               }`}
             >
               Ocupación
@@ -411,10 +411,10 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
             <button
               type="button"
               onClick={() => setActiveMetricView('load')}
-              className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
+              className={`min-h-[44px] px-3.5 rounded-lg font-semibold transition ${
                 activeMetricView === 'load'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-white text-slate-900'
+                  : 'text-slate-300 hover:bg-slate-800'
               }`}
             >
               Carga CPU
@@ -425,7 +425,7 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -435,21 +435,21 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
 
       {/* Banner de Feedback de Ping */}
       {pingStatusBanner && (
-        <div className={`px-4 py-2 text-xs font-bold flex items-center justify-between transition-all ${
+        <div className={`mx-4 md:mx-6 mt-3 rounded-xl border px-3.5 py-3 text-sm font-semibold flex items-center justify-between transition-all ${
           pingStatusBanner.type === 'success' 
-            ? 'bg-emerald-600/90 text-white' 
+            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200' 
             : pingStatusBanner.type === 'error'
-              ? 'bg-rose-600/90 text-white'
-              : 'bg-indigo-600/90 text-white'
+              ? 'bg-rose-500/10 border-rose-500/30 text-rose-200'
+              : 'bg-blue-500/10 border-blue-500/30 text-blue-200'
         }`}>
           <div className="flex items-center gap-2">
-            <Activity className="w-4 h-4 animate-pulse" />
+            <Activity className="w-4 h-4 motion-safe:animate-pulse" />
             <span>{pingStatusBanner.message}</span>
           </div>
           <button 
             type="button" 
             onClick={() => setPingStatusBanner(null)} 
-            className="text-white/80 hover:text-white"
+            className="min-h-[44px] min-w-[44px] text-slate-300 hover:text-white"
           >
             ✕
           </button>
@@ -457,69 +457,69 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
       )}
 
       {/* 2. Barra de KPIs Globales */}
-      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 p-3 px-4 md:px-6 bg-slate-900/60 border-b border-slate-800/60 text-xs">
+      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 py-4 px-4 md:px-6 bg-slate-950 border-b border-white/[0.07] text-sm">
         {/* KPI: Red de Sedes */}
-        <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-2.5 flex items-center justify-between">
+        <div className="wz-surface rounded-2xl border border-white/[0.07] bg-slate-900 px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,.4),0_10px_24px_-16px_rgba(0,0,0,.7)] flex items-center justify-between">
           <div>
-            <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block">Sedes Conectadas</span>
+            <span className="text-[13px] font-medium text-slate-400 block">Sedes Conectadas</span>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <span className="text-base font-black text-white">{stats.online}/{stats.total}</span>
-              <span className="text-[10px] text-emerald-400 font-bold">({Math.round((stats.online / (stats.total || 1)) * 100)}%)</span>
+              <span className="font-display text-xl font-bold tabular-nums text-white">{stats.online}/{stats.total}</span>
+              <span className="text-xs text-emerald-400 font-semibold tabular-nums">({Math.round((stats.online / (stats.total || 1)) * 100)}%)</span>
             </div>
           </div>
           <div className="flex gap-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" title="Online" />
+            <span className="w-2 h-2 rounded-full bg-emerald-500 motion-safe:animate-ping" title="Online" />
             {stats.warning > 0 && <span className="w-2 h-2 rounded-full bg-amber-500" title="Warning" />}
             {stats.offline > 0 && <span className="w-2 h-2 rounded-full bg-red-500" title="Offline" />}
           </div>
         </div>
 
         {/* KPI: Latencia Media */}
-        <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-2.5">
-          <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block">Latencia Media Red</span>
+        <div className="wz-surface rounded-2xl border border-white/[0.07] bg-slate-900 px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,.4),0_10px_24px_-16px_rgba(0,0,0,.7)]">
+          <span className="text-[13px] font-medium text-slate-400 block">Latencia Media Red</span>
           <div className="flex items-center gap-1.5 mt-0.5">
             <Activity className="w-4 h-4 text-emerald-400" />
-            <span className="text-base font-black text-emerald-400 font-mono">{stats.avgLatency} ms</span>
-            <span className="text-[10px] text-slate-400">RTT</span>
+            <span className="font-display text-xl font-bold tabular-nums text-emerald-400">{stats.avgLatency} ms</span>
+            <span className="text-xs text-slate-400">RTT</span>
           </div>
         </div>
 
         {/* KPI: Carga CPU / Servidores */}
-        <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-2.5">
-          <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block">Carga Media Nodos</span>
+        <div className="wz-surface rounded-2xl border border-white/[0.07] bg-slate-900 px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,.4),0_10px_24px_-16px_rgba(0,0,0,.7)]">
+          <span className="text-[13px] font-medium text-slate-400 block">Carga Media Nodos</span>
           <div className="flex items-center gap-1.5 mt-0.5">
-            <Cpu className="w-4 h-4 text-indigo-400" />
-            <span className="text-base font-black text-indigo-300 font-mono">{stats.avgSystemLoad}%</span>
-            <span className="text-[10px] text-slate-400">CPU</span>
+            <Cpu className="w-4 h-4 text-blue-300" />
+            <span className="font-display text-xl font-bold tabular-nums text-blue-300">{stats.avgSystemLoad}%</span>
+            <span className="text-xs text-slate-400">CPU</span>
           </div>
         </div>
 
         {/* KPI: Ocupación Global */}
-        <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-2.5">
-          <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block">Ocupación Nacional</span>
+        <div className="wz-surface rounded-2xl border border-white/[0.07] bg-slate-900 px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,.4),0_10px_24px_-16px_rgba(0,0,0,.7)]">
+          <span className="text-[13px] font-medium text-slate-400 block">Ocupación Nacional</span>
           <div className="flex items-center gap-1.5 mt-0.5">
             <Car className="w-4 h-4 text-amber-400" />
-            <span className="text-base font-black text-white font-mono">{Math.round(stats.occupancyRate)}%</span>
-            <span className="text-[10px] text-slate-400">({stats.occupiedSpots}/{stats.totalSpots})</span>
+            <span className="font-display text-xl font-bold tabular-nums text-white">{Math.round(stats.occupancyRate)}%</span>
+            <span className="text-xs text-slate-400">({stats.occupiedSpots}/{stats.totalSpots})</span>
           </div>
         </div>
 
         {/* KPI: Recaudo Global */}
-        <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-2.5">
-          <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block">Recaudo Consolidado</span>
+        <div className="wz-surface rounded-2xl border border-white/[0.07] bg-slate-900 px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,.4),0_10px_24px_-16px_rgba(0,0,0,.7)]">
+          <span className="text-[13px] font-medium text-slate-400 block">Recaudo Consolidado</span>
           <div className="flex items-center gap-1 mt-0.5">
             <DollarSign className="w-4 h-4 text-emerald-400" />
-            <span className="text-sm font-black text-emerald-400 font-mono truncate">{formatCurrency(stats.totalRevenue)}</span>
+            <span className="font-display text-lg font-bold tabular-nums text-emerald-400 truncate">{formatCurrency(stats.totalRevenue)}</span>
           </div>
         </div>
 
         {/* KPI: Flujo Vehicular Hoy */}
-        <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-2.5">
-          <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block">Vehículos del Día</span>
+        <div className="wz-surface rounded-2xl border border-white/[0.07] bg-slate-900 px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,.4),0_10px_24px_-16px_rgba(0,0,0,.7)]">
+          <span className="text-[13px] font-medium text-slate-400 block">Vehículos del Día</span>
           <div className="flex items-center gap-1.5 mt-0.5">
             <TrendingUp className="w-4 h-4 text-cyan-400" />
-            <span className="text-base font-black text-cyan-300 font-mono">{stats.totalVehicles}</span>
-            <span className="text-[10px] text-slate-400">rotaciones</span>
+            <span className="font-display text-xl font-bold tabular-nums text-cyan-300">{stats.totalVehicles}</span>
+            <span className="text-xs text-slate-400">rotaciones</span>
           </div>
         </div>
       </section>
@@ -528,17 +528,17 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden min-h-[500px]">
         
         {/* CONTENEDOR DEL MAPA (Columna 1 a 8) */}
-        <div className="lg:col-span-8 bg-slate-950 p-4 flex flex-col relative border-b lg:border-b-0 lg:border-r border-slate-800">
+        <div className="lg:col-span-8 bg-slate-950 p-4 flex flex-col relative border-b lg:border-b-0 lg:border-r border-white/[0.07]">
           
           {/* Controles Flotantes del Mapa */}
           <div className="absolute top-6 left-6 z-20 flex flex-col gap-2">
             {/* Filtros de Estado */}
-            <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-1 shadow-lg backdrop-blur-md flex items-center gap-1">
+            <div className="bg-slate-900 border border-white/[0.07] rounded-xl p-1 shadow-lg flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => setStatusFilter('all')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
-                  statusFilter === 'all' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                className={`min-h-[44px] px-3 rounded-lg border border-transparent text-sm font-semibold transition ${
+                  statusFilter === 'all' ? 'bg-white text-slate-900' : 'text-slate-300 hover:bg-slate-800'
                 }`}
               >
                 Todas ({branchesList.length})
@@ -546,8 +546,8 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setStatusFilter('online')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 ${
-                  statusFilter === 'online' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-emerald-400'
+                className={`min-h-[44px] px-3 rounded-lg border border-transparent text-sm font-semibold transition flex items-center gap-1.5 ${
+                  statusFilter === 'online' ? 'bg-emerald-500/15 text-emerald-200 border-emerald-500/40' : 'text-slate-300 hover:bg-slate-800'
                 }`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -556,8 +556,8 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setStatusFilter('warning')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 ${
-                  statusFilter === 'warning' ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-amber-400'
+                className={`min-h-[44px] px-3 rounded-lg border border-transparent text-sm font-semibold transition flex items-center gap-1.5 ${
+                  statusFilter === 'warning' ? 'bg-amber-500/15 text-amber-200 border-amber-500/40' : 'text-slate-300 hover:bg-slate-800'
                 }`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
@@ -566,8 +566,8 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setStatusFilter('offline')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 ${
-                  statusFilter === 'offline' ? 'bg-red-600 text-white' : 'text-slate-400 hover:text-red-400'
+                className={`min-h-[44px] px-3 rounded-lg border border-transparent text-sm font-semibold transition flex items-center gap-1.5 ${
+                  statusFilter === 'offline' ? 'bg-red-500/15 text-red-200 border-red-500/40' : 'text-slate-300 hover:bg-slate-800'
                 }`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
@@ -579,10 +579,10 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
             <button
               type="button"
               onClick={() => setShowNetworkLinks(!showNetworkLinks)}
-              className={`px-2.5 py-1 rounded-xl text-[10px] font-bold backdrop-blur-md border transition-all flex items-center gap-1.5 w-max ${
+              className={`min-h-[44px] px-3.5 rounded-xl text-sm font-semibold border transition flex items-center gap-1.5 w-max ${
                 showNetworkLinks
-                  ? 'bg-slate-900/90 text-indigo-300 border-indigo-500/40'
-                  : 'bg-slate-900/60 text-slate-500 border-slate-800'
+                  ? 'bg-slate-900 text-blue-300 border-blue-500/40'
+                  : 'bg-slate-900 text-slate-400 border-white/[0.07]'
               }`}
             >
               <Activity className="w-3 h-3" />
@@ -591,11 +591,11 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
           </div>
 
           {/* Controles de Zoom del Mapa */}
-          <div className="absolute top-6 right-6 z-20 flex flex-col gap-1.5 bg-slate-900/90 border border-slate-800 rounded-xl p-1 shadow-lg backdrop-blur-md">
+          <div className="absolute top-6 right-6 z-20 flex flex-col gap-1 bg-slate-900 border border-white/[0.07] rounded-xl p-1 shadow-lg">
             <button
               type="button"
               onClick={() => setMapZoom(prev => Math.min(prev + 0.25, 2.0))}
-              className="p-1.5 hover:bg-slate-800 text-slate-300 hover:text-white rounded-lg transition-colors"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center hover:bg-slate-800 text-slate-300 hover:text-white rounded-lg transition-colors"
               title="Acercar mapa"
             >
               <ZoomIn className="w-4 h-4" />
@@ -603,7 +603,7 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
             <button
               type="button"
               onClick={() => setMapZoom(prev => Math.max(prev - 0.25, 0.75))}
-              className="p-1.5 hover:bg-slate-800 text-slate-300 hover:text-white rounded-lg transition-colors"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center hover:bg-slate-800 text-slate-300 hover:text-white rounded-lg transition-colors"
               title="Alejar mapa"
             >
               <ZoomOut className="w-4 h-4" />
@@ -611,7 +611,7 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
             <button
               type="button"
               onClick={() => setMapZoom(1)}
-              className="p-1 text-[10px] font-mono text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg text-center"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center text-xs font-semibold tabular-nums text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg text-center"
               title="Restablecer vista"
             >
               1x
@@ -619,7 +619,7 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
           </div>
 
           {/* Lienzo del Mapa SVG Interactivo */}
-          <div className="flex-1 w-full h-full relative overflow-hidden rounded-2xl border border-slate-800/80 bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950 flex items-center justify-center select-none">
+          <div className="flex-1 w-full h-full relative overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950 flex items-center justify-center select-none">
             
             {/* Grilla Radar de Fondo */}
             <div 
@@ -631,7 +631,7 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
             />
 
             {/* Marcadores de Coordenadas Geográficas de Fondo */}
-            <div className="absolute bottom-3 left-4 text-[10px] font-mono text-slate-600 pointer-events-none flex items-center gap-3">
+            <div className="absolute bottom-3 left-4 text-xs text-slate-500 pointer-events-none flex items-center gap-3">
               <span>LAT 0.5°N - 12.8°N</span>
               <span>•</span>
               <span>LNG 79.2°W - 67.0°W</span>
@@ -735,7 +735,7 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
                   >
                     {/* Halo de Onda expansiva si está seleccionada o activa */}
                     {isSelected && (
-                      <div className="absolute -inset-3 rounded-full bg-indigo-500/30 animate-ping pointer-events-none" />
+                      <div className="absolute -inset-3 rounded-full bg-blue-500/25 motion-safe:animate-ping pointer-events-none" />
                     )}
 
                     {/* Contenedor del Pin */}
@@ -744,36 +744,36 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
                     }`}>
                       
                       {/* Badge Flotante con Datos Clave */}
-                      <div className={`mb-1.5 px-2 py-0.5 rounded-lg text-[10px] font-bold tracking-tight shadow-xl backdrop-blur-md flex items-center gap-1.5 whitespace-nowrap transition-all ${
+                      <div className={`mb-1.5 px-2 py-1 rounded-lg text-xs font-semibold shadow-lg flex items-center gap-1.5 whitespace-nowrap transition-all ${
                         isSelected 
-                          ? 'bg-slate-900 border-2 border-indigo-400 text-white shadow-indigo-500/20' 
-                          : 'bg-slate-900/90 border border-slate-700/80 text-slate-200 group-hover:border-slate-500'
+                          ? 'bg-slate-900 border-2 border-blue-400 text-white' 
+                          : 'bg-slate-900 border border-slate-700 text-slate-200 group-hover:border-slate-500'
                       }`}>
                         {isMain && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" title="Sede Matriz" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-blue-400 motion-safe:animate-pulse" title="Sede Matriz" />
                         )}
-                        <span className="font-mono text-white">{branch.code}</span>
+                        <span className="font-semibold tabular-nums text-white">{branch.code}</span>
                         <span className="text-slate-500">•</span>
                         <span className="text-slate-300 max-w-[90px] truncate">{branch.city}</span>
 
                         {/* Métrica Dinámica según vista activa */}
                         {activeMetricView === 'latency' && (
-                          <span className={`font-mono text-[9px] px-1 py-0.2 rounded font-black ${
-                            (latency || 0) < 50 ? 'bg-emerald-500/20 text-emerald-400' :
-                            (latency || 0) < 140 ? 'bg-amber-500/20 text-amber-400' : 'bg-red-500/20 text-red-400'
+                          <span className={`tabular-nums text-xs px-1.5 py-0.5 rounded-md font-bold ${
+                            (latency || 0) < 50 ? 'bg-emerald-500/15 text-emerald-300' :
+                            (latency || 0) < 140 ? 'bg-amber-500/15 text-amber-300' : 'bg-red-500/15 text-red-300'
                           }`}>
                             {latency !== undefined ? `${latency}ms` : 'Offline'}
                           </span>
                         )}
 
                         {activeMetricView === 'occupancy' && (
-                          <span className="font-mono text-[9px] px-1 py-0.2 rounded font-black bg-amber-500/20 text-amber-800 dark:text-amber-300">
+                          <span className="tabular-nums text-xs px-1.5 py-0.5 rounded-md font-bold bg-amber-500/15 text-amber-300">
                             {occupancyPct}%
                           </span>
                         )}
 
                         {activeMetricView === 'load' && (
-                          <span className="font-mono text-[9px] px-1 py-0.2 rounded font-black bg-indigo-500/20 text-indigo-800 dark:text-indigo-300">
+                          <span className="tabular-nums text-xs px-1.5 py-0.5 rounded-md font-bold bg-blue-500/15 text-blue-300">
                             {branch.systemLoad !== undefined ? `${branch.systemLoad}%` : 'N/A'}
                           </span>
                         )}
@@ -781,7 +781,7 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
 
                       {/* Pin Circular Principal */}
                       <div className={`relative w-7 h-7 rounded-full flex items-center justify-center shadow-xl border-2 transition-all ${statusBorder} ${
-                        isSelected ? 'ring-4 ring-indigo-500/40' : ''
+                        isSelected ? 'ring-4 ring-blue-500/40' : ''
                       } ${
                         branch.status === 'online' ? 'bg-slate-900 text-emerald-400' :
                         branch.status === 'warning' ? 'bg-slate-900 text-amber-400' : 'bg-slate-900 text-red-400'
@@ -793,19 +793,19 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
                         )}
                         {/* Indicador de Status Dot */}
                         <span className={`absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ${statusColor} border border-slate-950 ${
-                          branch.status === 'online' ? 'animate-pulse' : ''
+                          branch.status === 'online' ? 'motion-safe:animate-pulse' : ''
                         }`} />
                       </div>
 
                       {/* Barra de progreso de carga o latencia debajo del pin */}
-                      <div className="w-10 h-1 bg-slate-800 rounded-full mt-1 overflow-hidden border border-slate-700/60 shadow-xs">
+                      <div className="w-10 h-1 bg-slate-800 rounded-full mt-1 overflow-hidden border border-slate-700/60">
                         <div 
                           className={`h-full rounded-full transition-all duration-500 ${
                             activeMetricView === 'latency'
                               ? (latency || 0) < 50 ? 'bg-emerald-500' : (latency || 0) < 140 ? 'bg-amber-500' : 'bg-red-500'
                               : activeMetricView === 'occupancy'
                               ? occupancyPct > 80 ? 'bg-red-500' : occupancyPct > 50 ? 'bg-amber-500' : 'bg-emerald-500'
-                              : (branch.systemLoad || 0) > 80 ? 'bg-red-500' : 'bg-indigo-500'
+                              : (branch.systemLoad || 0) > 80 ? 'bg-red-500' : 'bg-blue-500'
                           }`}
                           style={{
                             width: activeMetricView === 'latency'
@@ -825,33 +825,33 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
         </div>
 
         {/* PANEL LATERAL DE TELEMETRÍA Y DETALLE (Columna 9 a 12) */}
-        <div className="lg:col-span-4 bg-slate-900/90 flex flex-col overflow-y-auto">
+        <div className="lg:col-span-4 bg-slate-900 flex flex-col overflow-y-auto">
           
           {/* Tarjeta de Detalle de la Sede Seleccionada */}
-          <div className="p-4 md:p-5 border-b border-slate-800 bg-slate-900">
+          <div className="px-5 pt-5 pb-4 border-b border-white/[0.07] bg-slate-900">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-400 font-bold border border-indigo-500/30">
+                  <span className="text-xs tabular-nums px-2 py-0.5 rounded-lg bg-blue-500/10 text-blue-300 font-semibold border border-blue-500/30">
                     {selectedBranch.code}
                   </span>
                   {selectedBranch.isCurrentBranch && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 font-bold">
+                    <span className="text-xs px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-300 font-semibold">
                       Esta Terminal
                     </span>
                   )}
-                  <span className={`text-[10px] px-2 py-0.5 rounded-md font-bold uppercase ${
-                    selectedBranch.status === 'online' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' :
-                    selectedBranch.status === 'warning' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
-                    'bg-red-500/20 text-red-400 border border-red-500/30'
+                  <span className={`text-xs px-2 py-0.5 rounded-lg font-semibold capitalize ${
+                    selectedBranch.status === 'online' ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30' :
+                    selectedBranch.status === 'warning' ? 'bg-amber-500/10 text-amber-300 border border-amber-500/30' :
+                    'bg-red-500/10 text-red-300 border border-red-500/30'
                   }`}>
                     {selectedBranch.status}
                   </span>
                 </div>
-                <h3 className="text-base font-black text-white mt-1.5 leading-snug">
+                <h3 className="font-display text-lg font-bold text-white mt-1.5 leading-snug">
                   {selectedBranch.name}
                 </h3>
-                <p className="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
+                <p className="text-[13px] text-slate-400 flex items-center gap-1.5 mt-0.5">
                   <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                   <span className="truncate">{selectedBranch.city} — {selectedBranch.address}</span>
                 </p>
@@ -863,7 +863,7 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
                   type="button"
                   onClick={() => handlePingSingleBranch(selectedBranch)}
                   disabled={testingSingleBranchId === selectedBranch.id}
-                  className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-400 hover:text-indigo-300 border border-slate-700 transition-colors shadow-xs cursor-pointer disabled:opacity-50 flex items-center gap-1.5 text-xs font-bold"
+                  className="min-h-[44px] px-4 rounded-xl border border-slate-600 bg-slate-900 hover:bg-slate-800 text-slate-100 transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5 text-sm font-semibold"
                   title="Ejecutar Ping individual a esta sede"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${testingSingleBranchId === selectedBranch.id ? 'animate-spin' : ''}`} />
@@ -876,7 +876,7 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
                       const base = selectedBranch.systemUrl.replace(/\/wolfzonepos/, '');
                       openWithSso(sso => (sso ? `${base}${base.includes('?') ? '&' : '?'}${sso}` : base)).catch(console.warn);
                     }}
-                    className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors shadow-xs cursor-pointer"
+                    className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-slate-600 bg-slate-900 hover:bg-slate-800 text-slate-100 transition-colors cursor-pointer"
                     title="Abrir consola de la sucursal con sesión iniciada (SSO)"
                   >
                     <ExternalLink className="w-4 h-4" />
@@ -886,26 +886,26 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
             </div>
 
             {/* Medidores Telemáticos de la Sede Seleccionada */}
-            <div className="grid grid-cols-2 gap-2 mt-4">
+            <div className="grid grid-cols-2 gap-3 mt-4">
               
               {/* Medidor de Latencia RTT */}
-              <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800 flex flex-col justify-between">
-                <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <div className="wz-surface rounded-2xl border border-white/[0.07] bg-slate-950/60 px-3.5 py-3 flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-slate-400">
                   <span className="flex items-center gap-1">
                     <Activity className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Latencia (RTT)</span>
                   </span>
-                  <span className={`text-[10px] font-bold ${getLatencyMeta(selectedBranch.latencyMs).color}`}>
+                  <span className={`text-xs font-semibold ${getLatencyMeta(selectedBranch.latencyMs).color}`}>
                     {getLatencyMeta(selectedBranch.latencyMs).label}
                   </span>
                 </div>
                 <div className="flex items-baseline gap-1 mt-1.5">
-                  <span className="text-lg font-black font-mono text-white">
+                  <span className="font-display text-2xl font-bold tabular-nums text-white">
                     {selectedBranch.latencyMs !== undefined ? selectedBranch.latencyMs : '--'}
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">ms</span>
+                  <span className="text-[13px] text-slate-400">ms</span>
                 </div>
-                <div className="w-full h-1 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                <div className="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
                   <div 
                     className={`h-full rounded-full ${
                       (selectedBranch.latencyMs || 0) < 50 ? 'bg-emerald-500' :
@@ -917,50 +917,50 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
               </div>
 
               {/* Medidor de Carga de CPU */}
-              <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800 flex flex-col justify-between">
-                <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <div className="wz-surface rounded-2xl border border-white/[0.07] bg-slate-950/60 px-3.5 py-3 flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-slate-400">
                   <span className="flex items-center gap-1">
-                    <Cpu className="w-3.5 h-3.5 text-indigo-400" />
+                    <Cpu className="w-3.5 h-3.5 text-blue-300" />
                     <span>Carga CPU</span>
                   </span>
-                  <span className={`text-[10px] font-bold ${getLoadMeta(selectedBranch.systemLoad).color}`}>
+                  <span className={`text-xs font-semibold ${getLoadMeta(selectedBranch.systemLoad).color}`}>
                     {getLoadMeta(selectedBranch.systemLoad).label}
                   </span>
                 </div>
                 <div className="flex items-baseline gap-1 mt-1.5">
-                  <span className="text-lg font-black font-mono text-white">
+                  <span className="font-display text-2xl font-bold tabular-nums text-white">
                     {selectedBranch.systemLoad !== undefined ? selectedBranch.systemLoad : 28}
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">%</span>
+                  <span className="text-[13px] text-slate-400">%</span>
                 </div>
-                <div className="w-full h-1 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                <div className="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
                   <div 
-                    className="h-full rounded-full bg-indigo-500"
+                    className="h-full rounded-full bg-blue-500"
                     style={{ width: `${selectedBranch.systemLoad !== undefined ? selectedBranch.systemLoad : 28}%` }}
                   />
                 </div>
               </div>
 
               {/* Medidor de Ocupación de Celdas */}
-              <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800 flex flex-col justify-between">
-                <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <div className="wz-surface rounded-2xl border border-white/[0.07] bg-slate-950/60 px-3.5 py-3 flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-slate-400">
                   <span className="flex items-center gap-1">
                     <Car className="w-3.5 h-3.5 text-amber-400" />
                     <span>Ocupación</span>
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-slate-300">
+                  <span className="text-xs font-semibold tabular-nums text-slate-300">
                     {selectedBranch.occupiedSpots}/{selectedBranch.totalSpots}
                   </span>
                 </div>
                 <div className="flex items-baseline gap-1 mt-1.5">
-                  <span className="text-lg font-black font-mono text-amber-300">
+                  <span className="font-display text-2xl font-bold tabular-nums text-amber-300">
                     {selectedBranch.totalSpots > 0 
                       ? Math.round((selectedBranch.occupiedSpots / selectedBranch.totalSpots) * 100) 
                       : 0}
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">%</span>
+                  <span className="text-[13px] text-slate-400">%</span>
                 </div>
-                <div className="w-full h-1 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                <div className="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
                   <div 
                     className="h-full rounded-full bg-amber-500"
                     style={{ 
@@ -973,23 +973,23 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
               </div>
 
               {/* Medidor de Memoria RAM */}
-              <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800 flex flex-col justify-between">
-                <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <div className="wz-surface rounded-2xl border border-white/[0.07] bg-slate-950/60 px-3.5 py-3 flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-slate-400">
                   <span className="flex items-center gap-1">
                     <HardDrive className="w-3.5 h-3.5 text-cyan-400" />
                     <span>Memoria RAM</span>
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-cyan-400">
+                  <span className="text-xs font-semibold tabular-nums text-cyan-300">
                     {selectedBranch.memoryUsage || 45}%
                   </span>
                 </div>
                 <div className="flex items-baseline gap-1 mt-1.5">
-                  <span className="text-lg font-black font-mono text-white">
+                  <span className="font-display text-2xl font-bold tabular-nums text-white">
                     {selectedBranch.memoryUsage || 45}
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">%</span>
+                  <span className="text-[13px] text-slate-400">%</span>
                 </div>
-                <div className="w-full h-1 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                <div className="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
                   <div 
                     className="h-full rounded-full bg-cyan-500"
                     style={{ width: `${selectedBranch.memoryUsage || 45}%` }}
@@ -999,34 +999,34 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
             </div>
 
             {/* Fila Informativa de Red y Software */}
-            <div className="mt-3 pt-3 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-[11px]">
+            <div className="mt-4 pt-4 border-t border-white/[0.07] grid grid-cols-2 gap-3 text-[13px]">
               <div>
-                <span className="text-slate-500 block text-[10px]">IP WAN / HOST:</span>
-                <span className="font-mono text-cyan-300 font-bold break-all">
+                <span className="text-slate-400 block text-xs font-medium">IP WAN / HOST:</span>
+                <span className="tabular-nums text-cyan-300 font-semibold break-all">
                   {selectedBranch.domain || selectedBranch.reportedPublicIp || selectedBranch.publicIp || selectedBranch.ipAddress || '127.0.0.1'}
                 </span>
                 {selectedBranch.localIp && (
-                  <span className="text-[10px] text-slate-400 block font-mono">LAN: {selectedBranch.localIp}:{selectedBranch.port || 3000}</span>
+                  <span className="text-xs text-slate-400 block tabular-nums">LAN: {selectedBranch.localIp}:{selectedBranch.port || 3000}</span>
                 )}
               </div>
               <div>
-                <span className="text-slate-500 block text-[10px]">Versión Software:</span>
-                <span className="font-mono text-emerald-400 font-bold">
+                <span className="text-slate-400 block text-xs font-medium">Versión Software:</span>
+                <span className="tabular-nums text-emerald-300 font-semibold">
                   {selectedBranch.currentAppVersion || 'v2.5.0-enterprise'}
                 </span>
                 {selectedBranch.pingMethod && (
-                  <span className="text-[10px] text-indigo-400 block font-mono">Sondeo: {selectedBranch.pingMethod.toUpperCase()} ({selectedBranch.latencyMs || 0}ms)</span>
+                  <span className="text-xs text-blue-300 block tabular-nums">Sondeo: {selectedBranch.pingMethod.toUpperCase()} ({selectedBranch.latencyMs || 0}ms)</span>
                 )}
               </div>
               <div>
-                <span className="text-slate-500 block text-[10px]">Recaudo Hoy:</span>
-                <span className="font-mono text-emerald-400 font-bold">
+                <span className="text-slate-400 block text-xs font-medium">Recaudo Hoy:</span>
+                <span className="tabular-nums text-emerald-300 font-semibold">
                   {formatCurrency(selectedBranch.todayRevenue || 0)}
                 </span>
               </div>
               <div>
-                <span className="text-slate-500 block text-[10px]">FarmaDesk ID:</span>
-                <span className="font-mono text-cyan-400 font-bold">
+                <span className="text-slate-400 block text-xs font-medium">FarmaDesk ID:</span>
+                <span className="tabular-nums text-cyan-300 font-semibold">
                   {selectedBranch.farmadeskId || 'N/A'}
                 </span>
               </div>
@@ -1034,21 +1034,21 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
           </div>
 
           {/* Lista Buscable de Todas las Sedes */}
-          <div className="p-3 border-b border-slate-800 bg-slate-900/70">
+          <div className="px-5 py-3 border-b border-white/[0.07] bg-slate-900">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar sucursal por código, ciudad o nombre..."
-                className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-indigo-500 transition-colors"
+                className="w-full min-h-[48px] pl-10 pr-3.5 rounded-xl bg-slate-800 border border-slate-600 text-base text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-500/25 focus:border-blue-500 transition-colors"
               />
             </div>
           </div>
 
           {/* Tabla / Lista de Sucursales */}
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-800/60 p-2 space-y-1">
+          <div className="flex-1 overflow-y-auto p-3 space-y-1.5">
             {filteredBranches.map(branch => {
               const isSelected = selectedBranch.id === branch.id;
               const latency = branch.latencyMs;
@@ -1060,9 +1060,9 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
                 <div
                   key={branch.id}
                   onClick={() => handleSelect(branch)}
-                  className={`p-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                  className={`min-h-[56px] px-3.5 py-3 rounded-2xl transition cursor-pointer flex items-center justify-between gap-3 ${
                     isSelected 
-                      ? 'bg-indigo-600/20 border border-indigo-500/40 text-white' 
+                      ? 'bg-blue-500/10 border border-blue-500/40 text-white' 
                       : 'hover:bg-slate-800/60 text-slate-300 border border-transparent'
                   }`}
                 >
@@ -1073,10 +1073,10 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
                     }`} />
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-xs font-bold text-white">{branch.code}</span>
-                        <span className="text-[11px] text-slate-400 truncate font-medium">{branch.name}</span>
+                        <span className="text-sm font-bold tabular-nums text-white">{branch.code}</span>
+                        <span className="text-[13px] text-slate-300 truncate font-medium">{branch.name}</span>
                       </div>
-                      <div className="text-[10px] text-slate-500 truncate mt-0.5">
+                      <div className="text-xs text-slate-400 truncate mt-0.5">
                         {branch.city} • Cajas POS: {branch.posPointsCount || 1}
                       </div>
                     </div>
@@ -1086,37 +1086,37 @@ export const CentralDashboard: React.FC<CentralDashboardProps> = ({
                     <div>
                       <div className="flex items-center justify-end gap-1">
                         <Activity className="w-3 h-3 text-slate-400" />
-                        <span className={`text-[11px] font-mono font-bold ${
+                        <span className={`text-[13px] tabular-nums font-semibold ${
                           (latency || 0) < 50 ? 'text-emerald-400' :
                           (latency || 0) < 140 ? 'text-amber-400' : 'text-red-400'
                         }`}>
                           {latency !== undefined ? `${latency}ms` : '--'}
                         </span>
                       </div>
-                      <div className="text-[10px] font-mono text-slate-400">
+                      <div className="text-xs tabular-nums text-slate-400">
                         {occPct}% ocup.
                       </div>
                     </div>
-                    <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'text-indigo-400 translate-x-0.5' : 'text-slate-600'}`} />
+                    <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'text-blue-300 translate-x-0.5' : 'text-slate-500'}`} />
                   </div>
                 </div>
               );
             })}
 
             {filteredBranches.length === 0 && (
-              <div className="p-8 text-center text-slate-500 text-xs">
+              <div className="px-4 py-8 text-center text-slate-400 text-sm">
                 No se encontraron sucursales con los filtros aplicados.
               </div>
             )}
           </div>
 
           {/* Footer de Estado de Sincronización */}
-          <div className="p-3 border-t border-slate-800 bg-slate-950/80 text-[11px] text-slate-400 flex items-center justify-between">
+          <div className="px-5 py-3 border-t border-white/[0.07] bg-slate-950 text-[13px] text-slate-400 flex items-center justify-between">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span>Conectividad Encriptada TLS</span>
             </span>
-            <span className="font-mono text-slate-500">
+            <span className="tabular-nums text-slate-400">
               {stats.online} de {stats.total} nodos operativos
             </span>
           </div>
