@@ -1,7 +1,7 @@
 # Roadmap — WolfZone POS
 
 Qué viene, en qué orden y cuándo está terminado cada punto. Lo ya hecho vive en la [bitácora](BITACORA.md).
-**Regla:** al terminar un punto, se borra de aquí y se anota en el historial de la bitácora; al decidir algo nuevo, se agrega aquí con prioridad y criterio de terminado.
+**Regla:** se LEE al planear. Cuando un punto se termina, se BORRA de aquí y se anota en el historial de la [bitácora](BITACORA.md), en el mismo commit. Al decidir algo nuevo, se agrega aquí con prioridad y criterio de terminado. Vale para cualquier persona o herramienta de IA (ver [`AGENTS.md`](../AGENTS.md)).
 
 _Última actualización: 2026-11-27 (tarde)_
 
