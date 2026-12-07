@@ -666,6 +666,7 @@ export interface UserPermissions {
   canManageDatabase: boolean;              // Gestionar BD local, backups y restauración
   canSellProducts?: boolean;               // Vender productos de la tienda (POS)
   canManageProducts?: boolean;             // Crear y editar el catálogo de productos (POS)
+  canAdjustInventory?: boolean;             // Ajustes y conteos físicos de inventario (POS)
   canManageUsers: boolean;                 // Administrar usuarios y permisos (Exclusivo Maestro)
   canAccessCentralHub?: boolean;           // Acceder al Módulo Servidor Central & Monitoreo Multi-Sucursal
   canPublishCentralUpdates?: boolean;      // Publicar y despachar cambios de precios/gastos a sucursales

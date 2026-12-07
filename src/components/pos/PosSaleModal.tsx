@@ -70,6 +70,7 @@ export function PosSaleModal({ isOpen, onClose, shiftId, terminalId, canDiscount
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [sale, setSale] = useState<PosSaleResult | null>(null);
+  const [stockAlerts, setStockAlerts] = useState<{ name: string; balance: number }[]>([]);
   const scanRef = useRef<HTMLInputElement>(null);
   const amountRef = useRef<HTMLInputElement>(null);
 
@@ -179,7 +180,7 @@ export function PosSaleModal({ isOpen, onClose, shiftId, terminalId, canDiscount
     setBusy(true);
     setError('');
     try {
-      const r = await api<{ sale: PosSaleResult }>('/api/pos/sales', {
+      const r = await api<{ sale: PosSaleResult; stockAlerts?: { name: string; balance: number }[] }>('/api/pos/sales', {
         method: 'POST',
         body: JSON.stringify({
           shiftId, terminalId, globalDiscountPct: globalDiscount, expectedTotal: total,
@@ -188,6 +189,7 @@ export function PosSaleModal({ isOpen, onClose, shiftId, terminalId, canDiscount
         }),
       });
       setSale(r.sale);
+      setStockAlerts(r.stockAlerts || []);
       setStage('done');
       onSaleRegistered(r.sale);
     } catch (e: any) {
@@ -234,6 +236,12 @@ export function PosSaleModal({ isOpen, onClose, shiftId, terminalId, canDiscount
               <CheckCircle2 className="h-6 w-6" />
               <span className="font-display text-xl font-bold">Venta #{sale.saleNumber} registrada</span>
             </div>
+            {stockAlerts.length > 0 && (
+              <div className="flex max-w-lg items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>Reponer: {stockAlerts.map(a => `${a.name} (quedan ${a.balance.toLocaleString('es-CO')})`).join(', ')}.</span>
+              </div>
+            )}
             {sale.change > 0 && (
               <div className="rounded-2xl border border-amber-200 bg-amber-50 px-6 py-3 text-center dark:border-amber-500/30 dark:bg-amber-500/10">
                 <div className="text-[13px] font-medium text-amber-900 dark:text-amber-200">Vueltas</div>

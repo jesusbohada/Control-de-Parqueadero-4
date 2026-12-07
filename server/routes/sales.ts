@@ -9,6 +9,8 @@ import crypto from 'node:crypto';
 import pool, { isPostgresReady } from '../../src/db.ts';
 import { requirePermission, hasPermission } from '../auth.ts';
 import { computeSale, checkPayments, validateLine, SaleLineInput, PaymentInput } from '../../src/services/pos/totals.ts';
+import { recordStockMovement } from '../posLedger.ts';
+import { isLowStock } from '../../src/services/pos/stock.ts';
 
 const canSell = requirePermission('canSellProducts');
 const MAX_LINES = 300;
@@ -89,7 +91,7 @@ export function registerSaleRoutes(app: express.Express) {
       // Catálogo e impuestos vigentes (fuente de verdad de precios).
       const ids = [...new Set(items.map(i => i.productId))];
       const prod = await client.query(
-        `SELECT p.id, p.sku, p.name, p.sale_price, p.average_cost, p.is_active, p.tax_id, t.rate AS tax_rate, t.kind AS tax_kind
+        `SELECT p.id, p.sku, p.name, p.sale_price, p.average_cost, p.is_active, p.tax_id, p.product_type, p.min_stock, t.rate AS tax_rate, t.kind AS tax_kind
          FROM pos_products p LEFT JOIN pos_taxes t ON t.id = p.tax_id WHERE p.id = ANY($1)`, [ids]);
       const byId = new Map(prod.rows.map(r => [r.id, r]));
 
@@ -138,6 +140,22 @@ export function registerSaleRoutes(app: express.Express) {
         `, [newId('si'), id, l.productId, l.sku, l.name, l.quantity, pesos(l.unitPriceCents), pesos(l.discountCents), l.taxId, l.taxRate,
             pesos(l.baseCents), pesos(l.taxCents), pesos(l.totalCents), pesos(l.unitCostCents || 0)]);
       }
+      // Inventario: cada producto inventariable descuenta existencias en esta misma transacción.
+      // Se permite quedar en negativo (no frenar la fila); se avisa como alerta.
+      const stockAlerts: { productId: string; name: string; balance: number; minStock: number }[] = [];
+      const qtyByProduct = new Map<string, number>();
+      for (const l of totals.lines) qtyByProduct.set(l.productId, Math.round(((qtyByProduct.get(l.productId) || 0) + l.quantity) * 1000) / 1000);
+      for (const [productId, qty] of qtyByProduct) {
+        const p = byId.get(productId);
+        if (p?.product_type !== 'stock') continue;
+        const mv = await recordStockMovement(client, {
+          productId, type: 'venta', quantity: -qty, unitCost: Number(p.average_cost) || 0,
+          refType: 'sale', refId: id, notes: `Venta #${ins.rows[0].sale_number}`, operator: req.auth?.username || '', allowNegative: true,
+        });
+        if (mv.balanceAfter < 0 || isLowStock(mv.balanceAfter, Number(p.min_stock) || 0)) {
+          stockAlerts.push({ productId, name: p.name, balance: mv.balanceAfter, minStock: Number(p.min_stock) || 0 });
+        }
+      }
       for (const p of payments) {
         await client.query('INSERT INTO pos_sale_payments (id, sale_id, method, amount, reference) VALUES ($1,$2,$3,$4,$5)',
           [newId('sp'), id, p.method, pesos(p.amountCents), p.reference || null]);
@@ -156,7 +174,7 @@ export function registerSaleRoutes(app: express.Express) {
         taxId: l.taxId, taxRate: l.taxRate, base: pesos(l.baseCents), tax: pesos(l.taxCents), total: pesos(l.totalCents),
       }));
       sale.payments = payments.map(p => ({ method: p.method, amount: pesos(p.amountCents), reference: p.reference || '' }));
-      res.json({ success: true, sale });
+      res.json({ success: true, sale, stockAlerts });
     } catch (err: any) {
       await client.query('ROLLBACK').catch(() => {});
       res.status(500).json({ success: false, error: err.message });

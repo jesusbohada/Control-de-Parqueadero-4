@@ -216,3 +216,29 @@ CREATE TABLE IF NOT EXISTS pos_sale_payments (
     reference VARCHAR(120)
 );
 CREATE INDEX IF NOT EXISTS idx_pos_sale_payments_sale ON pos_sale_payments(sale_id);
+
+-- POS de tienda (Fase 4.3): libro de movimientos de inventario (única fuente de las existencias)
+CREATE TABLE IF NOT EXISTS pos_stock_levels (
+    product_id VARCHAR(100) NOT NULL,
+    warehouse_id VARCHAR(100) NOT NULL,
+    quantity NUMERIC(14,3) NOT NULL DEFAULT 0,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (product_id, warehouse_id)
+);
+
+CREATE TABLE IF NOT EXISTS pos_stock_movements (
+    id VARCHAR(100) PRIMARY KEY,
+    product_id VARCHAR(100) NOT NULL,
+    warehouse_id VARCHAR(100) NOT NULL,
+    movement_type VARCHAR(30) NOT NULL,
+    quantity NUMERIC(14,3) NOT NULL,
+    balance_after NUMERIC(14,3) NOT NULL,
+    unit_cost NUMERIC(14,4) NOT NULL DEFAULT 0,
+    ref_type VARCHAR(30),
+    ref_id VARCHAR(100),
+    notes VARCHAR(255),
+    operator VARCHAR(100),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_pos_stock_mov_product ON pos_stock_movements(product_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_pos_stock_mov_ref ON pos_stock_movements(ref_type, ref_id);
