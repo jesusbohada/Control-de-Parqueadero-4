@@ -14,11 +14,11 @@ Nunca escribir claves, tokens, contraseñas ni contenido de `.env` en estos docu
 
 ## Qué es
 
-WolfZone POS: POS de parqueadero multi-sede (entradas/salidas, cobro y tarifas, turnos y cierres de caja, abonados, contabilidad PUC, facturación DIAN, impresión térmica, ANPR/pronósticos con IA y agente remoto FarmaDesk). Topología: un **Servidor Central** y varias **sedes**; las sedes con `CENTRAL_SERVER_URL` + `SYNC_SHARED_KEY` traen los usuarios del Central. Más contexto: [`README.md`](README.md).
+WolfZone POS: POS de parqueadero multi-sede (entradas/salidas, cobro y tarifas, turnos y cierres de caja, abonados, contabilidad PUC, facturación DIAN, impresión térmica, ANPR/pronósticos con IA y agente remoto FarmaDesk) y, desde diciembre 2026, **POS de tienda** (catálogo, ventas, inventario y compras; Fase 4 del roadmap). Topología: un **Servidor Central** y varias **sedes**; las sedes con `CENTRAL_SERVER_URL` + `SYNC_SHARED_KEY` traen los usuarios del Central. Más contexto: [`README.md`](README.md).
 
 ## Stack y arquitectura
 
-- **Backend:** `server.ts` (Express + `pg`, ~0.5k líneas: arranque y middleware) + módulos en `server/`: `auth.ts` (seguridad), `centralSync.ts` (sync servidor↔servidor), `ws.ts` (hub WebSocket) y `routes/*.ts` (`registerXRoutes(app, deps)`: ai, audit, bootstrap, configs, databaseMaintenance, dian, farmadesk, postgresAdmin, printing, shifts, spots, subscribers, sync, system, tickets, users). Rutas nuevas: en el módulo de `server/routes/` correspondiente, no en `server.ts`.
+- **Backend:** `server.ts` (Express + `pg`, ~0.5k líneas: arranque y middleware) + módulos en `server/`: `auth.ts` (seguridad), `centralSync.ts` (sync servidor↔servidor), `ws.ts` (hub WebSocket) y `routes/*.ts` (`registerXRoutes(app, deps)`: ai, audit, bootstrap, configs, databaseMaintenance, dian, farmadesk, postgresAdmin, printing, shifts, spots, subscribers, sync, system, tickets, users; POS de tienda: products, sales, inventory, purchases). `server/posLedger.ts` es el único punto que mueve existencias. Rutas nuevas: en el módulo de `server/routes/` correspondiente, no en `server.ts`.
 - **Puertos:** 3000 (LAN), 3001 (WAN sucursales), 9050 (FarmaDesk).
 - **Frontend:** React 19 + Vite 6 + Tailwind 4, en `src/`. Entrada `src/App.tsx` (~5.9k líneas).
 - **BD:** PostgreSQL 16 (`database_schema.sql`). `src/db.ts` usa `DATABASE_URL` (.env) y nunca cambia a otra base (solo prueba otros puertos/claves locales para la misma base); fallback en memoria si PG no está listo. Al probar servidores, verificar en el log a qué base conectó.
@@ -43,6 +43,8 @@ WolfZone POS: POS de parqueadero multi-sede (entradas/salidas, cobro y tarifas, 
 - Tipos/permisos RBAC: `src/types.ts` (`UserPermissions`).
 - Sync central ↔ sucursales: `server/routes/sync.ts` (`/api/sync/*`), `src/services/centralSyncService.ts`.
 - Tickets/turnos: `server/routes/tickets.ts`, `server/routes/shifts.ts`, `src/components/OperationsView.tsx`, `src/components/CashShiftModal.tsx`.
+- POS de tienda: lógica pura en `src/services/pos/` (`catalog`, `totals`, `stock`, `costing`, con pruebas en `tests/pos*.test.ts`), rutas en `server/routes/{products,sales,inventory,purchases}.ts`, pantallas en `src/components/pos/`, tablas `pos_*` en `src/db.ts` (`INIT_SCHEMA_SQL`, idempotente) y espejo en `database_schema.sql`. Diseño: `docs/superpowers/specs/2026-12-07-pos-inventario-design.md`.
+- Probar el servidor con datos: crear una base temporal (p. ej. `wolfzone_pos_selftest`), apuntar `DATABASE_URL` a ella, correr `initDatabase()`, confirmar el nombre de la base y borrarla al final (`DROP DATABASE ... WITH (FORCE)`). Nunca contra la base real.
 
 ## Reglas de trabajo
 
