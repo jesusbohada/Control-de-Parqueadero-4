@@ -26,6 +26,7 @@ export type ActiveWorkspaceView =
   | 'pos_products'
   | 'pos_sale'
   | 'pos_inventory'
+  | 'pos_purchases'
   | 'agreements';
 
 export interface ProtectedRouteConfig {

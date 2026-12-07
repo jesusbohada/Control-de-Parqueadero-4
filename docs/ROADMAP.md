@@ -53,8 +53,8 @@ La app vende productos además de tickets. Diseño completo: [`superpowers/specs
 
 | # | Tarea | Depende de | Terminado cuando |
 |---|---|---|---|
-| 4.4 | **Compras y proveedores** con costo promedio ponderado | 4.3 | Prueba de costo promedio; márgenes correctos |
 | 4.5 | **DIAN y clientes**: documento equivalente POS electrónico / factura, devoluciones y notas crédito | 4.2 | Validado en simulador y en pruebas del proveedor. **Requisito para vender productos en operación real** |
+| 4.8 | **Anular ventas** (devuelve existencias y revierte el ingreso del turno, con permiso y auditoría) y **pago de compras desde caja** (egreso del turno) | — | Anulación probada: existencias, turno y auditoría cuadran |
 | 4.6 | **Multi-sede y reportes**: sync del catálogo, existencias por sede, traslados, reportes, asientos PUC | 4.3, 0.2 | El Central ve ventas y existencias de cada sede |
 | 4.7 | **Extras**: ticket + productos en un solo cobro, lotes y vencimientos, promociones y combos | 4.5 | Según prioridad tras uso real |
 
