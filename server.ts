@@ -24,6 +24,7 @@ import { registerSystemRoutes } from './server/routes/system.ts';
 import { registerPrintingRoutes } from './server/routes/printing.ts';
 import { registerFarmadeskRoutes } from './server/routes/farmadesk.ts';
 import { registerSubscriberRoutes } from './server/routes/subscribers.ts';
+import { registerProductRoutes } from './server/routes/products.ts';
 import { registerDatabaseMaintenanceRoutes } from './server/routes/databaseMaintenance.ts';
 import { registerAuditRoutes } from './server/routes/audit.ts';
 import { registerPostgresAdminRoutes } from './server/routes/postgresAdmin.ts';
@@ -402,6 +403,7 @@ async function startServer() {
   registerAuditRoutes(app);
   registerDatabaseMaintenanceRoutes(app);
   registerSubscriberRoutes(app);
+  registerProductRoutes(app);
   registerPrintingRoutes(app, { currentDir });
   registerFarmadeskRoutes(app, { PORT, limitPin });
   const { extractClientIp, loadAndValidateBranchesTelemetry, saveBranchesTelemetry } = registerSyncRoutes(app, { PORT, broadcastToAdmins: (branchId: string, payload: any) => wsHub.broadcastToAdmins(branchId, payload), getAllStoredPins });

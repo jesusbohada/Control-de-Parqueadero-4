@@ -123,6 +123,7 @@ import { CommercialAgreementsModal } from './components/CommercialAgreementsModa
 import { SpotsManagementModal } from './components/SpotsManagementModal';
 import { GlobalErrorBoundary } from './components/GlobalErrorBoundary';
 import { SubscribersModal } from './components/SubscribersModal';
+import { ProductsCatalogModal } from './components/pos/ProductsCatalogModal';
 import { CentralHubModal } from './components/CentralHubModal';
 import { BranchSyncModal } from './components/BranchSyncModal';
 import { SoftwareUpdaterModal } from './components/SoftwareUpdaterModal';
@@ -3039,6 +3040,8 @@ export default function App() {
       subscribers: { view: 'subscribers', category: 'operations' },
       abonados: { view: 'subscribers', category: 'operations' },
       mensualidades: { view: 'subscribers', category: 'operations' },
+      productos: { view: 'pos_products', category: 'operations' },
+      tienda: { view: 'pos_products', category: 'operations' },
     };
 
     if (requested && viewCategoryMap[requested]) {
@@ -3099,6 +3102,7 @@ export default function App() {
       case 'printer_config': return 'Impresoras POS';
       case 'database': return 'Base de Datos';
       case 'subscribers': return 'Abonados / Mensualidades';
+      case 'pos_products': return 'Productos (Tienda)';
       case 'agreements': return 'Convenios Comerciales';
       default: return 'Espacio de Trabajo';
     }
@@ -3111,6 +3115,7 @@ export default function App() {
       case 'spots':
       case 'anpr_camera':
       case 'subscribers':
+      case 'pos_products':
         return 'operations';
       case 'cash':
       case 'cash_history':
@@ -3282,6 +3287,11 @@ export default function App() {
           return { allowed: false, name: 'Abonados y Mensualidades' };
         }
         break;
+      case 'pos_products':
+        if (!perms.canManageProducts) {
+          return { allowed: false, name: 'Productos (Tienda)' };
+        }
+        break;
       case 'anpr_camera':
         if (!perms.canViewANPRCameraModule && user.role !== 'supervisor') {
           return { allowed: false, name: 'Cámara ANPR' };
@@ -3426,6 +3436,7 @@ export default function App() {
         agent_skills: 'config',
         printer_config: 'config',
         subscribers: 'operations',
+        pos_products: 'operations',
       };
       setActiveCategory(catMap[newView] || 'operations');
     }
@@ -5529,6 +5540,13 @@ export default function App() {
           onDelete={handleDeletePrinter}
           businessInfo={businessInfo}
           onUpdateBusinessInfo={handleSaveBusinessInfo}
+        />
+
+        {/* POS de tienda: catálogo de productos */}
+        <ProductsCatalogModal
+          isOpen={activeView === 'pos_products'}
+          onClose={() => handleSwitchView('operations', 'operations')}
+          canManage={currentUser?.role === 'master' || Boolean(currentUser?.permissions?.canManageProducts)}
         />
 
         {/* Modal de Gestión de Abonados y Mensualidades */}

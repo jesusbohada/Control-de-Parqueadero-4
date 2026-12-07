@@ -664,6 +664,8 @@ export interface UserPermissions {
   canConfigurePrinters?: boolean;          // Configurar impresora térmica, encabezado y formato de ticket
   canConfigureDianInvoicing?: boolean;     // Modificar parámetros de Facturación Electrónica DIAN
   canManageDatabase: boolean;              // Gestionar BD local, backups y restauración
+  canSellProducts?: boolean;               // Vender productos de la tienda (POS)
+  canManageProducts?: boolean;             // Crear y editar el catálogo de productos (POS)
   canManageUsers: boolean;                 // Administrar usuarios y permisos (Exclusivo Maestro)
   canAccessCentralHub?: boolean;           // Acceder al Módulo Servidor Central & Monitoreo Multi-Sucursal
   canPublishCentralUpdates?: boolean;      // Publicar y despachar cambios de precios/gastos a sucursales

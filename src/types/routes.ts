@@ -23,6 +23,7 @@ export type ActiveWorkspaceView =
   | 'database'
   | 'agent_skills'
   | 'subscribers'
+  | 'pos_products'
   | 'agreements';
 
 export interface ProtectedRouteConfig {
