@@ -1,7 +1,7 @@
 # Bitácora del proyecto — WolfZone POS (Control de Parqueadero)
 
 Documento vivo: qué es el sistema, qué se ha hecho, en qué estado está cada equipo, qué falta y qué riesgos siguen abiertos.
-**Regla:** se lee al empezar una sesión de trabajo y se actualiza al cerrar cada cambio (PR integrado, despliegue, decisión).
+**Regla:** se LEE al empezar a trabajar y se ACTUALIZA al cerrar cada cambio (PR integrado, despliegue, decisión), en el mismo commit/PR. Vale para cualquier persona o herramienta de IA que trabaje en el proyecto (ver [`AGENTS.md`](../AGENTS.md)).
 Nunca escribir aquí claves, tokens ni contenido de `.env`.
 
 _Última actualización: 2026-11-27 (tarde)_
@@ -14,13 +14,14 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 
 - **Topología:** un **Servidor Central** y varias **sedes** (sucursales). Las sedes con `CENTRAL_SERVER_URL` + `SYNC_SHARED_KEY` traen los usuarios del Central.
 - **Stack:** Express + PostgreSQL 16 (`server.ts` + `server/`), React 19 + Vite 6 + Tailwind 4 (`src/`). Puertos 3000 (LAN), 3001 (WAN sucursales), 9050 (FarmaDesk).
-- Detalle técnico y reglas de trabajo: [`CLAUDE.md`](../CLAUDE.md).
+- Detalle técnico y reglas de trabajo: [`AGENTS.md`](../AGENTS.md) (entrada común para todas las herramientas de IA).
 
 ## 2. Documentos relacionados
 
 | Documento | Para qué |
 |---|---|
-| [`CLAUDE.md`](../CLAUDE.md) | Stack, comandos, reglas de seguridad y de trabajo |
+| [`AGENTS.md`](../AGENTS.md) | Entrada común para cualquier herramienta de IA: stack, comandos, reglas e integraciones |
+| [`CLAUDE.md`](../CLAUDE.md) / [`GEMINI.md`](../GEMINI.md) | Lo específico de Claude / puntero para Antigravity-Gemini |
 | [`docs/ROADMAP.md`](ROADMAP.md) | Lo que viene: fases, prioridades y criterio de terminado |
 | [`docs/DESPLIEGUE_SEGURIDAD_2026-11.md`](DESPLIEGUE_SEGURIDAD_2026-11.md) | Pasos para llevar la actualización de seguridad al Central y a las sedes |
 | [`MANUAL_INSTALACION_SERVIDOR_Y_SUCURSALES.md`](../MANUAL_INSTALACION_SERVIDOR_Y_SUCURSALES.md) | Instalación (oct-2026; no incluye los cambios de noviembre) |
@@ -29,30 +30,33 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 
 ## 3. Historial de cambios integrados en `main`
 
-| PR | Fecha | Cambio |
-|---|---|---|
-| #1 | 2026-11-26 | **Seguridad fases 1 y 1b + estabilidad:** toda la API exige sesión, claves en hash scrypt, permisos (RBAC) en el servidor, WebSocket autenticado, límite de intentos de login, cambio obligatorio de clave de fábrica, pruebas de tarifas/contabilidad/seguridad con CI, 0 errores de TypeScript, corrección de doble conteo de descuentos en PUC |
-| #2 | 2026-11-26 | Sincronización servidor↔servidor; la clave de sync solo sirve para rutas de nodo |
-| #3 | 2026-11-26 | `server.ts` dividido en módulos `server/routes/*` |
-| #4 | 2026-11-26 | Permisos exigidos en rutas de tickets y plazas |
-| #5 | 2026-11-26 | Hub WebSocket movido a `server/ws.ts` |
-| #6 | 2026-11-26 | Limpieza de imports sin uso |
-| #7 | 2026-11-26 | Usuarios de fábrica creados al arrancar con base vacía |
-| #8 | 2026-11-26 | Guía de despliegue de la actualización de seguridad |
-| #9 | 2026-11-26 | La app nunca cambia a otra base de datos si falla `DATABASE_URL` |
-| #10 | 2026-11-26 | **Patio POS nuevo** (claro/oscuro) con selector Clásica/Nueva por usuario; además, el usuario exacto gana sobre el alias de login cajero/caja |
-| #11 | 2026-11-27 | **Mapa de plazas nuevo** (claro/oscuro) con el mismo selector |
-| #12 | 2026-11-27 | **Efecto Cristal** opcional (por usuario, apagado por defecto) en las vistas nuevas |
-| #15 | 2026-11-27 | **Rediseño completo del Patio sin perder funciones:** se retiró el Patio nuevo recortado (ocultaba medios de pago, descuentos, convenios, ticket perdido, DIAN, placa extranjera, ANPR y la tabla) y se rediseñó la pantalla completa cambiando solo estilos (verificado con `scripts/check-style-only.ts`). El Mapa nuevo quedó con todo lo del clásico. Cristal también en el Patio |
-| #16 | 2026-11-27 | **Rediseño de Turno y caja** (arqueo, cierre del día, gastos/recogidas/ingresos, histórico integrado, modales de impresión, comprobante y PIN) solo en estilos (checker OK); el comprobante térmico impreso no se tocó. Corregido: el horario de cada arqueo cerrado mostraba la fecha fija "19/10/2026" en vez de la real |
-| #17 | 2026-11-27 | Rediseño del **panel histórico de arqueos y cierres** (`CashShiftsHistoryModal`, también en Reportes) y sus modales (recálculo, notas, auditoría, marco de impresión), solo estilos; comprobante imprimible intacto |
-| #18 | 2026-11-27 | Rediseño de **Abonados** (`SubscribersModal`): métricas, filtros, tabla con estados activo/por vencer/vencido y formulario de alta/edición, solo estilos |
-| #19 | 2026-11-27 | Rediseño de **Reportes** (`RealTimeReports`, `ExecutiveSummaryReport`): resumen, contable PUC/DIAN, análisis, IA, histórico de tickets y cierres, solo estilos. Corregido: con cierres sin total se mostraban **$440.000 inventados** (dato de demostración), y una fecha fija "19/10/2026" en los arqueos |
-| #20 | 2026-11-27 | Rediseño de **Usuarios y permisos** (`UsersManagementModal`): lista de usuarios, perfiles, matriz de permisos por perfil, formulario de alta/edición, modales y casillas de permisos/visibilidad, solo estilos |
-| #21 | 2026-11-27 | Rediseño de **Configuración**: Tarifas (`RatesSettingsModal`), Medios de pago (`PaymentMethodsSettings`, QR con fondo blanco), Categorías de vehículo, Convenios comerciales y Conceptos de gasto, solo estilos |
-| #22 | 2026-11-27 | Rediseño de **Gestión de plazas**, **Impresoras** (ticket de prueba imprimible intacto) y **Modo de trabajo**, solo estilos |
-| #23 | 2026-12-01 | **Barra lateral vidriosa**: con Cristal activado, la barra lateral es de vidrio (translúcida con desenfoque) y el fondo de la app lleva color suave; con fallback sólido sin `backdrop-filter` o con transparencia reducida |
-| #24 | 2026-12-01 | Rediseño de **Sedes**, **Hub central** (con variantes de modo oscuro añadidas), **Sincronización**, **Panel central** (sigue oscuro por diseño), **Cámaras ANPR** y **Actualizador de software**, solo estilos |
+| PR | Fecha | Commit | Cambio |
+|---|---|---|---|
+| #1 | 2026-11-26 | `4277448` | **Seguridad fases 1 y 1b + estabilidad:** toda la API exige sesión, claves en hash scrypt, permisos (RBAC) en el servidor, WebSocket autenticado, límite de intentos de login, cambio obligatorio de clave de fábrica, pruebas de tarifas/contabilidad/seguridad con CI, 0 errores de TypeScript, corrección de doble conteo de descuentos en PUC |
+| #2 | 2026-11-26 | `77110ff` | Sincronización servidor↔servidor; la clave de sync solo sirve para rutas de nodo |
+| #3 | 2026-11-26 | `77a9e76` | `server.ts` dividido en módulos `server/routes/*` |
+| #4 | 2026-11-26 | `4af3b21` | Permisos exigidos en rutas de tickets y plazas |
+| #5 | 2026-11-26 | `a3eda0c` | Hub WebSocket movido a `server/ws.ts` |
+| #6 | 2026-11-26 | `22c6097` | Limpieza de imports sin uso |
+| #7 | 2026-11-26 | `7cfc3c1` | Usuarios de fábrica creados al arrancar con base vacía |
+| #8 | 2026-11-26 | `4e36ac7` | Guía de despliegue de la actualización de seguridad |
+| #9 | 2026-11-26 | `5c40b08` | La app nunca cambia a otra base de datos si falla `DATABASE_URL` |
+| #10 | 2026-11-26 | `63f691a` | **Patio POS nuevo** (claro/oscuro) con selector Clásica/Nueva por usuario; además, el usuario exacto gana sobre el alias de login cajero/caja |
+| #11 | 2026-11-27 | `c8dd555` | **Mapa de plazas nuevo** (claro/oscuro) con el mismo selector |
+| #12 | 2026-11-27 | `0139ab4` | **Efecto Cristal** opcional (por usuario, apagado por defecto) en las vistas nuevas |
+| #13 | 2026-11-27 | `4fa90df` | Bitácora viva del proyecto (`docs/BITACORA.md`) |
+| #14 | 2026-11-27 | `de054c8` | Roadmap del proyecto (`docs/ROADMAP.md`) |
+| #15 | 2026-11-27 | `6d6fa2c` | **Rediseño completo del Patio sin perder funciones:** se retiró el Patio nuevo recortado (ocultaba medios de pago, descuentos, convenios, ticket perdido, DIAN, placa extranjera, ANPR y la tabla) y se rediseñó la pantalla completa cambiando solo estilos (verificado con `scripts/check-style-only.ts`). El Mapa nuevo quedó con todo lo del clásico. Cristal también en el Patio |
+| #16 | 2026-11-27 | `6b75f59` | **Rediseño de Turno y caja** (arqueo, cierre del día, gastos/recogidas/ingresos, histórico integrado, modales de impresión, comprobante y PIN) solo en estilos (checker OK); el comprobante térmico impreso no se tocó. Corregido: el horario de cada arqueo cerrado mostraba la fecha fija "19/10/2026" en vez de la real |
+| #17 | 2026-11-27 | `044ecc9` | Rediseño del **panel histórico de arqueos y cierres** (`CashShiftsHistoryModal`, también en Reportes) y sus modales (recálculo, notas, auditoría, marco de impresión), solo estilos; comprobante imprimible intacto |
+| #18 | 2026-11-27 | `70039ab` | Rediseño de **Abonados** (`SubscribersModal`): métricas, filtros, tabla con estados activo/por vencer/vencido y formulario de alta/edición, solo estilos |
+| #19 | 2026-11-27 | `311bc56` | Rediseño de **Reportes** (`RealTimeReports`, `ExecutiveSummaryReport`): resumen, contable PUC/DIAN, análisis, IA, histórico de tickets y cierres, solo estilos. Corregido: con cierres sin total se mostraban **$440.000 inventados** (dato de demostración), y una fecha fija "19/10/2026" en los arqueos |
+| #20 | 2026-11-27 | `5c3bd52` | Rediseño de **Usuarios y permisos** (`UsersManagementModal`): lista de usuarios, perfiles, matriz de permisos por perfil, formulario de alta/edición, modales y casillas de permisos/visibilidad, solo estilos |
+| #21 | 2026-11-27 | `2238ba1` | Rediseño de **Configuración**: Tarifas (`RatesSettingsModal`), Medios de pago (`PaymentMethodsSettings`, QR con fondo blanco), Categorías de vehículo, Convenios comerciales y Conceptos de gasto, solo estilos |
+| #22 | 2026-11-27 | `0917a92` | Rediseño de **Gestión de plazas**, **Impresoras** (ticket de prueba imprimible intacto) y **Modo de trabajo**, solo estilos |
+| #23 | 2026-12-01 | `5cd8d26` | **Barra lateral vidriosa**: con Cristal activado, la barra lateral es de vidrio (translúcida con desenfoque) y el fondo de la app lleva color suave; con fallback sólido sin `backdrop-filter` o con transparencia reducida |
+| #24 | 2026-12-01 | `5a94d55` | Rediseño de **Sedes**, **Hub central** (con variantes de modo oscuro añadidas), **Sincronización**, **Panel central** (sigue oscuro por diseño), **Cámaras ANPR** y **Actualizador de software**, solo estilos |
+| #25 | 2026-12-07 | (al integrar) | **Memoria compartida para varias herramientas de IA:** `AGENTS.md` (entrada común), `GEMINI.md` (puntero para Antigravity/Gemini), `CLAUDE.md` reducido a lo específico de Claude; la bitácora gana la columna de commit |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 
@@ -93,3 +97,4 @@ Ver [`docs/ROADMAP.md`](ROADMAP.md) (fases, prioridades, dependencias y criterio
 - 2026-11-26 — `CENTRAL_SERVER_URL` no se configura en el equipo de desarrollo hasta que el Central tenga el código nuevo.
 - 2026-11-27 — El efecto Cristal aplica desenfoque solo a superficies grandes, para no penalizar PCs de caja modestas.
 - 2026-11-27 — **Regla de rediseño:** cambiar el aspecto sin quitar nada de lo que se muestra ni de lo que se puede hacer. Se rediseña la pantalla existente cambiando solo estilos (`className`), comprobado con `npx tsx scripts/check-style-only.ts <archivo>`; no se crean pantallas paralelas recortadas.
+- 2026-12-07 — El proyecto se trabaja con varias herramientas de IA (Claude, Antigravity/Gemini, Cursor, Copilot…). La memoria compartida vive en el repositorio (`docs/BITACORA.md`, `docs/ROADMAP.md`) y la entrada común es `AGENTS.md`; cada herramienta tiene solo un archivo corto con lo suyo.
