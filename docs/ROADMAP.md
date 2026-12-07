@@ -3,7 +3,7 @@
 Qué viene, en qué orden y cuándo está terminado cada punto. Lo ya hecho vive en la [bitácora](BITACORA.md).
 **Regla:** se LEE al planear. Cuando un punto se termina, se BORRA de aquí y se anota en el historial de la [bitácora](BITACORA.md), en el mismo commit. Al decidir algo nuevo, se agrega aquí con prioridad y criterio de terminado. Vale para cualquier persona o herramienta de IA (ver [`AGENTS.md`](../AGENTS.md)).
 
-_Última actualización: 2026-11-27 (tarde)_
+_Última actualización: 2026-12-07_
 
 Prioridad: **P0** urgente · **P1** importante · **P2** cuando haya espacio.
 
@@ -46,6 +46,20 @@ Regla: se rediseña la pantalla existente cambiando solo estilos (`scripts/check
 | 3.2 | Quitar las 101 variables locales sin uso | — | `tsc --noUnusedLocals` sin avisos |
 | 3.3 | Borrar `public/assets/farmadesk.exe` duplicado y la ruta fija de desarrollo en `server/routes/farmadesk.ts` | — | La ruta sale de configuración; el build no incluye el duplicado |
 | 3.4 | Actualizar los manuales de instalación con los cambios de noviembre | 0.2 | Los manuales describen sesiones, sync y `.env` actuales |
+
+## Fase 4 — POS de productos e inventario · P1
+
+La app vende productos además de tickets. Diseño completo: [`superpowers/specs/2026-12-07-pos-inventario-design.md`](superpowers/specs/2026-12-07-pos-inventario-design.md). Dinero y migraciones de BD: esmero alto y pruebas antes de integrar. El cobro de parqueadero no puede volverse más lento ni cambiar.
+
+| # | Tarea | Depende de | Terminado cuando |
+|---|---|---|---|
+| 4.1 | **Catálogo**: migración (categorías, productos, códigos de barras, impuestos, bodegas), rutas, permisos y pantalla Productos con importación CSV | — | Se crean, editan y buscan productos por código; pruebas de rutas y permisos |
+| 4.2 | **Venta de mostrador**: cálculo de totales e impuestos probado, venta transaccional, pantalla Vender, ticket térmico, turno y cierre | 4.1 | Turno de prueba con parqueo + tienda; el cierre cuadra al peso |
+| 4.3 | **Inventario**: libro de movimientos, kardex, ajustes, conteo físico, alertas de mínimo | 4.2 | Existencias = suma del libro (prueba); ajustes auditados |
+| 4.4 | **Compras y proveedores** con costo promedio ponderado | 4.3 | Prueba de costo promedio; márgenes correctos |
+| 4.5 | **DIAN y clientes**: documento equivalente POS electrónico / factura, devoluciones y notas crédito | 4.2 | Validado en simulador y en pruebas del proveedor. **Requisito para vender productos en operación real** |
+| 4.6 | **Multi-sede y reportes**: sync del catálogo, existencias por sede, traslados, reportes, asientos PUC | 4.3, 0.2 | El Central ve ventas y existencias de cada sede |
+| 4.7 | **Extras**: ticket + productos en un solo cobro, lotes y vencimientos, promociones y combos | 4.5 | Según prioridad tras uso real |
 
 ## Ideas sin priorizar
 
