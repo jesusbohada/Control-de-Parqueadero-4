@@ -63,7 +63,7 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 | #29 | 2026-12-07 | `dfaf486` | **POS 4.2 — Venta de mostrador:** pantalla **Vender (Tienda)** (escáner, búsqueda, cantidades, descuentos solo con `canManageProducts`, pago mixto con vueltas, F12/Esc, tiquete térmico interno), API `/api/pos/sales` que recalcula precios e impuestos en el servidor y guarda venta + ítems + pagos en una sola transacción (409 si el total cambió), cálculo en centavos enteros (`src/services/pos/totals.ts`). Cada venta suma al turno abierto como ingresos "Venta tienda #N" por medio de pago (efectivo neto de vueltas), así el cierre cuadra |
 | #30 | 2026-12-07 | `b9a4f6f` | **POS 4.3 — Inventario:** libro `pos_stock_movements` como única fuente de existencias y saldo `pos_stock_levels` con bloqueo de fila (`server/posLedger.ts`); cada venta descuenta existencias en su misma transacción (permite negativo con alerta "Reponer"); pantalla **Inventario (Tienda)** con existencias, alertas de mínimo/negativo, valor a costo, kardex por producto, ajustes con motivo (incluye inventario inicial, sin dejar negativo), conteo físico por diferencia y "Verificar libro". Permiso `canAdjustInventory` |
 | #31 | 2026-12-07 | `554ae06` | **POS 4.4 — Compras y proveedores:** tablas `pos_suppliers`, `pos_purchases`, `pos_purchase_items`; recibir una compra (una transacción) suma existencias por el libro y recalcula el **costo promedio ponderado** (`src/services/pos/costing.ts`, costo sin IVA); NIT y factura de proveedor no se repiten; auditoría con el cambio de costo; permiso `canManagePurchases`; pantalla **Compras (Tienda)** |
-| #32 | 2026-12-07 | (al integrar) | **Reportes — bloque de cierres sin datos ficticios (roadmap 1.4):** el bloque "Día 1 Operativo Simulado" ya leía el historial real, pero mostraba etiquetas y rellenos inventados ("Día 1 Operativo Completo", supervisor "Carlos Mario Zapata", consecutivo `Z-0001`, "simulación operativa"). Ahora muestra número y fecha reales de la jornada, "No registrado" si falta el supervisor y un aviso cuando no hay cierres |
+| #32 | 2026-12-07 | `970a17d` | **Reportes — bloque de cierres sin datos ficticios (roadmap 1.4):** el bloque "Día 1 Operativo Simulado" ya leía el historial real, pero mostraba etiquetas y rellenos inventados ("Día 1 Operativo Completo", supervisor "Carlos Mario Zapata", consecutivo `Z-0001`, "simulación operativa"). Ahora muestra número y fecha reales de la jornada, "No registrado" si falta el supervisor y un aviso cuando no hay cierres |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 
@@ -92,13 +92,20 @@ Orden obligatorio al desplegar: primero el Central, después cada sede (ver guí
 - `src/App.tsx` sigue en ~5.9k líneas; `OperationsView.tsx` ~4.2k.
 - **Dinero:** la tabla de vehículos del Patio calcula el valor actual sin las categorías de vehículo (`calculateParkingFee` sin `vehicleCategories`), a diferencia del mapa y del cobro; puede mostrar un valor distinto con tarifas por categoría. Ver roadmap 1.3.
 - Manuales de instalación desactualizados respecto a noviembre.
-- Reportes, pestaña Resumen: la sección "Showcase de cierres y arqueos (Día 1 Operativo Simulado)" sugiere contenido de demostración; revisar que solo muestre datos reales.
+- Reportes, pestaña Resumen: la línea "Diagnóstico de Afluencia: Horas pico habituales 08:00 - 10:00 y 16:00 - 18:30" (`src/components/RealTimeReports.tsx`) tiene las horas fijas en el código, no calculadas. Ver roadmap 1.5.
+- Las pantallas del POS de tienda (Productos, Venta, Inventario, Compras) no se han revisado visualmente en el navegador ni en la app real.
 
 - POS de tienda: las ventas **no se pueden anular** todavía y las compras no se registran como egreso de caja (ver 4.8) y salen con tiquete interno **no válido como factura** (DIAN en 4.5). No vender productos en operación real antes de 4.5, salvo que el negocio facture por otro medio.
 
 ## 7. Próximos pasos
 
 Ver [`docs/ROADMAP.md`](ROADMAP.md) (fases, prioridades, dependencias y criterio de terminado).
+
+**Punto de continuación (2026-12-07, `main` en `970a17d`, árbol limpio, sin PR abiertos):**
+- POS de tienda: hechas 4.1 catálogo, 4.2 venta, 4.3 inventario y 4.4 compras. Siguiente recomendado: **4.8** (anular ventas y pagar compras desde caja), porque cierra el ciclo de dinero sin depender de la DIAN. Después 4.5 (DIAN), 4.6 y 4.7.
+- Para 4.8: la venta escribe `pos_sales` / `pos_sale_items` / `pos_sale_payments`, descuenta con `recordStockMovement` (tipo `venta`) y el cliente suma ingresos al turno (`CashMovement` con `conceptId: 'pos-sale'`, uno por medio de pago, efectivo neto del cambio; ver `handlePosSaleRegistered` en `src/App.tsx`). Anular = movimiento `devolucion` por línea + egreso en el turno + auditoría, en una transacción, con permiso.
+- Cambios pequeños pendientes: 1.5 (horas pico calculadas) y 1.3 (valor del Patio sin categorías de vehículo).
+- Antes de vender productos en operación real hace falta 4.5 (DIAN).
 
 ## 8. Decisiones
 
