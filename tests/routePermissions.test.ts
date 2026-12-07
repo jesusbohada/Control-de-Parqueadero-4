@@ -13,6 +13,7 @@ const { registerTicketRoutes } = await import('../server/routes/tickets.ts');
 const { registerSpotRoutes } = await import('../server/routes/spots.ts');
 const { registerProductRoutes } = await import('../server/routes/products.ts');
 const { registerSaleRoutes } = await import('../server/routes/sales.ts');
+const { registerInventoryRoutes } = await import('../server/routes/inventory.ts');
 const { normalizeUserPermissions } = await import('../src/data/initialData.ts');
 
 // Usuarios ficticios. Las rutas se prueban con cuerpo vacío: si el permiso alcanza, la ruta
@@ -40,6 +41,7 @@ before(async () => {
   registerSpotRoutes(app);
   registerProductRoutes(app);
   registerSaleRoutes(app);
+  registerInventoryRoutes(app);
   server = http.createServer(app);
   await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -124,5 +126,16 @@ describe('permisos en ventas de tienda (POS)', () => {
   });
   test('cajero sin permiso de tienda no vende', async () => {
     assert.equal(await call('cajeroSinTienda', 'POST', '/api/pos/sales'), 403);
+  });
+});
+
+describe('permisos de inventario (POS)', () => {
+  test('cajero no ajusta ni cuenta inventario', async () => {
+    assert.equal(await call('cajero', 'POST', '/api/pos/inventory/adjustments'), 403);
+    assert.equal(await call('cajero', 'POST', '/api/pos/inventory/counts'), 403);
+  });
+  test('supervisor ajusta y cuenta (llega a la validación)', async () => {
+    assert.equal(await call('supervisorAntiguo', 'POST', '/api/pos/inventory/adjustments'), 400);
+    assert.equal(await call('supervisorAntiguo', 'POST', '/api/pos/inventory/counts'), 400);
   });
 });

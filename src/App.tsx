@@ -125,6 +125,7 @@ import { GlobalErrorBoundary } from './components/GlobalErrorBoundary';
 import { SubscribersModal } from './components/SubscribersModal';
 import { ProductsCatalogModal } from './components/pos/ProductsCatalogModal';
 import { PosSaleModal, PosSaleResult } from './components/pos/PosSaleModal';
+import { InventoryModal } from './components/pos/InventoryModal';
 import { CentralHubModal } from './components/CentralHubModal';
 import { BranchSyncModal } from './components/BranchSyncModal';
 import { SoftwareUpdaterModal } from './components/SoftwareUpdaterModal';
@@ -3044,6 +3045,7 @@ export default function App() {
       productos: { view: 'pos_products', category: 'operations' },
       tienda: { view: 'pos_products', category: 'operations' },
       vender: { view: 'pos_sale', category: 'operations' },
+      inventario: { view: 'pos_inventory', category: 'operations' },
     };
 
     if (requested && viewCategoryMap[requested]) {
@@ -3106,6 +3108,7 @@ export default function App() {
       case 'subscribers': return 'Abonados / Mensualidades';
       case 'pos_products': return 'Productos (Tienda)';
       case 'pos_sale': return 'Vender (Tienda)';
+      case 'pos_inventory': return 'Inventario (Tienda)';
       case 'agreements': return 'Convenios Comerciales';
       default: return 'Espacio de Trabajo';
     }
@@ -3120,6 +3123,7 @@ export default function App() {
       case 'subscribers':
       case 'pos_products':
       case 'pos_sale':
+      case 'pos_inventory':
         return 'operations';
       case 'cash':
       case 'cash_history':
@@ -3296,6 +3300,11 @@ export default function App() {
           return { allowed: false, name: 'Vender (Tienda)' };
         }
         break;
+      case 'pos_inventory':
+        if (!perms.canAdjustInventory && !perms.canManageProducts) {
+          return { allowed: false, name: 'Inventario (Tienda)' };
+        }
+        break;
       case 'pos_products':
         if (!perms.canManageProducts) {
           return { allowed: false, name: 'Productos (Tienda)' };
@@ -3447,6 +3456,7 @@ export default function App() {
         subscribers: 'operations',
         pos_products: 'operations',
         pos_sale: 'operations',
+        pos_inventory: 'operations',
       };
       setActiveCategory(catMap[newView] || 'operations');
     }
@@ -5596,6 +5606,13 @@ export default function App() {
           canDiscount={currentUser?.role === 'master' || Boolean(currentUser?.permissions?.canManageProducts)}
           business={{ name: effectiveBusinessInfo.name, nit: effectiveBusinessInfo.nit, address: effectiveBusinessInfo.address, phone: effectiveBusinessInfo.phone }}
           onSaleRegistered={handlePosSaleRegistered}
+        />
+
+        {/* POS de tienda: inventario */}
+        <InventoryModal
+          isOpen={activeView === 'pos_inventory'}
+          onClose={() => handleSwitchView('operations', 'operations')}
+          canAdjust={currentUser?.role === 'master' || Boolean(currentUser?.permissions?.canAdjustInventory)}
         />
 
         {/* POS de tienda: catálogo de productos */}

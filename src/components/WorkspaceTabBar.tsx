@@ -131,6 +131,7 @@ export const WorkspaceTabBar: React.FC<WorkspaceTabBarProps> = ({
       case 'subscribers':
       case 'pos_products':
       case 'pos_sale':
+      case 'pos_inventory':
         return <Users className={iconClass} />;
       case 'anpr_camera':
         return <Camera className={iconClass} />;
