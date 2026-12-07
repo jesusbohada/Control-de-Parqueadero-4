@@ -20,9 +20,11 @@ Sistema POS de parqueadero multi-sede. Responder siempre en español.
 ## Específico de Claude
 
 ### Política de modelos
-- Líder: el modelo más capaz de la sesión (Opus) — arquitectura, seguridad, revisión, decisiones.
-- Búsquedas amplias en el código: subagente `Explore` (modelo económico).
-- Tareas mecánicas bien especificadas (renombres, textos, estilos): subagente con `model: sonnet` o `haiku`. En rediseños visuales, un subagente por archivo (en paralelo solo si son archivos distintos), cada uno con el checker de estilos; el líder verifica y hace los commits.
+Usar siempre los modelos más recientes de cada familia (hoy: Opus 5.5, Sonnet 5.5, Haiku 5.5); no fijar versiones que queden obsoletas.
+- **Líder** (el más capaz, Opus): arquitectura, servidor y base de datos, seguridad, integraciones, features multi-archivo y depuración difícil. Coordina, revisa y decide cuándo delegar.
+- **Intermedio** (Sonnet): rutina de un archivo — estilos, un campo, un botón, pruebas, correcciones acotadas. En rediseños visuales, un subagente por archivo (en paralelo solo si son archivos distintos), cada uno con [`docs/GUIA_ESTILO.md`](docs/GUIA_ESTILO.md) y el checker de estilos; el líder verifica y hace los commits.
+- **Ligero** (Haiku): trivial — renombrar, textos y etiquetas, búsquedas rápidas.
+- Reglas: una tarea = una sesión enfocada; subagente `Explore` para búsquedas amplias; las tareas con su propio commit/PR van en sesión aparte; ediciones quirúrgicas (no reescribir archivos enteros). El usuario cambia el modelo principal con `/model`; el asistente solo lanza subagentes o sesiones y **propone** delegar cuando conviene.
 - Esfuerzo bajo/medio por defecto; alto solo en seguridad, dinero (caja, cierres, DIAN) y migraciones de BD.
 
 ### Atribución de commits y PRs
