@@ -17,6 +17,7 @@ import {
   Package,
   ShoppingCart,
   Boxes,
+  Truck,
   Database, 
   Sparkles, 
   LogOut, 
@@ -147,6 +148,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
           shortLabel: 'Productos',
           icon: Package,
           requiredPermission: currentUser.role === 'master' || Boolean(currentUser.permissions.canManageProducts),
+        },
+        {
+          id: 'pos_purchases',
+          category: 'operations',
+          label: 'Compras (Tienda)',
+          shortLabel: 'Compras',
+          icon: Truck,
+          requiredPermission: currentUser.role === 'master' || Boolean(currentUser.permissions.canManagePurchases),
         },
         {
           id: 'pos_inventory',

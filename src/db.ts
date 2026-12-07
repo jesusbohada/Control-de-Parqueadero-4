@@ -356,6 +356,55 @@ CREATE TABLE IF NOT EXISTS pos_stock_movements (
 );
 CREATE INDEX IF NOT EXISTS idx_pos_stock_mov_product ON pos_stock_movements(product_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_pos_stock_mov_ref ON pos_stock_movements(ref_type, ref_id);
+
+-- POS de tienda (Fase 4.4): proveedores y compras
+CREATE TABLE IF NOT EXISTS pos_suppliers (
+    id VARCHAR(100) PRIMARY KEY,
+    nit VARCHAR(30),
+    name VARCHAR(200) NOT NULL,
+    contact VARCHAR(150),
+    phone VARCHAR(50),
+    email VARCHAR(150),
+    address VARCHAR(255),
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_pos_suppliers_nit ON pos_suppliers(nit) WHERE nit IS NOT NULL AND nit <> '';
+
+CREATE SEQUENCE IF NOT EXISTS pos_purchase_number_seq START 1;
+CREATE TABLE IF NOT EXISTS pos_purchases (
+    id VARCHAR(100) PRIMARY KEY,
+    purchase_number BIGINT NOT NULL UNIQUE DEFAULT nextval('pos_purchase_number_seq'),
+    supplier_id VARCHAR(100) NOT NULL,
+    supplier_invoice VARCHAR(60),
+    warehouse_id VARCHAR(100) NOT NULL,
+    subtotal NUMERIC(14,2) NOT NULL DEFAULT 0,
+    tax_total NUMERIC(14,2) NOT NULL DEFAULT 0,
+    total NUMERIC(14,2) NOT NULL DEFAULT 0,
+    status VARCHAR(20) NOT NULL DEFAULT 'received',
+    notes VARCHAR(255),
+    operator VARCHAR(100),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_pos_purchases_supplier ON pos_purchases(supplier_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_pos_purchases_supplier_invoice ON pos_purchases(supplier_id, supplier_invoice) WHERE supplier_invoice IS NOT NULL AND supplier_invoice <> '';
+
+CREATE TABLE IF NOT EXISTS pos_purchase_items (
+    id VARCHAR(100) PRIMARY KEY,
+    purchase_id VARCHAR(100) NOT NULL REFERENCES pos_purchases(id) ON DELETE CASCADE,
+    product_id VARCHAR(100) NOT NULL,
+    sku VARCHAR(60) NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    quantity NUMERIC(14,3) NOT NULL,
+    unit_cost NUMERIC(14,4) NOT NULL,
+    tax_rate NUMERIC(6,3) NOT NULL DEFAULT 0,
+    subtotal NUMERIC(14,2) NOT NULL,
+    tax NUMERIC(14,2) NOT NULL,
+    total NUMERIC(14,2) NOT NULL,
+    previous_avg_cost NUMERIC(14,4) NOT NULL DEFAULT 0,
+    new_avg_cost NUMERIC(14,4) NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_pos_purchase_items_purchase ON pos_purchase_items(purchase_id);
 `;
 
 // Memoria intermedia segura para contingencia

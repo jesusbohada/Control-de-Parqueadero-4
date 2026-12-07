@@ -14,6 +14,7 @@ const { registerSpotRoutes } = await import('../server/routes/spots.ts');
 const { registerProductRoutes } = await import('../server/routes/products.ts');
 const { registerSaleRoutes } = await import('../server/routes/sales.ts');
 const { registerInventoryRoutes } = await import('../server/routes/inventory.ts');
+const { registerPurchaseRoutes } = await import('../server/routes/purchases.ts');
 const { normalizeUserPermissions } = await import('../src/data/initialData.ts');
 
 // Usuarios ficticios. Las rutas se prueban con cuerpo vacío: si el permiso alcanza, la ruta
@@ -42,6 +43,7 @@ before(async () => {
   registerProductRoutes(app);
   registerSaleRoutes(app);
   registerInventoryRoutes(app);
+  registerPurchaseRoutes(app);
   server = http.createServer(app);
   await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -137,5 +139,17 @@ describe('permisos de inventario (POS)', () => {
   test('supervisor ajusta y cuenta (llega a la validación)', async () => {
     assert.equal(await call('supervisorAntiguo', 'POST', '/api/pos/inventory/adjustments'), 400);
     assert.equal(await call('supervisorAntiguo', 'POST', '/api/pos/inventory/counts'), 400);
+  });
+});
+
+describe('permisos de compras (POS)', () => {
+  test('cajero no registra compras ni proveedores', async () => {
+    assert.equal(await call('cajero', 'POST', '/api/pos/purchases'), 403);
+    assert.equal(await call('cajero', 'POST', '/api/pos/suppliers'), 403);
+    assert.equal(await call('cajero', 'GET', '/api/pos/purchases'), 403);
+  });
+  test('supervisor sí (llega a la validación)', async () => {
+    assert.equal(await call('supervisorAntiguo', 'POST', '/api/pos/purchases'), 400);
+    assert.equal(await call('supervisorAntiguo', 'POST', '/api/pos/suppliers'), 400);
   });
 });
