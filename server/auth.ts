@@ -381,6 +381,20 @@ export function requirePermission(...permissions: string[]) {
   };
 }
 
+/** Consulta (sin responder) si la sesión es maestro o tiene alguno de los permisos. */
+export async function hasPermission(req: Request, ...permissions: string[]): Promise<boolean> {
+  const auth = req.auth;
+  if (!auth || auth.kind !== 'user') return false;
+  if (auth.role === 'master') return true;
+  try {
+    const user = loadUserForAuthz ? await loadUserForAuthz(auth.uid) : null;
+    if (!user || user.isActive === false) return false;
+    return user.role === 'master' || permissions.some(perm => Boolean(user.permissions?.[perm]));
+  } catch {
+    return false;
+  }
+}
+
 /** Solo rol maestro. */
 export const requireMaster = requirePermission();
 

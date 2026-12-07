@@ -12,6 +12,7 @@ const { apiAuthMiddleware, configureAuthz, issueSessionToken } = await import('.
 const { registerTicketRoutes } = await import('../server/routes/tickets.ts');
 const { registerSpotRoutes } = await import('../server/routes/spots.ts');
 const { registerProductRoutes } = await import('../server/routes/products.ts');
+const { registerSaleRoutes } = await import('../server/routes/sales.ts');
 const { normalizeUserPermissions } = await import('../src/data/initialData.ts');
 
 // Usuarios ficticios. Las rutas se prueban con cuerpo vacío: si el permiso alcanza, la ruta
@@ -38,6 +39,7 @@ before(async () => {
   registerTicketRoutes(app);
   registerSpotRoutes(app);
   registerProductRoutes(app);
+  registerSaleRoutes(app);
   server = http.createServer(app);
   await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -110,5 +112,17 @@ describe('permisos en el catálogo de productos (POS)', () => {
   });
   test('cajero sin permiso de tienda no consulta el catálogo', async () => {
     assert.equal(await call('cajeroSinTienda', 'GET', '/api/pos/products'), 403);
+  });
+});
+
+describe('permisos en ventas de tienda (POS)', () => {
+  test('sin sesión → 401', async () => {
+    assert.equal(await call(null, 'POST', '/api/pos/sales'), 401);
+  });
+  test('cajero puede vender (llega a la validación)', async () => {
+    assert.equal(await call('cajero', 'POST', '/api/pos/sales'), 400);
+  });
+  test('cajero sin permiso de tienda no vende', async () => {
+    assert.equal(await call('cajeroSinTienda', 'POST', '/api/pos/sales'), 403);
   });
 });

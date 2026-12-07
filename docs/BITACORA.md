@@ -59,7 +59,8 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 | #25 | 2026-12-07 | `3880026` | **Memoria compartida para varias herramientas de IA:** `AGENTS.md` (entrada común), `GEMINI.md` (puntero para Antigravity/Gemini), `CLAUDE.md` reducido a lo específico de Claude; la bitácora gana la columna de commit |
 | #26 | 2026-12-07 | `4edabbf` | Rediseño de **barra superior**, **pestañas de trabajo**, **ventana del ticket** (ticket imprimible intacto), **QR de pago**, **escáner de tickets** e **inicio de sesión**, solo estilos. Guía de estilo movida al repo (`docs/GUIA_ESTILO.md`); política de modelos completada en `CLAUDE.md` |
 | #27 | 2026-12-07 | `69e14ff` | **Diseño del POS de productos e inventario** (`docs/superpowers/specs/2026-12-07-pos-inventario-design.md`): la app venderá productos además de tickets; fases P1–P7 agregadas al roadmap (Fase 4). Solo documentación |
-| #28 | 2026-12-07 | (al integrar) | **POS 4.1 — Catálogo de productos:** tablas `pos_*` (impuestos IVA/INC sembrados, categorías, productos, códigos de barras con factor de presentación, bodegas), API `/api/pos/*` (`server/routes/products.ts`) con auditoría de altas y cambios de precio, permisos `canSellProducts`/`canManageProducts`, pantalla **Productos (Tienda)** con búsqueda, ficha, margen e importación CSV todo-o-nada. Reglas probadas en `src/services/pos/catalog.ts` |
+| #28 | 2026-12-07 | `c90a810` | **POS 4.1 — Catálogo de productos:** tablas `pos_*` (impuestos IVA/INC sembrados, categorías, productos, códigos de barras con factor de presentación, bodegas), API `/api/pos/*` (`server/routes/products.ts`) con auditoría de altas y cambios de precio, permisos `canSellProducts`/`canManageProducts`, pantalla **Productos (Tienda)** con búsqueda, ficha, margen e importación CSV todo-o-nada. Reglas probadas en `src/services/pos/catalog.ts` |
+| #29 | 2026-12-07 | (al integrar) | **POS 4.2 — Venta de mostrador:** pantalla **Vender (Tienda)** (escáner, búsqueda, cantidades, descuentos solo con `canManageProducts`, pago mixto con vueltas, F12/Esc, tiquete térmico interno), API `/api/pos/sales` que recalcula precios e impuestos en el servidor y guarda venta + ítems + pagos en una sola transacción (409 si el total cambió), cálculo en centavos enteros (`src/services/pos/totals.ts`). Cada venta suma al turno abierto como ingresos "Venta tienda #N" por medio de pago (efectivo neto de vueltas), así el cierre cuadra |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 
@@ -76,7 +77,7 @@ Orden obligatorio al desplegar: primero el Central, después cada sede (ver guí
 
 ## 5. Verificación
 
-- `npm run verify` (typecheck + pruebas): 88/88 al 2026-12-07 (13 nuevas del catálogo POS). CI en GitHub en cada PR. El catálogo POS se probó además contra una base PostgreSQL temporal (creada y borrada en la prueba).
+- `npm run verify` (typecheck + pruebas): 101/101 al 2026-12-07 (catálogo y ventas POS). CI en GitHub en cada PR. Catálogo y ventas POS se probaron además contra una base PostgreSQL temporal (creada y borrada en la prueba).
 - Pruebas E2E manuales hechas en bases aisladas: entrada/salida/cierre de turno de cajero, supervisor, sync Central↔sede.
 - El Patio rediseñado, el Mapa nuevo y Cristal solo se revisaron con datos de ejemplo (claro y oscuro); **falta probarlas en la app real** y medir el rendimiento del Cristal en las PCs de caja.
 
@@ -89,6 +90,8 @@ Orden obligatorio al desplegar: primero el Central, después cada sede (ver guí
 - **Dinero:** la tabla de vehículos del Patio calcula el valor actual sin las categorías de vehículo (`calculateParkingFee` sin `vehicleCategories`), a diferencia del mapa y del cobro; puede mostrar un valor distinto con tarifas por categoría. Ver roadmap 1.3.
 - Manuales de instalación desactualizados respecto a noviembre.
 - Reportes, pestaña Resumen: la sección "Showcase de cierres y arqueos (Día 1 Operativo Simulado)" sugiere contenido de demostración; revisar que solo muestre datos reales.
+
+- POS de tienda: las ventas aún **no descuentan inventario** (llega en 4.3), **no se pueden anular** y salen con tiquete interno **no válido como factura** (DIAN en 4.5). No vender productos en operación real antes de 4.5, salvo que el negocio facture por otro medio.
 
 ## 7. Próximos pasos
 

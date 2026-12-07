@@ -279,6 +279,57 @@ INSERT INTO pos_taxes (id, name, kind, rate) VALUES
 ON CONFLICT (id) DO NOTHING;
 INSERT INTO pos_warehouses (id, name, is_default) VALUES ('bodega-principal', 'Bodega principal', TRUE)
 ON CONFLICT (id) DO NOTHING;
+
+-- POS de tienda (Fase 4.2): ventas de mostrador
+CREATE SEQUENCE IF NOT EXISTS pos_sale_number_seq START 1;
+CREATE TABLE IF NOT EXISTS pos_sales (
+    id VARCHAR(100) PRIMARY KEY,
+    sale_number BIGINT NOT NULL UNIQUE DEFAULT nextval('pos_sale_number_seq'),
+    shift_id VARCHAR(100),
+    terminal_id VARCHAR(100),
+    operator VARCHAR(100),
+    customer_id VARCHAR(100),
+    gross_total NUMERIC(14,2) NOT NULL DEFAULT 0,
+    discount_total NUMERIC(14,2) NOT NULL DEFAULT 0,
+    base_total NUMERIC(14,2) NOT NULL DEFAULT 0,
+    tax_total NUMERIC(14,2) NOT NULL DEFAULT 0,
+    total NUMERIC(14,2) NOT NULL DEFAULT 0,
+    paid_total NUMERIC(14,2) NOT NULL DEFAULT 0,
+    change_amount NUMERIC(14,2) NOT NULL DEFAULT 0,
+    status VARCHAR(20) NOT NULL DEFAULT 'completed',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    details JSONB DEFAULT '{}'::jsonb
+);
+CREATE INDEX IF NOT EXISTS idx_pos_sales_shift ON pos_sales(shift_id);
+CREATE INDEX IF NOT EXISTS idx_pos_sales_created ON pos_sales(created_at);
+
+CREATE TABLE IF NOT EXISTS pos_sale_items (
+    id VARCHAR(100) PRIMARY KEY,
+    sale_id VARCHAR(100) NOT NULL REFERENCES pos_sales(id) ON DELETE CASCADE,
+    product_id VARCHAR(100) NOT NULL,
+    sku VARCHAR(60) NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    quantity NUMERIC(14,3) NOT NULL,
+    unit_price NUMERIC(14,2) NOT NULL,
+    discount NUMERIC(14,2) NOT NULL DEFAULT 0,
+    tax_id VARCHAR(100),
+    tax_rate NUMERIC(6,3) NOT NULL DEFAULT 0,
+    base NUMERIC(14,2) NOT NULL,
+    tax NUMERIC(14,2) NOT NULL,
+    total NUMERIC(14,2) NOT NULL,
+    unit_cost NUMERIC(14,4) NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_pos_sale_items_sale ON pos_sale_items(sale_id);
+CREATE INDEX IF NOT EXISTS idx_pos_sale_items_product ON pos_sale_items(product_id);
+
+CREATE TABLE IF NOT EXISTS pos_sale_payments (
+    id VARCHAR(100) PRIMARY KEY,
+    sale_id VARCHAR(100) NOT NULL REFERENCES pos_sales(id) ON DELETE CASCADE,
+    method VARCHAR(50) NOT NULL,
+    amount NUMERIC(14,2) NOT NULL,
+    reference VARCHAR(120)
+);
+CREATE INDEX IF NOT EXISTS idx_pos_sale_payments_sale ON pos_sale_payments(sale_id);
 `;
 
 // Memoria intermedia segura para contingencia
