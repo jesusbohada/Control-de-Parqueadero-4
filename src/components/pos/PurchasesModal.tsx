@@ -3,7 +3,13 @@ import { Truck, X, AlertTriangle, CheckCircle2, Plus, Trash2 } from 'lucide-reac
 import type { PosProduct } from '../../services/pos/catalog';
 import { computePurchase } from '../../services/pos/costing';
 
-interface Props { isOpen: boolean; onClose: () => void }
+interface PaidPurchase { purchaseNumber: number; supplierName: string; supplierInvoice?: string; total: number }
+interface Props {
+  isOpen: boolean;
+  onClose: () => void;
+  shiftId: string | null;                                // null = sin turno abierto: no se puede pagar desde caja
+  onPaidFromShift: (purchase: PaidPurchase) => void;    // registra el egreso en el turno
+}
 interface Supplier { id: string; nit: string; name: string; phone: string }
 interface Purchase { id: string; purchaseNumber: number; supplierName: string; supplierInvoice: string; total: number; lineCount: number; createdAt: string; operator: string }
 interface Line { productId: string; name: string; quantity: string; unitCost: string; taxRate: number }
@@ -24,7 +30,7 @@ const btnSecondary = 'inline-flex min-h-[44px] items-center justify-center gap-2
 const btnPrimary = 'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 px-5 text-sm font-bold text-white disabled:opacity-50 dark:from-blue-500 dark:to-blue-600';
 const tabCls = (on: boolean) => `inline-flex min-h-[44px] items-center rounded-lg px-4 text-sm font-semibold ${on ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`;
 
-export function PurchasesModal({ isOpen, onClose }: Props) {
+export function PurchasesModal({ isOpen, onClose, shiftId, onPaidFromShift }: Props) {
   const [tab, setTab] = useState<'list' | 'new' | 'suppliers'>('list');
   const [purchases, setPurchases] = useState<Purchase[]>([]);
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
@@ -35,6 +41,7 @@ export function PurchasesModal({ isOpen, onClose }: Props) {
   const [lines, setLines] = useState<Line[]>([]);
   const [scan, setScan] = useState('');
   const [busy, setBusy] = useState(false);
+  const [payFromShift, setPayFromShift] = useState(false);
   const [sup, setSup] = useState({ name: '', nit: '', phone: '' });
 
   const load = useCallback(async () => {
@@ -71,12 +78,14 @@ export function PurchasesModal({ isOpen, onClose }: Props) {
     if (lines.some(l => !(num(l.quantity) > 0) || !(num(l.unitCost) >= 0) || l.unitCost.trim() === '')) { setError('Complete cantidad y costo de todas las líneas.'); return; }
     setBusy(true); setError('');
     try {
-      const r = await api<{ purchase: { purchaseNumber: number; total: number } }>('/api/pos/purchases', {
+      const paying = payFromShift && Boolean(shiftId);
+      const r = await api<{ purchase: PaidPurchase }>('/api/pos/purchases', {
         method: 'POST',
-        body: JSON.stringify({ supplierId, supplierInvoice: invoice, lines: lines.map(l => ({ productId: l.productId, quantity: num(l.quantity), unitCost: num(l.unitCost), taxRate: l.taxRate })) }),
+        body: JSON.stringify({ supplierId, supplierInvoice: invoice, payFromShiftId: paying ? shiftId : undefined, lines: lines.map(l => ({ productId: l.productId, quantity: num(l.quantity), unitCost: num(l.unitCost), taxRate: l.taxRate })) }),
       });
-      setNotice(`Compra #${r.purchase.purchaseNumber} recibida por ${money(r.purchase.total)}. Existencias y costos actualizados.`);
-      setLines([]); setInvoice(''); setTab('list');
+      if (paying) onPaidFromShift(r.purchase);
+      setNotice(`Compra #${r.purchase.purchaseNumber} recibida por ${money(r.purchase.total)}. Existencias y costos actualizados.${paying ? ' Pago registrado como egreso del turno.' : ''}`);
+      setLines([]); setInvoice(''); setPayFromShift(false); setTab('list');
       await load();
     } catch (e: any) { setError(e.message); } finally { setBusy(false); }
   };
@@ -170,6 +179,10 @@ export function PurchasesModal({ isOpen, onClose }: Props) {
                 <span>Subtotal <b className="tabular-nums">{money(totals.subtotal)}</b></span>
                 <span>IVA <b className="tabular-nums">{money(totals.tax)}</b></span>
                 <span className="font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-white">{money(totals.total)}</span>
+                <label className={`flex min-h-[44px] items-center gap-2 ${shiftId ? 'cursor-pointer' : 'opacity-50'}`} title={shiftId ? '' : 'No hay un turno de caja abierto'}>
+                  <input type="checkbox" className="h-5 w-5" checked={payFromShift && Boolean(shiftId)} disabled={!shiftId} onChange={e => setPayFromShift(e.target.checked)} />
+                  <span>Pagar en efectivo desde la caja del turno</span>
+                </label>
                 <button type="button" className={btnPrimary} disabled={busy || !lines.length} onClick={save}>{busy ? 'Guardando…' : 'Recibir compra'}</button>
               </div>
             </div>

@@ -125,6 +125,7 @@ import { GlobalErrorBoundary } from './components/GlobalErrorBoundary';
 import { SubscribersModal } from './components/SubscribersModal';
 import { ProductsCatalogModal } from './components/pos/ProductsCatalogModal';
 import { PosSaleModal, PosSaleResult } from './components/pos/PosSaleModal';
+import type { PosSaleVoidResult } from './components/pos/ShiftSalesPanel';
 import { InventoryModal } from './components/pos/InventoryModal';
 import { PurchasesModal } from './components/pos/PurchasesModal';
 import { CentralHubModal } from './components/CentralHubModal';
@@ -4270,6 +4271,47 @@ export default function App() {
     playSound('cash', soundEnabled);
   };
 
+  /**
+   * Venta de tienda anulada (Fase 4.8): sus ingresos en el turno quedan en $0 con la marca ANULADA
+   * y el motivo. Así cuadran efectivo y medios electrónicos, y el rastro queda en el turno, en la
+   * venta (estado "voided") y en la auditoría del servidor.
+   */
+  const handlePosSaleVoided = (r: PosSaleVoidResult) => {
+    const voucher = String(r.saleNumber);
+    setCurrentShift(prev => {
+      const updated: CashShift = {
+        ...prev,
+        cashMovements: prev.cashMovements.map(m =>
+          m.conceptId === 'pos-sale' && m.voucherNumber === voucher && m.amount !== 0
+            ? { ...m, amount: 0, description: `${m.description} — ANULADA (antes $ ${Math.round(m.amount).toLocaleString('es-CO')}): ${r.voidReason}` }
+            : m),
+      };
+      dbSaveCashShift(updated).catch(console.error);
+      return updated;
+    });
+  };
+
+  /** Compra de tienda pagada en efectivo desde la caja del turno (Fase 4.8): egreso del turno. */
+  const handlePosPurchasePaidFromShift = (purchase: { purchaseNumber: number; supplierName: string; supplierInvoice?: string; total: number }) => {
+    const movement: CashMovement = {
+      id: `mov-pos-purchase-${purchase.purchaseNumber}`,
+      timestamp: new Date().toISOString(),
+      type: 'expense',
+      amount: Math.round(purchase.total * 100) / 100,
+      description: `Compra tienda #${purchase.purchaseNumber} · ${purchase.supplierName}${purchase.supplierInvoice ? ` · Fact. ${purchase.supplierInvoice}` : ''}`,
+      operator: currentUser?.name || currentShift.operatorName || 'Cajero',
+      conceptId: 'pos-purchase',
+      conceptName: 'Compra a proveedor (tienda)',
+      voucherNumber: String(purchase.purchaseNumber),
+      paymentMethod: 'cash',
+    };
+    setCurrentShift(prev => {
+      const updated: CashShift = { ...prev, cashMovements: [movement, ...prev.cashMovements] };
+      dbSaveCashShift(updated).catch(console.error);
+      return updated;
+    });
+  };
+
   // --- Handlers: Shift Change / Arqueo ---
   const handleCloseShiftAndArqueo = async (countedCash: number, nextOperator: string, nextBase: number) => {
     // Filter tickets for this specific shift
@@ -5616,10 +5658,17 @@ export default function App() {
           canDiscount={currentUser?.role === 'master' || Boolean(currentUser?.permissions?.canManageProducts)}
           business={{ name: effectiveBusinessInfo.name, nit: effectiveBusinessInfo.nit, address: effectiveBusinessInfo.address, phone: effectiveBusinessInfo.phone }}
           onSaleRegistered={handlePosSaleRegistered}
+          canVoid={currentUser?.role === 'master' || Boolean(currentUser?.permissions?.canVoidProductSales)}
+          onSaleVoided={handlePosSaleVoided}
         />
 
         {/* POS de tienda: compras y proveedores */}
-        <PurchasesModal isOpen={activeView === 'pos_purchases'} onClose={() => handleSwitchView('operations', 'operations')} />
+        <PurchasesModal
+          isOpen={activeView === 'pos_purchases'}
+          onClose={() => handleSwitchView('operations', 'operations')}
+          shiftId={currentShift?.status === 'open' ? currentShift.id : null}
+          onPaidFromShift={handlePosPurchasePaidFromShift}
+        />
 
         {/* POS de tienda: inventario */}
         <InventoryModal

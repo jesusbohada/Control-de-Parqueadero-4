@@ -3,16 +3,18 @@
  * El servidor RECALCULA precios, impuestos y totales desde el catálogo: nunca usa los del navegador.
  * Una venta se guarda en una sola transacción (venta + ítems + pagos), o no se guarda.
  * Vender: canSellProducts. Aplicar descuentos: canManageProducts (supervisor/maestro).
+ * Anular: canVoidProductSales, solo ventas del turno abierto (Fase 4.8).
  */
 import express from 'express';
 import crypto from 'node:crypto';
 import pool, { isPostgresReady } from '../../src/db.ts';
 import { requirePermission, hasPermission } from '../auth.ts';
-import { computeSale, checkPayments, validateLine, SaleLineInput, PaymentInput } from '../../src/services/pos/totals.ts';
+import { computeSale, checkPayments, validateLine, SaleLineInput, PaymentInput, netByMethod, cleanVoidReason } from '../../src/services/pos/totals.ts';
 import { recordStockMovement } from '../posLedger.ts';
 import { isLowStock } from '../../src/services/pos/stock.ts';
 
 const canSell = requirePermission('canSellProducts');
+const canVoid = requirePermission('canVoidProductSales');
 const MAX_LINES = 300;
 const PAYMENT_METHODS = new Set(['cash', 'card', 'wallet', 'qr', 'bre_b', 'transfer', 'nequi', 'daviplata', 'qr_bancolombia']);
 
@@ -61,6 +63,9 @@ function rowToSale(s: any, items: any[] = [], payments: any[] = []) {
     paidTotal: Number(s.paid_total),
     change: Number(s.change_amount),
     status: s.status,
+    voidedAt: s.details?.voidedAt || null,
+    voidedBy: s.details?.voidedBy || null,
+    voidReason: s.details?.voidReason || null,
     taxes: (s.details?.taxes || []),
     items: items.map(i => ({
       productId: i.product_id, sku: i.sku, name: i.name, quantity: Number(i.quantity), unitPrice: Number(i.unit_price),
@@ -183,6 +188,64 @@ export function registerSaleRoutes(app: express.Express) {
     }
   });
 
+  /**
+   * Anular una venta del turno abierto, todo o nada: marca la venta como anulada, devuelve las
+   * existencias por el libro (movimiento `devolucion`) y audita. Responde lo que hay que revertir
+   * en el turno por medio de pago; el turno vive en el cliente, que deja esos ingresos en $0.
+   */
+  app.post('/api/pos/sales/:id/void', canVoid, async (req, res) => {
+    const reason = cleanVoidReason(req.body?.reason);
+    if (!reason) return res.status(400).json({ success: false, error: 'Escriba el motivo de la anulación (mínimo 5 caracteres).' });
+    const shiftId = String(req.body?.shiftId || '');
+    if (!shiftId) return res.status(400).json({ success: false, error: 'No hay un turno abierto.' });
+    if (!isPostgresReady()) return res.status(503).json({ success: false, error: 'La base de datos no está disponible.' });
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const s = await client.query('SELECT * FROM pos_sales WHERE id = $1 FOR UPDATE', [req.params.id]);
+      const sale = s.rows[0];
+      if (!sale) throw Object.assign(new Error('La venta no existe.'), { status: 404 });
+      if (sale.status === 'voided') throw Object.assign(new Error(`La venta #${sale.sale_number} ya estaba anulada.`), { status: 409 });
+      if (sale.shift_id !== shiftId) {
+        throw Object.assign(new Error(`La venta #${sale.sale_number} es de otro turno: solo se anulan ventas del turno abierto.`), { status: 409 });
+      }
+      const [it, pa] = await Promise.all([
+        client.query(`SELECT i.product_id, i.quantity, i.unit_cost, p.product_type FROM pos_sale_items i
+                      LEFT JOIN pos_products p ON p.id = i.product_id WHERE i.sale_id = $1`, [sale.id]),
+        client.query('SELECT method, amount FROM pos_sale_payments WHERE sale_id = $1', [sale.id]),
+      ]);
+      const qtyByProduct = new Map<string, { qty: number; cost: number }>();
+      for (const i of it.rows) {
+        if (i.product_type !== 'stock') continue;
+        const cur = qtyByProduct.get(i.product_id) || { qty: 0, cost: Number(i.unit_cost) || 0 };
+        cur.qty = Math.round((cur.qty + Number(i.quantity)) * 1000) / 1000;
+        qtyByProduct.set(i.product_id, cur);
+      }
+      for (const [productId, v] of qtyByProduct) {
+        await recordStockMovement(client, {
+          productId, type: 'devolucion', quantity: v.qty, unitCost: v.cost, refType: 'sale_void', refId: sale.id,
+          notes: `Anulación venta #${sale.sale_number}: ${reason}`, operator: req.auth?.username || '', allowNegative: true,
+        });
+      }
+      const voidInfo = { voidedAt: new Date().toISOString(), voidedBy: req.auth?.username || '', voidReason: reason };
+      await client.query(`UPDATE pos_sales SET status = 'voided', details = COALESCE(details, '{}'::jsonb) || $2::jsonb WHERE id = $1`,
+        [sale.id, JSON.stringify(voidInfo)]);
+      const reversed = netByMethod(pa.rows.map(p => ({ method: p.method, amount: Number(p.amount) })), Number(sale.change_amount));
+      await client.query(
+        'INSERT INTO audit_logs (id, terminal_id, timestamp, action, details, operator) VALUES ($1,$2,NOW(),$3,$4,$5)',
+        [newId('audit'), String(req.headers['x-terminal-id'] || sale.terminal_id || ''), 'POS_SALE_VOIDED',
+          JSON.stringify({ saleId: sale.id, saleNumber: Number(sale.sale_number), total: Number(sale.total), reversed, reason, shiftId }), req.auth?.username || ''],
+      );
+      await client.query('COMMIT');
+      res.json({ success: true, saleId: sale.id, saleNumber: Number(sale.sale_number), reversed, ...voidInfo });
+    } catch (err: any) {
+      await client.query('ROLLBACK').catch(() => {});
+      res.status(err.status || 500).json({ success: false, error: err.message });
+    } finally {
+      client.release();
+    }
+  });
+
   /** Ventas de un turno (o las últimas), para el cierre y la reimpresión. */
   app.get('/api/pos/sales', canSell, async (req, res) => {
     if (!isPostgresReady()) return res.status(503).json({ success: false, error: 'La base de datos no está disponible.' });
@@ -202,11 +265,13 @@ export function registerSaleRoutes(app: express.Express) {
       const group = (rows: any[]) => rows.reduce((m, r) => m.set(r.sale_id, [...(m.get(r.sale_id) || []), r]), new Map<string, any[]>());
       const gi = group(it.rows), gp = group(pa.rows);
       const sales = s.rows.map(r => rowToSale(r, gi.get(r.id), gp.get(r.id)));
+      const active = sales.filter(x => x.status !== 'voided');
       const summary = {
-        count: sales.length,
-        total: sales.reduce((a, x) => a + x.total, 0),
+        count: active.length,
+        voidedCount: sales.length - active.length,
+        total: active.reduce((a, x) => a + x.total, 0),
         // Lo que queda en caja por medio de pago: al efectivo se le restan las vueltas.
-        byMethod: sales.reduce((m: Record<string, number>, x) => {
+        byMethod: active.reduce((m: Record<string, number>, x) => {
           for (const p of x.payments) m[p.method] = (m[p.method] || 0) + p.amount;
           if (x.change) m.cash = (m.cash || 0) - x.change;
           return m;

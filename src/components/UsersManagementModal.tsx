@@ -1029,7 +1029,7 @@ export const UsersManagementModal: React.FC<UsersManagementModalProps> = ({
       'canViewAuditLogs', 'canFilterReportDates', 'canDeleteAuditLogs',
       'canViewEmployeePerformanceKpi', 'canViewGeneralProfitMargin', 'canEditRates',
       'canManageVehicleCategories', 'canEditBusinessInfo', 'canConfigureDianInvoicing',
-      'canManageDatabase', 'canSellProducts', 'canManageProducts', 'canAdjustInventory', 'canManagePurchases', 'canManageUsers', 'canAccessCentralHub',
+      'canManageDatabase', 'canSellProducts', 'canManageProducts', 'canAdjustInventory', 'canManagePurchases', 'canVoidProductSales', 'canManageUsers', 'canAccessCentralHub',
       'canPublishCentralUpdates', 'canSyncWithCentralServer', 'canPerformAppUpdates',
       'canSwitchBranchSimulation', 'canManageBranchLocations', 'canConfigureSystemTheme',
       'canConfigureTechnicalTerminalProps'
@@ -2515,6 +2515,7 @@ export const UsersManagementModal: React.FC<UsersManagementModalProps> = ({
                           { key: 'canManageProducts', label: 'Gestionar Catálogo de Productos', desc: 'Crear, editar e importar productos, categorías e impuestos', defaultVal: false },
                           { key: 'canAdjustInventory', label: 'Ajustar Inventario (Tienda)', desc: 'Registrar ajustes, inventario inicial y conteos físicos', defaultVal: false },
                           { key: 'canManagePurchases', label: 'Compras y Proveedores (Tienda)', desc: 'Registrar proveedores y recibir compras (actualiza costo y existencias)', defaultVal: false },
+                          { key: 'canVoidProductSales', label: 'Anular Ventas (Tienda)', desc: 'Anular ventas del turno abierto: devuelve existencias y deja el ingreso en $0 con motivo', defaultVal: false },
                           { key: 'canManageDatabase', label: 'Gestionar Base de Datos Local', desc: 'Exportar backups, restaurar copias de seguridad' },
                           { key: 'canManageUsers', label: 'Administrar Usuarios & Permisos', desc: 'Crear/editar cuentas de empleados (Reservado Maestro)' },
                           { key: 'canConfigureSystemTheme', label: 'Personalizar Tema & Neón', desc: 'Configurar la visual del sistema y efectos visuales neón', defaultVal: false }
