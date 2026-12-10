@@ -15,6 +15,7 @@ Sistema integral de gestión de parqueaderos y estacionamientos comerciales de a
   * Puerto `3000`: Acceso LAN para cajas y taquillas locales.
   * Puerto `3001`: Acceso WAN / VPN para sucursales remotas.
   * Puerto `9050`: Hub de asistencia y control remoto en vivo (**FarmaDesk**).
+* 🛒 **Tienda (POS de productos):** catálogo con códigos de barras e impuestos, venta de mostrador con pago mixto que suma al mismo turno de caja, inventario con libro de movimientos (kardex, ajustes, conteo físico, alertas de mínimo), compras a proveedores con costo promedio ponderado, anulación de ventas del turno y pago de compras desde la caja. El tiquete de tienda es **interno, no válido como factura** hasta la integración DIAN.
 * 🛡️ **Seguridad y Auditoría:** Matriz de roles y permisos (Administrador, Supervisor, Cajero), trazabilidad completa en `audit_logs` y respaldos automáticos continuos de base de datos cada 6 horas.
 * 🔄 **Alta Tolerancia a Fallos:** Conexión nativa a **PostgreSQL 16 / 18** con fallback automático a almacenamiento local (IndexedDB) en caso de contingencia de red.
 

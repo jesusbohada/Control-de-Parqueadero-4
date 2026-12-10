@@ -43,7 +43,7 @@ WolfZone POS: POS de parqueadero multi-sede (entradas/salidas, cobro y tarifas, 
 - Tipos/permisos RBAC: `src/types.ts` (`UserPermissions`).
 - Sync central ↔ sucursales: `server/routes/sync.ts` (`/api/sync/*`), `src/services/centralSyncService.ts`.
 - Tickets/turnos: `server/routes/tickets.ts`, `server/routes/shifts.ts`, `src/components/OperationsView.tsx`, `src/components/CashShiftModal.tsx`.
-- POS de tienda: lógica pura en `src/services/pos/` (`catalog`, `totals`, `stock`, `costing`, con pruebas en `tests/pos*.test.ts`), rutas en `server/routes/{products,sales,inventory,purchases}.ts`, pantallas en `src/components/pos/`, tablas `pos_*` en `src/db.ts` (`INIT_SCHEMA_SQL`, idempotente) y espejo en `database_schema.sql`. Diseño: `docs/superpowers/specs/2026-12-07-pos-inventario-design.md`.
+- POS de tienda: lógica pura en `src/services/pos/` (`catalog`, `totals`, `stock`, `costing`, con pruebas en `tests/pos*.test.ts`), rutas en `server/routes/{products,sales,inventory,purchases}.ts` (la anulación es `POST /api/pos/sales/:id/void`; el turno vive en el cliente y `src/App.tsx` aplica la venta, la anulación y el pago de compras con `handlePosSale*` / `handlePosPurchasePaidFromShift`), pantallas en `src/components/pos/`, tablas `pos_*` en `src/db.ts` (`INIT_SCHEMA_SQL`, idempotente) y espejo en `database_schema.sql`. Diseño: `docs/superpowers/specs/2026-12-07-pos-inventario-design.md`.
 - Probar el servidor con datos: crear una base temporal (p. ej. `wolfzone_pos_selftest`), apuntar `DATABASE_URL` a ella, correr `initDatabase()`, confirmar el nombre de la base y borrarla al final (`DROP DATABASE ... WITH (FORCE)`). Nunca contra la base real.
 
 ## Reglas de trabajo

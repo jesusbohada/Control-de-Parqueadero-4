@@ -59,6 +59,28 @@ Los agentes instalados antes de esta actualización **no se conectarán**: ahora
 
 ---
 
+## 5. POS de tienda (cambios de diciembre 2026, PR #27 a #34)
+
+Si el despliegue incluye el POS de tienda, además:
+- **Base de datos:** no hay que correr scripts. Al arrancar, el servidor crea las tablas `pos_*` que falten y agrega columnas nuevas (`CREATE ... IF NOT EXISTS` / `ADD COLUMN IF NOT EXISTS`); no toca los datos del parqueadero. Haz igual el respaldo de la base antes.
+- **Permisos nuevos** (se aplican solos según el rol; revísalos en Usuarios si un usuario tiene permisos personalizados):
+
+  | Permiso | Maestro | Supervisor | Cajero |
+  |---|---|---|---|
+  | Vender productos | sí | sí | sí |
+  | Catálogo y descuentos | sí | sí | no |
+  | Ajustar inventario | sí | sí | no |
+  | Compras y proveedores | sí | sí | no |
+  | Anular ventas de tienda | sí | sí | no |
+
+- **Comprobación:**
+  - [ ] Crear un producto de prueba, darle inventario inicial y venderlo: el ingreso aparece en el turno y las existencias bajan.
+  - [ ] Anular esa venta (supervisor): las existencias vuelven y el ingreso del turno queda en $0 con "ANULADA".
+  - [ ] En Inventario, "Verificar libro" responde sin diferencias.
+- **Aviso:** el tiquete de tienda **no es factura electrónica**. No vender productos en operación real hasta la integración DIAN (roadmap 4.5), salvo que el negocio facture por otro medio.
+
+---
+
 ## Si algo sale mal
 
 - **Nadie puede entrar / olvidaron la clave:** en la carpeta del proyecto, `npx tsx scripts/reset_user_password.ts` y sigue las preguntas.
