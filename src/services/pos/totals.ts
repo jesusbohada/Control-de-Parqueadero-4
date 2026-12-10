@@ -113,3 +113,22 @@ export function checkPayments(totalCents: number, payments: PaymentInput[]): Pay
   }
   return { ok: true, paidCents, changeCents: paidCents - totalCents };
 }
+
+/**
+ * Lo que una venta dejó en caja por medio de pago: suma los pagos de cada medio y al efectivo
+ * le resta las vueltas. Sirve para sumar la venta al turno y para revertirla al anularla.
+ */
+export function netByMethod(payments: { method: string; amount: number }[], change: number): Record<string, number> {
+  const cents: Record<string, number> = {};
+  for (const p of payments) cents[p.method] = (cents[p.method] || 0) + Math.round(p.amount * 100);
+  if (change > 0) cents.cash = (cents.cash || 0) - Math.round(change * 100);
+  const out: Record<string, number> = {};
+  for (const [m, c] of Object.entries(cents)) if (c > 0) out[m] = c / 100;
+  return out;
+}
+
+/** Motivo de anulación: obligatorio, de 5 a 200 caracteres. Devuelve el motivo limpio o null. */
+export function cleanVoidReason(reason: unknown): string | null {
+  const r = String(reason ?? '').trim().replace(/\s+/g, ' ');
+  return r.length >= 5 ? r.slice(0, 200) : null;
+}

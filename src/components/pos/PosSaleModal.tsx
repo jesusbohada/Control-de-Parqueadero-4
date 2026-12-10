@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ShoppingCart, Search, X, Minus, Plus, Trash2, Printer, CheckCircle2, AlertTriangle, Banknote, CreditCard, Smartphone, Landmark, QrCode } from 'lucide-react';
+import { ShoppingCart, ListChecks, Search, X, Minus, Plus, Trash2, Printer, CheckCircle2, AlertTriangle, Banknote, CreditCard, Smartphone, Landmark, QrCode } from 'lucide-react';
 import type { PosProduct, PosTax } from '../../services/pos/catalog';
 import { computeSale, checkPayments, SaleLineInput } from '../../services/pos/totals';
+import { ShiftSalesPanel, PosSaleVoidResult } from './ShiftSalesPanel';
 
 export interface PosSaleResult {
   id: string;
@@ -27,6 +28,8 @@ interface Props {
   canDiscount: boolean;
   business: { name: string; nit: string; address?: string; phone?: string };
   onSaleRegistered: (sale: PosSaleResult) => void;
+  canVoid: boolean;
+  onSaleVoided: (result: PosSaleVoidResult) => void;
 }
 
 interface CartLine { product: PosProduct; quantity: number; discountPct: number }
@@ -56,7 +59,8 @@ const inputCls = 'min-h-[48px] w-full rounded-xl border border-slate-300 bg-whit
 const btnSecondary = 'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800';
 const btnPay = 'inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-emerald-600 to-emerald-700 text-base font-bold text-white shadow-[0_14px_28px_-14px_rgba(5,150,105,.9)] hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0';
 
-export function PosSaleModal({ isOpen, onClose, shiftId, terminalId, canDiscount, business, onSaleRegistered }: Props) {
+export function PosSaleModal({ isOpen, onClose, shiftId, terminalId, canDiscount, business, onSaleRegistered, canVoid, onSaleVoided }: Props) {
+  const [showShiftSales, setShowShiftSales] = useState(false);
   const [taxes, setTaxes] = useState<PosTax[]>([]);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [scan, setScan] = useState('');
@@ -103,6 +107,7 @@ export function PosSaleModal({ isOpen, onClose, shiftId, terminalId, canDiscount
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
+      if (showShiftSales) { if (e.key === 'Escape') { e.preventDefault(); setShowShiftSales(false); } return; }
       if (e.key === 'F12') { e.preventDefault(); if (stage === 'cart' && cart.length) goPay(); else if (stage === 'pay' && payCheck.ok) confirm(); }
       if (e.key === 'Escape') { e.preventDefault(); if (stage === 'pay') setStage('cart'); else if (stage === 'cart' && !cart.length) onClose(); }
     };
@@ -208,7 +213,7 @@ export function PosSaleModal({ isOpen, onClose, shiftId, terminalId, canDiscount
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-2 backdrop-blur-sm md:p-5" role="dialog" aria-modal="true" aria-label="Venta de productos">
-      <div className="wz-surface flex h-full max-h-[900px] w-full max-w-7xl flex-col overflow-hidden rounded-[22px] border border-slate-900/[0.06] bg-white shadow-[0_24px_48px_-28px_rgba(15,23,42,.35)] dark:border-white/[0.07] dark:bg-slate-900">
+      <div className="wz-surface relative flex h-full max-h-[900px] w-full max-w-7xl flex-col overflow-hidden rounded-[22px] border border-slate-900/[0.06] bg-white shadow-[0_24px_48px_-28px_rgba(15,23,42,.35)] dark:border-white/[0.07] dark:bg-slate-900">
         <div className="flex items-center gap-3 border-b border-slate-200/70 px-5 pb-4 pt-5 dark:border-slate-800">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-slate-800 to-slate-950 text-white dark:from-slate-700 dark:to-slate-800">
             <ShoppingCart className="h-5 w-5" />
@@ -219,10 +224,18 @@ export function PosSaleModal({ isOpen, onClose, shiftId, terminalId, canDiscount
               {shiftId ? 'Las ventas suman al turno de caja abierto' : 'Sin turno abierto: no se puede cobrar'} · F12 cobrar · Esc volver
             </p>
           </div>
+          {shiftId && (
+            <button type="button" onClick={() => setShowShiftSales(true)} className={btnSecondary}>
+              <ListChecks className="h-4 w-4" /> Ventas del turno
+            </button>
+          )}
           <button type="button" onClick={onClose} className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Cerrar">
             <X className="h-5 w-5" />
           </button>
         </div>
+        {showShiftSales && shiftId && (
+          <ShiftSalesPanel shiftId={shiftId} canVoid={canVoid} onClose={() => setShowShiftSales(false)} onSaleVoided={onSaleVoided} />
+        )}
 
         {error && (
           <div className="mx-5 mt-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">

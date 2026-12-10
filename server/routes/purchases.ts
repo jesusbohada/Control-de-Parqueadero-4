@@ -2,6 +2,8 @@
  * Rutas del POS de tienda — proveedores y compras (Fase 4.4). Permiso: canManagePurchases.
  * Recibir una compra, en una sola transacción: registra la compra, actualiza el costo promedio
  * ponderado de cada producto y suma existencias por el libro de inventario.
+ * Opcional (Fase 4.8): `payFromShiftId` marca la compra como pagada en efectivo desde ese turno;
+ * el turno vive en el cliente, que registra el egreso.
  */
 import express from 'express';
 import crypto from 'node:crypto';
@@ -74,7 +76,7 @@ export function registerPurchaseRoutes(app: express.Express) {
         purchases: r.rows.map(c => ({
           id: c.id, purchaseNumber: Number(c.purchase_number), supplierId: c.supplier_id, supplierName: c.supplier_name || '', supplierNit: c.supplier_nit || '',
           supplierInvoice: c.supplier_invoice || '', subtotal: Number(c.subtotal), taxTotal: Number(c.tax_total), total: Number(c.total),
-          lineCount: c.line_count, notes: c.notes || '', operator: c.operator || '',
+          lineCount: c.line_count, notes: c.notes || '', operator: c.operator || '', paidFromShiftId: c.paid_from_shift_id || null,
           createdAt: c.created_at instanceof Date ? c.created_at.toISOString() : c.created_at,
         })),
       });
@@ -117,6 +119,7 @@ export function registerPurchaseRoutes(app: express.Express) {
 
     const supplierInvoice = clean(req.body?.supplierInvoice, 60);
     const warehouseId = clean(req.body?.warehouseId, 100) || DEFAULT_WAREHOUSE_ID;
+    const payFromShiftId = clean(req.body?.payFromShiftId, 100) || null;
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
@@ -149,9 +152,9 @@ export function registerPurchaseRoutes(app: express.Express) {
 
       const id = newId('pur');
       const ins = await client.query(`
-        INSERT INTO pos_purchases (id, supplier_id, supplier_invoice, warehouse_id, subtotal, tax_total, total, notes, operator)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING purchase_number, created_at
-      `, [id, supplierId, supplierInvoice || null, warehouseId, totals.subtotal, totals.tax, totals.total, clean(req.body?.notes, 255) || null, req.auth?.username || '']);
+        INSERT INTO pos_purchases (id, supplier_id, supplier_invoice, warehouse_id, subtotal, tax_total, total, notes, operator, paid_from_shift_id)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING purchase_number, created_at
+      `, [id, supplierId, supplierInvoice || null, warehouseId, totals.subtotal, totals.tax, totals.total, clean(req.body?.notes, 255) || null, req.auth?.username || '', payFromShiftId]);
       const purchaseNumber = Number(ins.rows[0].purchase_number);
 
       const costChanges = [];
@@ -175,10 +178,10 @@ export function registerPurchaseRoutes(app: express.Express) {
       await client.query(
         'INSERT INTO audit_logs (id, terminal_id, timestamp, action, details, operator) VALUES ($1,$2,NOW(),$3,$4,$5)',
         [newId('audit'), String(req.headers['x-terminal-id'] || ''), 'POS_PURCHASE_RECEIVED',
-          JSON.stringify({ purchaseId: id, purchaseNumber, supplier: sup.rows[0].name, supplierInvoice, total: totals.total, costChanges }), req.auth?.username || ''],
+          JSON.stringify({ purchaseId: id, purchaseNumber, supplier: sup.rows[0].name, supplierInvoice, total: totals.total, paidFromShiftId: payFromShiftId, costChanges }), req.auth?.username || ''],
       );
       await client.query('COMMIT');
-      res.json({ success: true, purchase: { id, purchaseNumber, subtotal: totals.subtotal, taxTotal: totals.tax, total: totals.total }, costChanges });
+      res.json({ success: true, purchase: { id, purchaseNumber, supplierName: sup.rows[0].name, supplierInvoice, subtotal: totals.subtotal, taxTotal: totals.tax, total: totals.total, paidFromShiftId: payFromShiftId }, costChanges });
     } catch (err: any) {
       await client.query('ROLLBACK').catch(() => {});
       res.status(err.status || 500).json({ success: false, error: err.message });

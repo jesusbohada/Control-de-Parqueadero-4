@@ -153,3 +153,12 @@ describe('permisos de compras (POS)', () => {
     assert.equal(await call('supervisorAntiguo', 'POST', '/api/pos/suppliers'), 400);
   });
 });
+
+describe('permisos para anular ventas de tienda (POS)', () => {
+  test('cajero no anula ventas', async () => {
+    assert.equal(await call('cajero', 'POST', '/api/pos/sales/sale-x/void'), 403);
+  });
+  test('supervisor anula (llega a la validación del motivo)', async () => {
+    assert.equal(await call('supervisorAntiguo', 'POST', '/api/pos/sales/sale-x/void'), 400);
+  });
+});

@@ -388,6 +388,8 @@ CREATE TABLE IF NOT EXISTS pos_purchases (
 );
 CREATE INDEX IF NOT EXISTS idx_pos_purchases_supplier ON pos_purchases(supplier_id);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_pos_purchases_supplier_invoice ON pos_purchases(supplier_id, supplier_invoice) WHERE supplier_invoice IS NOT NULL AND supplier_invoice <> '';
+-- Fase 4.8: turno de caja del que salió el pago en efectivo (NULL = pagada por fuera de la caja).
+ALTER TABLE pos_purchases ADD COLUMN IF NOT EXISTS paid_from_shift_id VARCHAR(100);
 
 CREATE TABLE IF NOT EXISTS pos_purchase_items (
     id VARCHAR(100) PRIMARY KEY,

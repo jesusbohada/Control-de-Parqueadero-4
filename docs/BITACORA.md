@@ -64,6 +64,8 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 | #30 | 2026-12-07 | `b9a4f6f` | **POS 4.3 — Inventario:** libro `pos_stock_movements` como única fuente de existencias y saldo `pos_stock_levels` con bloqueo de fila (`server/posLedger.ts`); cada venta descuenta existencias en su misma transacción (permite negativo con alerta "Reponer"); pantalla **Inventario (Tienda)** con existencias, alertas de mínimo/negativo, valor a costo, kardex por producto, ajustes con motivo (incluye inventario inicial, sin dejar negativo), conteo físico por diferencia y "Verificar libro". Permiso `canAdjustInventory` |
 | #31 | 2026-12-07 | `554ae06` | **POS 4.4 — Compras y proveedores:** tablas `pos_suppliers`, `pos_purchases`, `pos_purchase_items`; recibir una compra (una transacción) suma existencias por el libro y recalcula el **costo promedio ponderado** (`src/services/pos/costing.ts`, costo sin IVA); NIT y factura de proveedor no se repiten; auditoría con el cambio de costo; permiso `canManagePurchases`; pantalla **Compras (Tienda)** |
 | #32 | 2026-12-07 | `970a17d` | **Reportes — bloque de cierres sin datos ficticios (roadmap 1.4):** el bloque "Día 1 Operativo Simulado" ya leía el historial real, pero mostraba etiquetas y rellenos inventados ("Día 1 Operativo Completo", supervisor "Carlos Mario Zapata", consecutivo `Z-0001`, "simulación operativa"). Ahora muestra número y fecha reales de la jornada, "No registrado" si falta el supervisor y un aviso cuando no hay cierres |
+| #33 | 2026-12-07 | `9ae7488` | **Docs — traspaso a Antigravity:** `AGENTS.md` con el POS de tienda y cómo probar contra base temporal; punto de continuación en la bitácora; roadmap 1.5 |
+| #34 | 2026-12-09 | (al integrar) | **POS 4.8 — Anular ventas y pagar compras desde caja:** `POST /api/pos/sales/:id/void` (permiso nuevo `canVoidProductSales`: maestro y supervisor), solo ventas del turno abierto, motivo obligatorio; en una transacción con bloqueo de fila marca la venta `voided`, devuelve existencias (movimiento `devolucion`) y audita `POS_SALE_VOIDED`. En el turno los ingresos de la venta quedan en $0 con "ANULADA" y el motivo (cuadra efectivo y electrónicos). Panel **Ventas del turno** en Vender productos. Compras: casilla "Pagar en efectivo desde la caja del turno" → egreso del turno y columna `pos_purchases.paid_from_shift_id` |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 
@@ -80,7 +82,7 @@ Orden obligatorio al desplegar: primero el Central, después cada sede (ver guí
 
 ## 5. Verificación
 
-- `npm run verify` (typecheck + pruebas): 116/116 al 2026-12-07 (catálogo, ventas, inventario y compras POS). CI en GitHub en cada PR. Catálogo, ventas e inventario POS (incluidas 10 ventas simultáneas) se probaron además contra una base PostgreSQL temporal (creada y borrada en la prueba).
+- `npm run verify` (typecheck + pruebas): 124/124 al 2026-12-09 (catálogo, ventas, anulación, inventario y compras POS). CI en GitHub en cada PR. Catálogo, ventas, inventario, anulación y compras POS (incluidas 10 ventas simultáneas y dos anulaciones simultáneas de la misma venta) se probaron además contra una base PostgreSQL temporal (creada y borrada en la prueba).
 - Pruebas E2E manuales hechas en bases aisladas: entrada/salida/cierre de turno de cajero, supervisor, sync Central↔sede.
 - El Patio rediseñado, el Mapa nuevo y Cristal solo se revisaron con datos de ejemplo (claro y oscuro); **falta probarlas en la app real** y medir el rendimiento del Cristal en las PCs de caja.
 
@@ -95,15 +97,15 @@ Orden obligatorio al desplegar: primero el Central, después cada sede (ver guí
 - Reportes, pestaña Resumen: la línea "Diagnóstico de Afluencia: Horas pico habituales 08:00 - 10:00 y 16:00 - 18:30" (`src/components/RealTimeReports.tsx`) tiene las horas fijas en el código, no calculadas. Ver roadmap 1.5.
 - Las pantallas del POS de tienda (Productos, Venta, Inventario, Compras) no se han revisado visualmente en el navegador ni en la app real.
 
-- POS de tienda: las ventas **no se pueden anular** todavía y las compras no se registran como egreso de caja (ver 4.8) y salen con tiquete interno **no válido como factura** (DIAN en 4.5). No vender productos en operación real antes de 4.5, salvo que el negocio facture por otro medio.
+- POS de tienda: las ventas salen con tiquete interno **no válido como factura** (DIAN en 4.5). No vender productos en operación real antes de 4.5, salvo que el negocio facture por otro medio. Solo se anulan ventas del turno abierto (las de turnos cerrados esperan las notas crédito de 4.5); el pago de compras desde caja es solo en efectivo y no se deshace desde la app.
 
 ## 7. Próximos pasos
 
 Ver [`docs/ROADMAP.md`](ROADMAP.md) (fases, prioridades, dependencias y criterio de terminado).
 
-**Punto de continuación (2026-12-07, `main` en `970a17d`, árbol limpio, sin PR abiertos):**
-- POS de tienda: hechas 4.1 catálogo, 4.2 venta, 4.3 inventario y 4.4 compras. Siguiente recomendado: **4.8** (anular ventas y pagar compras desde caja), porque cierra el ciclo de dinero sin depender de la DIAN. Después 4.5 (DIAN), 4.6 y 4.7.
-- Para 4.8: la venta escribe `pos_sales` / `pos_sale_items` / `pos_sale_payments`, descuenta con `recordStockMovement` (tipo `venta`) y el cliente suma ingresos al turno (`CashMovement` con `conceptId: 'pos-sale'`, uno por medio de pago, efectivo neto del cambio; ver `handlePosSaleRegistered` en `src/App.tsx`). Anular = movimiento `devolucion` por línea + egreso en el turno + auditoría, en una transacción, con permiso.
+**Punto de continuación (2026-12-09, tras integrar el #34):**
+- POS de tienda: hechas 4.1 catálogo, 4.2 venta, 4.3 inventario, 4.4 compras y 4.8 anulación y pago de compras desde caja. Siguiente: **4.5** (DIAN y clientes; requisito para vender en real), después 4.6 y 4.7. Falta revisar en el navegador las pantallas del POS.
+- Anulación (4.8): el turno vive en el cliente; `handlePosSaleVoided` en `src/App.tsx` deja en $0 los ingresos `conceptId: 'pos-sale'` de esa venta y `handlePosPurchasePaidFromShift` agrega el egreso `conceptId: 'pos-purchase'`. El servidor no sabe si un turno está abierto: solo exige que la venta sea del `shiftId` que envía el cliente.
 - Cambios pequeños pendientes: 1.5 (horas pico calculadas) y 1.3 (valor del Patio sin categorías de vehículo).
 - Antes de vender productos en operación real hace falta 4.5 (DIAN).
 
@@ -115,3 +117,4 @@ Ver [`docs/ROADMAP.md`](ROADMAP.md) (fases, prioridades, dependencias y criterio
 - 2026-11-27 — **Regla de rediseño:** cambiar el aspecto sin quitar nada de lo que se muestra ni de lo que se puede hacer. Se rediseña la pantalla existente cambiando solo estilos (`className`), comprobado con `npx tsx scripts/check-style-only.ts <archivo>`; no se crean pantallas paralelas recortadas.
 - 2026-12-07 — El proyecto se trabaja con varias herramientas de IA (Claude, Antigravity/Gemini, Cursor, Copilot…). La memoria compartida vive en el repositorio (`docs/BITACORA.md`, `docs/ROADMAP.md`) y la entrada común es `AGENTS.md`; cada herramienta tiene solo un archivo corto con lo suyo.
 - 2026-12-07 — **La app pasa a ser también POS de tienda** (productos e inventario) en la misma aplicación. Tablas relacionales propias con libro de movimientos como única fuente del stock (nunca se edita a mano), costo promedio ponderado, catálogo maestro en el Central, ventas en el mismo turno y cierre que el parqueo, dinero en centavos enteros y totales recalculados en el servidor. Diseño: `docs/superpowers/specs/2026-12-07-pos-inventario-design.md`.
+- 2026-12-09 — **Anular una venta de tienda** deja sus ingresos del turno en $0 con la marca ANULADA y el motivo, en vez de un egreso: un egreso resta efectivo aunque la venta se haya pagado con tarjeta o Nequi. Solo se anulan ventas del turno abierto, para no alterar arqueos cerrados.
