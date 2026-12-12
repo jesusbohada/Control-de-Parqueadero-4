@@ -4,7 +4,7 @@ Documento vivo: qué es el sistema, qué se ha hecho, en qué estado está cada 
 **Regla:** se LEE al empezar a trabajar y se ACTUALIZA al cerrar cada cambio (PR integrado, despliegue, decisión), en el mismo commit/PR. Vale para cualquier persona o herramienta de IA que trabaje en el proyecto (ver [`AGENTS.md`](../AGENTS.md)).
 Nunca escribir aquí claves, tokens ni contenido de `.env`.
 
-_Última actualización: 2026-12-07_
+_Última actualización: 2026-12-12_
 
 ---
 
@@ -22,10 +22,13 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 |---|---|
 | [`AGENTS.md`](../AGENTS.md) | Entrada común para cualquier herramienta de IA: stack, comandos, reglas e integraciones |
 | [`CLAUDE.md`](../CLAUDE.md) / [`GEMINI.md`](../GEMINI.md) | Lo específico de Claude / puntero para Antigravity-Gemini |
+| [`README.md`](../README.md) | Visión general, instalación rápida (Linux/Windows) y scripts |
 | [`docs/ROADMAP.md`](ROADMAP.md) | Lo que viene: fases, prioridades y criterio de terminado |
-| [`docs/DESPLIEGUE_SEGURIDAD_2026-11.md`](DESPLIEGUE_SEGURIDAD_2026-11.md) | Pasos para llevar la actualización de seguridad al Central y a las sedes |
-| [`MANUAL_INSTALACION_SERVIDOR_Y_SUCURSALES.md`](../MANUAL_INSTALACION_SERVIDOR_Y_SUCURSALES.md) | Instalación (oct-2026; no incluye los cambios de noviembre) |
-| [`MANUAL_SERVIDOR_LINUX_KUBUNTU.md`](../MANUAL_SERVIDOR_LINUX_KUBUNTU.md) | Servidor en Linux (oct-2026) |
+| [`docs/DESPLIEGUE_SEGURIDAD_2026-11.md`](DESPLIEGUE_SEGURIDAD_2026-11.md) | Pasos para llevar la actualización de seguridad y el POS de tienda al Central y a las sedes |
+| [`docs/GUIA_ESTILO.md`](GUIA_ESTILO.md) | Guía de estilo visual "Taquilla Clara" (regla de solo `className`) |
+| [`docs/superpowers/specs/2026-12-07-pos-inventario-design.md`](superpowers/specs/2026-12-07-pos-inventario-design.md) | Diseño del POS de productos e inventario (Fase 4) |
+| [`MANUAL_INSTALACION_SERVIDOR_Y_SUCURSALES.md`](../MANUAL_INSTALACION_SERVIDOR_Y_SUCURSALES.md) | Instalación (oct-2026; no incluye cambios de nov/dic) |
+| [`MANUAL_SERVIDOR_LINUX_KUBUNTU.md`](../MANUAL_SERVIDOR_LINUX_KUBUNTU.md) | Servidor en Linux (oct-2026; no incluye cambios de nov/dic) |
 | [`UI_UX_AUDIT.md`](../UI_UX_AUDIT.md) | Auditoría de interfaz (oct-2026) |
 
 ## 3. Historial de cambios integrados en `main`
@@ -66,7 +69,7 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 | #32 | 2026-12-07 | `970a17d` | **Reportes — bloque de cierres sin datos ficticios (roadmap 1.4):** el bloque "Día 1 Operativo Simulado" ya leía el historial real, pero mostraba etiquetas y rellenos inventados ("Día 1 Operativo Completo", supervisor "Carlos Mario Zapata", consecutivo `Z-0001`, "simulación operativa"). Ahora muestra número y fecha reales de la jornada, "No registrado" si falta el supervisor y un aviso cuando no hay cierres |
 | #33 | 2026-12-07 | `9ae7488` | **Docs — traspaso a Antigravity:** `AGENTS.md` con el POS de tienda y cómo probar contra base temporal; punto de continuación en la bitácora; roadmap 1.5 |
 | #34 | 2026-12-09 | `02a5322` | **POS 4.8 — Anular ventas y pagar compras desde caja:** `POST /api/pos/sales/:id/void` (permiso nuevo `canVoidProductSales`: maestro y supervisor), solo ventas del turno abierto, motivo obligatorio; en una transacción con bloqueo de fila marca la venta `voided`, devuelve existencias (movimiento `devolucion`) y audita `POS_SALE_VOIDED`. En el turno los ingresos de la venta quedan en $0 con "ANULADA" y el motivo (cuadra efectivo y electrónicos). Panel **Ventas del turno** en Vender productos. Compras: casilla "Pagar en efectivo desde la caja del turno" → egreso del turno y columna `pos_purchases.paid_from_shift_id` |
-| #35 | 2026-12-10 | (al integrar) | **Docs — documentación al día con el POS de tienda:** README (característica Tienda), guía de despliegue (qué cambia al desplegar el POS: tablas automáticas, permisos nuevos, comprobaciones), `AGENTS.md` (anulación y pago desde caja) |
+| #35 | 2026-12-10 | `8b07dd7` | **Docs — documentación al día con el POS de tienda:** README (característica Tienda), guía de despliegue (qué cambia al desplegar el POS: tablas automáticas, permisos nuevos, comprobaciones), `AGENTS.md` (anulación y pago desde caja) |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 
@@ -92,9 +95,9 @@ Orden obligatorio al desplegar: primero el Central, después cada sede (ver guí
 - Nunca levantar servidores de prueba contra la base real: verificar en el log la línea `[PostgreSQL] Conexión establecida ... a: <base>` antes de operar.
 - PostgreSQL local usa autenticación `trust` solo para 127.0.0.1/::1 (la LAN se rechaza).
 - 101 variables locales sin uso; `public/assets/farmadesk.exe` duplicado sin uso; ruta de desarrollo fija en `server/routes/farmadesk.ts`.
-- `src/App.tsx` sigue en ~5.9k líneas; `OperationsView.tsx` ~4.2k.
+- `src/App.tsx` sigue en ~6.0k líneas (6.041); `OperationsView.tsx` ~4.2k (4.195).
 - **Dinero:** la tabla de vehículos del Patio calcula el valor actual sin las categorías de vehículo (`calculateParkingFee` sin `vehicleCategories`), a diferencia del mapa y del cobro; puede mostrar un valor distinto con tarifas por categoría. Ver roadmap 1.3.
-- Manuales de instalación desactualizados respecto a noviembre.
+- Manuales de instalación (`MANUAL_INSTALACION_SERVIDOR_Y_SUCURSALES.md` y `MANUAL_SERVIDOR_LINUX_KUBUNTU.md`) desactualizados respecto a noviembre (seguridad/sync) y diciembre (POS de tienda).
 - Reportes, pestaña Resumen: la línea "Diagnóstico de Afluencia: Horas pico habituales 08:00 - 10:00 y 16:00 - 18:30" (`src/components/RealTimeReports.tsx`) tiene las horas fijas en el código, no calculadas. Ver roadmap 1.5.
 - Las pantallas del POS de tienda (Productos, Venta, Inventario, Compras) no se han revisado visualmente en el navegador ni en la app real.
 
@@ -104,7 +107,7 @@ Orden obligatorio al desplegar: primero el Central, después cada sede (ver guí
 
 Ver [`docs/ROADMAP.md`](ROADMAP.md) (fases, prioridades, dependencias y criterio de terminado).
 
-**Punto de continuación (2026-12-10, `main` en `02a5322` + este PR de documentación):**
+**Punto de continuación (2026-12-12, `main` en `8b07dd7` + revisión de documentación):**
 - POS de tienda: hechas 4.1 catálogo, 4.2 venta, 4.3 inventario, 4.4 compras y 4.8 anulación y pago de compras desde caja. Siguiente: **4.5** (DIAN y clientes; requisito para vender en real), después 4.6 y 4.7. Falta revisar en el navegador las pantallas del POS.
 - Anulación (4.8): el turno vive en el cliente; `handlePosSaleVoided` en `src/App.tsx` deja en $0 los ingresos `conceptId: 'pos-sale'` de esa venta y `handlePosPurchasePaidFromShift` agrega el egreso `conceptId: 'pos-purchase'`. El servidor no sabe si un turno está abierto: solo exige que la venta sea del `shiftId` que envía el cliente.
 - Cambios pequeños pendientes: 1.5 (horas pico calculadas) y 1.3 (valor del Patio sin categorías de vehículo).
