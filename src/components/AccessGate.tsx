@@ -226,8 +226,7 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4 pt-3 border-t border-slate-800">
           <div>
             <label className="text-[13px] font-medium text-slate-300 mb-1.5 flex items-center justify-between">
-              <span>Ingreso Manual por Ruta o Clave PIN</span>
-              <span className="text-xs text-amber-300 font-semibold">PIN Rápido: 1234</span>
+              <span>Ingreso Manual por Ruta Autorizada</span>
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 font-mono text-sm">
