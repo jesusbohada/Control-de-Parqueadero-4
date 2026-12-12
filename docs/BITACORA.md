@@ -78,7 +78,8 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 | #41 | 2026-12-12 | `ba827e5` | **UI — `BarcodeScanToast` (roadmap 2.2):** rediseño "Taquilla Clara" cambiando solo `className` (`check-style-only.ts` OK), soporte claro/oscuro, sin animaciones neón y `tabular-nums`/`pk-mini-plate` |
 | #42 | 2026-12-12 | `bd38440` | **UI — `AccessGate` (roadmap 2.2):** rediseño "Taquilla Clara" cambiando solo `className` (`check-style-only.ts` OK), superficies `wz-surface`/`wz-tile`, `font-display`, botones `min-h-[44px]`/`min-h-[56px]` y foco azul accesible |
 | #43 | 2026-12-12 | `b9dc499` | **Seguridad/limpieza — `AccessGate`:** retirado el texto obsoleto `PIN Rápido: 1234` (el bypass de PIN ya no existía) y ajustada la etiqueta a "Ingreso Manual por Ruta Autorizada" |
-| #44 | 2026-12-12 | (al integrar) | **UI — `SystemRecoveryModal` (roadmap 2.2):** rediseño "Taquilla Clara" cambiando solo `className` (`check-style-only.ts` OK), soporte claro/oscuro, superficies `wz-surface`/`wz-tile`, `font-display` y botones `min-h-[44px]`/`min-h-[48px]` |
+| #44 | 2026-12-12 | `6749bbb` | **UI — `SystemRecoveryModal` (roadmap 2.2):** rediseño "Taquilla Clara" cambiando solo `className` (`check-style-only.ts` OK), soporte claro/oscuro, superficies `wz-surface`/`wz-tile`, `font-display` y botones `min-h-[44px]`/`min-h-[48px]` |
+| #45 | 2026-12-12 | (al integrar) | **UI — `FarmaDeskDocsModal` (roadmap 2.2):** rediseño "Taquilla Clara" cambiando solo `className` (`check-style-only.ts` OK), pestañas segmentadas `min-h-[44px]`, superficies `wz-surface`/`wz-tile`, `font-display` y claro/oscuro |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 
