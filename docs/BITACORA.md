@@ -70,6 +70,8 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 | #33 | 2026-12-07 | `9ae7488` | **Docs — traspaso a Antigravity:** `AGENTS.md` con el POS de tienda y cómo probar contra base temporal; punto de continuación en la bitácora; roadmap 1.5 |
 | #34 | 2026-12-09 | `02a5322` | **POS 4.8 — Anular ventas y pagar compras desde caja:** `POST /api/pos/sales/:id/void` (permiso nuevo `canVoidProductSales`: maestro y supervisor), solo ventas del turno abierto, motivo obligatorio; en una transacción con bloqueo de fila marca la venta `voided`, devuelve existencias (movimiento `devolucion`) y audita `POS_SALE_VOIDED`. En el turno los ingresos de la venta quedan en $0 con "ANULADA" y el motivo (cuadra efectivo y electrónicos). Panel **Ventas del turno** en Vender productos. Compras: casilla "Pagar en efectivo desde la caja del turno" → egreso del turno y columna `pos_purchases.paid_from_shift_id` |
 | #35 | 2026-12-10 | `8b07dd7` | **Docs — documentación al día con el POS de tienda:** README (característica Tienda), guía de despliegue (qué cambia al desplegar el POS: tablas automáticas, permisos nuevos, comprobaciones), `AGENTS.md` (anulación y pago desde caja) |
+| #36 | 2026-12-12 | `2e31d80` | **Docs — revisión y actualización:** bitácora, roadmap, README (usuarios de fábrica sin contraseñas en claro y sección de documentación), `AGENTS.md` y `CLAUDE.md` (`src/App.tsx` ~6.0k líneas) |
+| #37 | 2026-12-12 | (al integrar) | **Patio — valor actual con categorías de vehículo (roadmap 1.3):** la tabla de vehículos activos de `OperationsView.tsx` ahora pasa `vehicleCategories` a `calculateParkingFee`, igual que el mapa y el cobro; prueba agregada en `tests/billing.test.ts` |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 
@@ -96,7 +98,6 @@ Orden obligatorio al desplegar: primero el Central, después cada sede (ver guí
 - PostgreSQL local usa autenticación `trust` solo para 127.0.0.1/::1 (la LAN se rechaza).
 - 101 variables locales sin uso; `public/assets/farmadesk.exe` duplicado sin uso; ruta de desarrollo fija en `server/routes/farmadesk.ts`.
 - `src/App.tsx` sigue en ~6.0k líneas (6.041); `OperationsView.tsx` ~4.2k (4.195).
-- **Dinero:** la tabla de vehículos del Patio calcula el valor actual sin las categorías de vehículo (`calculateParkingFee` sin `vehicleCategories`), a diferencia del mapa y del cobro; puede mostrar un valor distinto con tarifas por categoría. Ver roadmap 1.3.
 - Manuales de instalación (`MANUAL_INSTALACION_SERVIDOR_Y_SUCURSALES.md` y `MANUAL_SERVIDOR_LINUX_KUBUNTU.md`) desactualizados respecto a noviembre (seguridad/sync) y diciembre (POS de tienda).
 - Reportes, pestaña Resumen: la línea "Diagnóstico de Afluencia: Horas pico habituales 08:00 - 10:00 y 16:00 - 18:30" (`src/components/RealTimeReports.tsx`) tiene las horas fijas en el código, no calculadas. Ver roadmap 1.5.
 - Las pantallas del POS de tienda (Productos, Venta, Inventario, Compras) no se han revisado visualmente en el navegador ni en la app real.
@@ -110,7 +111,7 @@ Ver [`docs/ROADMAP.md`](ROADMAP.md) (fases, prioridades, dependencias y criterio
 **Punto de continuación (2026-12-12, `main` en `8b07dd7` + revisión de documentación):**
 - POS de tienda: hechas 4.1 catálogo, 4.2 venta, 4.3 inventario, 4.4 compras y 4.8 anulación y pago de compras desde caja. Siguiente: **4.5** (DIAN y clientes; requisito para vender en real), después 4.6 y 4.7. Falta revisar en el navegador las pantallas del POS.
 - Anulación (4.8): el turno vive en el cliente; `handlePosSaleVoided` en `src/App.tsx` deja en $0 los ingresos `conceptId: 'pos-sale'` de esa venta y `handlePosPurchasePaidFromShift` agrega el egreso `conceptId: 'pos-purchase'`. El servidor no sabe si un turno está abierto: solo exige que la venta sea del `shiftId` que envía el cliente.
-- Cambios pequeños pendientes: 1.5 (horas pico calculadas) y 1.3 (valor del Patio sin categorías de vehículo).
+- Cambios pequeños pendientes: 1.5 (horas pico calculadas).
 - Antes de vender productos en operación real hace falta 4.5 (DIAN).
 
 ## 8. Decisiones

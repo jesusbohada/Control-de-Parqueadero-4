@@ -4080,7 +4080,7 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
               ) : (
                 filteredActiveTickets.map((ticket) => {
                   const nowIso = new Date().toISOString();
-                  const calc = calculateParkingFee(ticket.entryTime, nowIso, ticket.vehicleType, rates);
+                  const calc = calculateParkingFee(ticket.entryTime, nowIso, ticket.vehicleType, rates, vehicleCategories);
                   const isSelected = selectedTicket?.id === ticket.id;
                   const elapsedMinutes = Math.floor((new Date(nowIso).getTime() - new Date(ticket.entryTime).getTime()) / 60000);
 
