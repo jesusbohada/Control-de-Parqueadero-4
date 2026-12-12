@@ -495,10 +495,10 @@ if __name__ == '__main__':
   // DOWNLOADABLE .BAT INSTALLERS FOR BRANCH COMPUTERS
   app.get(['/api/farmadesk/download/farmadesk.exe', '/farmadesk.exe'], (_req, res) => {
     const possiblePaths = [
+      process.env.FARMADESK_EXE_PATH,
       path.join(process.cwd(), 'public', 'farmadesk.exe'),
       path.join(process.cwd(), 'farmadesk.exe'),
-      path.join('C:', 'Users', 'sun_d', '.gemini', 'antigravity', 'scratch', 'remote-desktop', 'farmadesk.exe')
-    ];
+    ].filter((p): p is string => Boolean(p && p.trim()));
     for (const p of possiblePaths) {
       if (fs.existsSync(p)) {
         res.setHeader('Content-Type', 'application/vnd.microsoft.portable-executable');

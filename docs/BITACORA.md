@@ -72,7 +72,8 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 | #35 | 2026-12-10 | `8b07dd7` | **Docs — documentación al día con el POS de tienda:** README (característica Tienda), guía de despliegue (qué cambia al desplegar el POS: tablas automáticas, permisos nuevos, comprobaciones), `AGENTS.md` (anulación y pago desde caja) |
 | #36 | 2026-12-12 | `2e31d80` | **Docs — revisión y actualización:** bitácora, roadmap, README (usuarios de fábrica sin contraseñas en claro y sección de documentación), `AGENTS.md` y `CLAUDE.md` (`src/App.tsx` ~6.0k líneas) |
 | #37 | 2026-12-12 | `ab861a5` | **Patio — valor actual con categorías de vehículo (roadmap 1.3):** la tabla de vehículos activos de `OperationsView.tsx` ahora pasa `vehicleCategories` a `calculateParkingFee`, igual que el mapa y el cobro; prueba agregada en `tests/billing.test.ts` |
-| #38 | 2026-12-12 | (al integrar) | **Reportes — horas pico reales (roadmap 1.5):** `computePeakHourRanges` (`src/utils/peakHours.ts`) calcula las horas pico a partir de `hourlyActivity.data` en `RealTimeReports.tsx` en lugar del texto fijo "08:00 - 10:00 y 16:00 - 18:30"; pruebas en `tests/peakHours.test.ts` |
+| #38 | 2026-12-12 | `f9f8310` | **Reportes — horas pico reales (roadmap 1.5):** `computePeakHourRanges` (`src/utils/peakHours.ts`) calcula las horas pico a partir de `hourlyActivity.data` en `RealTimeReports.tsx` en lugar del texto fijo "08:00 - 10:00 y 16:00 - 18:30"; pruebas en `tests/peakHours.test.ts` |
+| #39 | 2026-12-12 | (al integrar) | **FarmaDesk — limpieza (roadmap 3.3):** eliminado el duplicado `public/assets/farmadesk.exe` (7,2 MB), actualizado el fallback de `Iniciar-FarmaDesk.bat` a `public\farmadesk.exe` y reemplazada la ruta fija de desarrollo en `server/routes/farmadesk.ts` por `FARMADESK_EXE_PATH` |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 
@@ -97,7 +98,7 @@ Orden obligatorio al desplegar: primero el Central, después cada sede (ver guí
 
 - Nunca levantar servidores de prueba contra la base real: verificar en el log la línea `[PostgreSQL] Conexión establecida ... a: <base>` antes de operar.
 - PostgreSQL local usa autenticación `trust` solo para 127.0.0.1/::1 (la LAN se rechaza).
-- 101 variables locales sin uso; `public/assets/farmadesk.exe` duplicado sin uso; ruta de desarrollo fija en `server/routes/farmadesk.ts`.
+- 101 variables locales sin uso.
 - `src/App.tsx` sigue en ~6.0k líneas (6.041); `OperationsView.tsx` ~4.2k (4.195).
 - Manuales de instalación (`MANUAL_INSTALACION_SERVIDOR_Y_SUCURSALES.md` y `MANUAL_SERVIDOR_LINUX_KUBUNTU.md`) desactualizados respecto a noviembre (seguridad/sync) y diciembre (POS de tienda).
 - Las pantallas del POS de tienda (Productos, Venta, Inventario, Compras) no se han revisado visualmente en el navegador ni en la app real.
