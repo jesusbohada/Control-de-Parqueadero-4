@@ -75,7 +75,8 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 | #38 | 2026-12-12 | `f9f8310` | **Reportes — horas pico reales (roadmap 1.5):** `computePeakHourRanges` (`src/utils/peakHours.ts`) calcula las horas pico a partir de `hourlyActivity.data` en `RealTimeReports.tsx` en lugar del texto fijo "08:00 - 10:00 y 16:00 - 18:30"; pruebas en `tests/peakHours.test.ts` |
 | #39 | 2026-12-12 | `90f7203` | **FarmaDesk — limpieza (roadmap 3.3):** eliminado el duplicado `public/assets/farmadesk.exe` (7,2 MB), actualizado el fallback de `Iniciar-FarmaDesk.bat` a `public\farmadesk.exe` y reemplazada la ruta fija de desarrollo en `server/routes/farmadesk.ts` por `FARMADESK_EXE_PATH` |
 | #40 | 2026-12-12 | `aefd3da` | **UI — `WebNotificationSettingsCard` (roadmap 2.2):** rediseño "Taquilla Clara" cambiando solo `className` (`check-style-only.ts` OK), claro/oscuro y superficies `wz-surface`/`wz-tile` |
-| #41 | 2026-12-12 | (al integrar) | **UI — `BarcodeScanToast` (roadmap 2.2):** rediseño "Taquilla Clara" cambiando solo `className` (`check-style-only.ts` OK), soporte claro/oscuro, sin animaciones neón y `tabular-nums`/`pk-mini-plate` |
+| #41 | 2026-12-12 | `ba827e5` | **UI — `BarcodeScanToast` (roadmap 2.2):** rediseño "Taquilla Clara" cambiando solo `className` (`check-style-only.ts` OK), soporte claro/oscuro, sin animaciones neón y `tabular-nums`/`pk-mini-plate` |
+| #42 | 2026-12-12 | (al integrar) | **UI — `AccessGate` (roadmap 2.2):** rediseño "Taquilla Clara" cambiando solo `className` (`check-style-only.ts` OK), superficies `wz-surface`/`wz-tile`, `font-display`, botones `min-h-[44px]`/`min-h-[56px]` y foco azul accesible |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 
