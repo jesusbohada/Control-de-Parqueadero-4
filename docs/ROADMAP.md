@@ -33,7 +33,7 @@ Regla: se rediseña la pantalla existente cambiando solo estilos (`scripts/check
 
 | # | Tarea | Depende de | Terminado cuando |
 |---|---|---|---|
-| 2.2 | Rediseño de las pantallas restantes con [`docs/GUIA_ESTILO.md`](GUIA_ESTILO.md): Base de datos (`TerminalDatabaseModal`, `PostgresAdminTab`), Escritorio remoto (`VncRemoteDesktop`, `RemoteControlWorkspace`), Auditoría (`AuditHistory`, `RouteAuditHistory`), `ProtectedRoutesManager`, `SyncDomainManager`, `ServerDataConfigCard`, `FarmaDeskDocsModal`, `SystemRecoveryModal` y el aspecto base (sin Cristal) de `Sidebar`, una por PR | — | Solo estilos (checker OK); sin tocar áreas imprimibles; claro/oscuro |
+| 2.2 | Rediseño de las pantallas restantes con [`docs/GUIA_ESTILO.md`](GUIA_ESTILO.md): Base de datos (`TerminalDatabaseModal`, `PostgresAdminTab`), Escritorio remoto (`VncRemoteDesktop`, `RemoteControlWorkspace`), Auditoría (`AuditHistory`, `RouteAuditHistory`), `ProtectedRoutesManager`, `SyncDomainManager`, `ServerDataConfigCard`, `FarmaDeskDocsModal` y el aspecto base (sin Cristal) de `Sidebar`, una por PR | — | Solo estilos (checker OK); sin tocar áreas imprimibles; claro/oscuro |
 | 2.3 | Decidir si el **Mapa nuevo** pasa a ser el único (retirar el clásico) | 1.1 | Cajeros lo usan un turno sin echar nada de menos |
 
 ## Fase 3 — Deuda técnica · P2
