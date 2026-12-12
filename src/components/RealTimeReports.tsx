@@ -75,6 +75,7 @@ import {
   BranchLocation
 } from '../types';
 import { formatCurrency } from '../utils/billing';
+import { computePeakHourRanges } from '../utils/peakHours';
 import { getPaymentMethodMeta } from '../utils/paymentUtils';
 import { 
   computeAccountingSummary, 
@@ -881,7 +882,8 @@ export const RealTimeReports: React.FC<RealTimeReportsProps> = ({
     });
 
     const maxCount = Math.max(1, ...data.map((d) => d.total));
-    return { data, maxCount };
+    const peakRanges = computePeakHourRanges(data, 2);
+    return { data, maxCount, peakRanges };
   }, [filteredPaidTickets, activeTickets]);
 
   // Duration Distribution Analysis
@@ -2118,7 +2120,16 @@ export const RealTimeReports: React.FC<RealTimeReportsProps> = ({
               </div>
 
               <div className="mt-4 pt-4 border-t border-slate-200/70 dark:border-slate-800 text-[13px] text-slate-600 dark:text-slate-400 flex items-center justify-between">
-                <span>💡 Diagnóstico de Afluencia: Horas pico habituales <strong>08:00 - 10:00</strong> y <strong>16:00 - 18:30</strong></span>
+                <span>
+                  {hourlyActivity.peakRanges.length > 0 ? (
+                    <>
+                      💡 Diagnóstico de Afluencia: {hourlyActivity.peakRanges.length === 1 ? 'Hora pico' : 'Horas pico'} del periodo{' '}
+                      <strong>{hourlyActivity.peakRanges.join(' y ')}</strong>
+                    </>
+                  ) : (
+                    <>💡 Diagnóstico de Afluencia: Sin movimientos registrados en el periodo</>
+                  )}
+                </span>
                 <span className="tabular-nums text-[13px] text-slate-700 dark:text-slate-200">Total movimientos: {filteredPaidTickets.length + activeTickets.length}</span>
               </div>
             </div>
