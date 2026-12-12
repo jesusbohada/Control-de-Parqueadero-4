@@ -174,3 +174,21 @@ describe('calculateAgreementDiscount (convenios)', () => {
     assert.equal(r.discountAmount, 0);
   });
 });
+
+describe('calculateParkingFee — categorías personalizadas', () => {
+  test('tabla, mapa y cobro coinciden al pasar vehicleCategories', () => {
+    const rates = makeRates({ roundingMethod: 'next_hour' });
+    const categories = [
+      {
+        id: 'camioneta_xl',
+        name: 'Camioneta XL',
+        rate: { hourRate: 7000, minuteRate: 120, dayRate: 45000, gracePeriodMinutes: 5, minimumChargeMinutes: 15, lostTicketFee: 20000 },
+      } as any,
+    ];
+    const withoutCategories = calculateParkingFee(ENTRY, at(60), 'camioneta_xl' as any, rates);
+    const withCategories = calculateParkingFee(ENTRY, at(60), 'camioneta_xl' as any, rates, categories);
+
+    assert.equal(withoutCategories.totalAmount, 5400); // caía en tarifa SUV por el nombre "camioneta"
+    assert.equal(withCategories.totalAmount, 7000);    // usa tarifa de la categoría
+  });
+});
