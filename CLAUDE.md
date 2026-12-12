@@ -12,7 +12,7 @@ Sistema POS de parqueadero multi-sede. Responder siempre en español.
 ## Contexto esencial (resumen de AGENTS.md)
 
 - **Backend:** `server.ts` (Express + `pg`, arranque y middleware) + `server/` (`auth.ts`, `centralSync.ts`, `ws.ts`, `routes/*.ts` con `registerXRoutes(app, deps)`). Rutas nuevas en su módulo de `server/routes/`, no en `server.ts`. Puertos 3000 (LAN), 3001 (WAN), 9050 (FarmaDesk).
-- **Frontend:** React 19 + Vite 6 + Tailwind 4 en `src/`; entrada `src/App.tsx` (~5.9k líneas).
+- **Frontend:** React 19 + Vite 6 + Tailwind 4 en `src/`; entrada `src/App.tsx` (~6.0k líneas).
 - **BD:** PostgreSQL 16; `src/db.ts` usa `DATABASE_URL` y nunca cambia a otra base. Al probar servidores, verificar en el log a qué base conectó.
 - **Comandos:** `npm run dev`, `npm run verify` (debe pasar antes de cada commit), `npm run typecheck`, `npm test`, `npm run build`, `npx tsx scripts/check-style-only.ts <archivo.tsx>`, `npx tsx scripts/reset_user_password.ts`.
 - **Reglas clave:** no tocar `data/`, `backups/`, `global-config.json`, `.env`; archivos gigantes por grep + rangos (nunca `server.ts` ni `App.tsx` completos); un commit por cambio lógico (`feat(scope): ...`); rediseño visual solo con `className` (checker OK), sin quitar funciones ni tocar áreas imprimibles; seguridad según `server/auth.ts` (sesión Bearer, `requirePermission`, claves scrypt); nunca `exec` con strings interpolados. Detalle completo en `AGENTS.md`.

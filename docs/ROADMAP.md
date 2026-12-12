@@ -3,7 +3,7 @@
 Qué viene, en qué orden y cuándo está terminado cada punto. Lo ya hecho vive en la [bitácora](BITACORA.md).
 **Regla:** se LEE al planear. Cuando un punto se termina, se BORRA de aquí y se anota en el historial de la [bitácora](BITACORA.md), en el mismo commit. Al decidir algo nuevo, se agrega aquí con prioridad y criterio de terminado. Vale para cualquier persona o herramienta de IA (ver [`AGENTS.md`](../AGENTS.md)).
 
-_Última actualización: 2026-12-07_
+_Última actualización: 2026-12-12_
 
 Prioridad: **P0** urgente · **P1** importante · **P2** cuando haya espacio.
 
@@ -42,10 +42,10 @@ Regla: se rediseña la pantalla existente cambiando solo estilos (`scripts/check
 
 | # | Tarea | Depende de | Terminado cuando |
 |---|---|---|---|
-| 3.1 | Terminar de dividir `src/App.tsx` (~5.9k líneas) | 2.2 | Ningún archivo de `src/` supera ~1.5k líneas |
+| 3.1 | Terminar de dividir `src/App.tsx` (~6.0k líneas) | 2.2 | Ningún archivo de `src/` supera ~1.5k líneas |
 | 3.2 | Quitar las 101 variables locales sin uso | — | `tsc --noUnusedLocals` sin avisos |
 | 3.3 | Borrar `public/assets/farmadesk.exe` duplicado y la ruta fija de desarrollo en `server/routes/farmadesk.ts` | — | La ruta sale de configuración; el build no incluye el duplicado |
-| 3.4 | Actualizar los manuales de instalación con los cambios de noviembre | 0.2 | Los manuales describen sesiones, sync y `.env` actuales |
+| 3.4 | Actualizar los manuales de instalación con los cambios de noviembre y diciembre | 0.2 | Los manuales describen sesiones, sync, `.env` y POS de tienda actuales |
 
 ## Fase 4 — POS de productos e inventario · P1
 

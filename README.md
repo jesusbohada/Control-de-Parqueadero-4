@@ -144,13 +144,23 @@ Cualquier computador, tablet o terminal táctil conectado a la red Wi-Fi o cable
 * **Punto de Venta / Taquilla:** `http://localhost:3000` (o la IP del servidor)
 * **Ruta de Acceso Administrativo:** `http://localhost:3000/wolfzonepos`
 
-| Usuario | PIN Predeterminado | Rol | Alcance |
-| :--- | :---: | :--- | :--- |
-| **admin** | `1234` | Administrador | Control total, tarifas, reportes, usuarios y configuración. |
-| **supervisor** | `1234` | Supervisor | Apertura/cierre de turnos, cancelaciones y arqueos. |
-| **cajero1** | `1234` | Cajero / Operador | Ingreso de vehículos, cobro de tickets y cobro de mensualidades. |
+| Usuario | Rol | Alcance |
+| :--- | :--- | :--- |
+| **admin** | Maestro | Control total, tarifas, reportes, usuarios, base de datos, red y tienda. |
+| **supervisor** | Supervisor | Apertura/cierre de turnos, cancelaciones, arqueos y gestión de tienda (sin anulación de parqueo maestro/BD). |
+| **cajero** / **caja** | Cajero / Operador | Ingreso/salida de vehículos, cobro de tickets, mensualidades y venta de productos. |
 
-*(Nota: Los PINs y usuarios pueden ser modificados o ampliados desde el panel de **Configuración de Usuarios y Roles**)*.
+*(Por seguridad, las contraseñas de fábrica obligan a cambiarlas en el primer ingreso —mínimo 6 caracteres— y nunca se publican en la documentación. Para restablecer un acceso: `npx tsx scripts/reset_user_password.ts`.)*
+
+---
+
+## 📚 Documentación adicional
+
+* [`AGENTS.md`](AGENTS.md) — Arquitectura, comandos y reglas del repositorio.
+* [`docs/BITACORA.md`](docs/BITACORA.md) — Estado actual, historial de cambios, verificación y riesgos abiertos.
+* [`docs/ROADMAP.md`](docs/ROADMAP.md) — Tareas pendientes por fases (P0/P1/P2).
+* [`docs/DESPLIEGUE_SEGURIDAD_2026-11.md`](docs/DESPLIEGUE_SEGURIDAD_2026-11.md) — Guía de despliegue de la actualización de seguridad y del POS de tienda.
+* [`docs/GUIA_ESTILO.md`](docs/GUIA_ESTILO.md) — Guía visual "Taquilla Clara".
 
 ---
 
