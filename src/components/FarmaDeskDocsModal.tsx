@@ -175,24 +175,24 @@ export const FarmaDeskDocsModal: React.FC<FarmaDeskDocsModalProps> = ({
   const currentScript = scriptsData.find(s => s.id === selectedScriptId) || scriptsData[0];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl max-w-5xl w-full overflow-hidden flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/50 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="wz-surface bg-white dark:bg-slate-900 border border-slate-900/[0.06] dark:border-white/[0.07] rounded-[22px] shadow-[0_1px_2px_rgba(15,23,42,.08),0_24px_48px_-24px_rgba(15,23,42,.45)] dark:shadow-[0_24px_48px_-24px_rgba(0,0,0,.85)] max-w-5xl w-full overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="p-4 sm:px-6 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div className="px-6 pt-5 pb-4 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-blue-600/10 border border-blue-500/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-800 to-slate-950 text-white dark:from-slate-700 dark:to-slate-800 flex items-center justify-center shrink-0">
               <Monitor className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>🔵 FarmaDesk Pro</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 dark:bg-blue-500/15 dark:text-blue-200 border border-blue-200 dark:border-blue-500/30">
                     Farmanorte Edition
                   </span>
                 </h2>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-[13px] text-slate-600 dark:text-slate-400">
                 Solución de Escritorio Remoto Nativa en Rust con Aceleración Gráfica y Cifrado Ed25519
               </p>
             </div>
@@ -201,63 +201,63 @@ export const FarmaDeskDocsModal: React.FC<FarmaDeskDocsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 px-6 py-2.5 bg-slate-100/50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 overflow-x-auto text-xs font-bold">
+        <div className="px-6 py-3 bg-slate-50 dark:bg-slate-900/80 border-b border-slate-200/70 dark:border-slate-800 overflow-x-auto flex items-center gap-1.5 text-sm font-semibold">
           <button
             type="button"
             onClick={() => setActiveTab('scenarios')}
-            className={`px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 ${
+            className={`min-h-[44px] px-4 rounded-xl transition flex items-center gap-2 shrink-0 cursor-pointer ${
               activeTab === 'scenarios'
-                ? 'bg-blue-600 text-white shadow-xs font-black'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >
-            <Workflow className="w-3.5 h-3.5" />
+            <Workflow className="w-4 h-4" />
             <span>Guía de Conexión</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('directory')}
-            className={`px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 ${
+            className={`min-h-[44px] px-4 rounded-xl transition flex items-center gap-2 shrink-0 cursor-pointer ${
               activeTab === 'directory'
-                ? 'bg-blue-600 text-white shadow-xs font-black'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >
-            <FolderOpen className="w-3.5 h-3.5" />
+            <FolderOpen className="w-4 h-4" />
             <span>Binarios & Scripts</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('simulator')}
-            className={`px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 ${
+            className={`min-h-[44px] px-4 rounded-xl transition flex items-center gap-2 shrink-0 cursor-pointer ${
               activeTab === 'simulator'
-                ? 'bg-blue-600 text-white shadow-xs font-black'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >
-            <Terminal className="w-3.5 h-3.5" />
+            <Terminal className="w-4 h-4" />
             <span>Simulador de Conexión</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('architecture')}
-            className={`px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 ${
+            className={`min-h-[44px] px-4 rounded-xl transition flex items-center gap-2 shrink-0 cursor-pointer ${
               activeTab === 'architecture'
-                ? 'bg-blue-600 text-white shadow-xs font-black'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >
-            <Cpu className="w-3.5 h-3.5" />
+            <Cpu className="w-4 h-4" />
             <span>Arquitectura Rust</span>
           </button>
         </div>
@@ -267,74 +267,74 @@ export const FarmaDeskDocsModal: React.FC<FarmaDeskDocsModalProps> = ({
           {activeTab === 'scenarios' && (
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 space-y-2">
-                  <div className="flex items-center gap-2 text-blue-700 dark:text-blue-300 font-bold text-xs uppercase">
+                <div className="wz-tile p-4 rounded-2xl bg-blue-50 border border-blue-200 dark:bg-blue-500/10 dark:border-blue-500/30 space-y-2.5">
+                  <div className="flex items-center gap-2 text-blue-800 dark:text-blue-200 font-bold text-sm">
                     <Zap className="w-4 h-4" />
                     <span>Paso 1: Descargar FarmaDesk</span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                  <p className="text-[13px] text-slate-700 dark:text-slate-300">
                     Descargue el cliente oficial <code>farmadesk.exe</code> o ejecute <code>Iniciar-FarmaDesk.bat</code> en el equipo de la taquilla.
                   </p>
                   <a
                     href="/api/farmadesk/download/farmadesk.exe"
                     download="farmadesk.exe"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-xs"
+                    className="inline-flex min-h-[44px] items-center gap-2 px-4 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 hover:-translate-y-0.5 dark:from-blue-500 dark:to-blue-600 text-white text-sm font-semibold transition shadow-[0_10px_20px_-10px_rgba(29,78,216,.8)]"
                   >
-                    <Download className="w-3.5 h-3.5" />
+                    <Download className="w-4 h-4" />
                     <span>Descargar farmadesk.exe</span>
                   </a>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 space-y-2">
-                  <div className="flex items-center gap-2 text-cyan-700 dark:text-cyan-300 font-bold text-xs uppercase">
+                <div className="wz-tile p-4 rounded-2xl bg-sky-50 border border-sky-200 dark:bg-sky-500/10 dark:border-sky-500/30 space-y-2.5">
+                  <div className="flex items-center gap-2 text-sky-800 dark:text-sky-200 font-bold text-sm">
                     <Radio className="w-4 h-4" />
                     <span>Paso 2: Obtener ID y Contraseña</span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                  <p className="text-[13px] text-slate-700 dark:text-slate-300">
                     Al abrir FarmaDesk Pro, el cliente mostrará un ID numérico fijo de 9 dígitos (ej: <code>770 130 282</code>) y una clave de acceso seguro.
                   </p>
-                  <div className="text-[11px] font-mono px-2 py-1 rounded bg-white dark:bg-slate-950 border border-cyan-500/30 text-cyan-800 dark:text-cyan-300 font-bold">
+                  <div className="text-xs px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-500/30 text-sky-900 dark:text-sky-200 font-semibold">
                     ID Fijo Persistente por Hardware
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
-                  <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-bold text-xs uppercase">
+                <div className="wz-tile p-4 rounded-2xl bg-emerald-50 border border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/30 space-y-2.5">
+                  <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-200 font-bold text-sm">
                     <ShieldCheck className="w-4 h-4" />
                     <span>Paso 3: Conexión Bidireccional</span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                  <p className="text-[13px] text-slate-700 dark:text-slate-300">
                     Desde el visor central de WolfZone POS, ingrese las credenciales para tomar control total a 60 FPS con sincronización de portapapeles.
                   </p>
-                  <div className="text-[11px] font-mono px-2 py-1 rounded bg-white dark:bg-slate-950 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-bold">
+                  <div className="text-xs px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-500/30 text-emerald-900 dark:text-emerald-200 font-semibold">
                     Cifrado Ed25519 E2E
                   </div>
                 </div>
               </div>
 
               {/* Direct Fast Action Launcher */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between flex-wrap gap-4">
+              <div className="wz-tile p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between flex-wrap gap-4">
                 <div>
-                  <h4 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider">
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                     Lanzador Directo Local FarmaDesk Pro
                   </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-[13px] text-slate-600 dark:text-slate-400">
                     Inicie el cliente nativo instalado en este equipo o descargue el paquete portable:
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5 flex-wrap">
                   <a
                     href="/api/farmadesk/download/Iniciar-FarmaDesk.bat"
                     download="Iniciar-FarmaDesk.bat"
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition-all"
+                    className="min-h-[44px] flex items-center gap-2 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 dark:border-slate-600 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-100 text-sm font-semibold transition"
                   >
-                    <Download className="w-3.5 h-3.5" />
+                    <Download className="w-4 h-4" />
                     <span>Iniciar-FarmaDesk.bat</span>
                   </a>
                   <a
                     href="/api/farmadesk/download/farmadesk.exe"
                     download="farmadesk.exe"
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-xs"
+                    className="min-h-[44px] flex items-center gap-2 px-4 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 hover:-translate-y-0.5 dark:from-blue-500 dark:to-blue-600 text-white text-sm font-semibold transition shadow-[0_10px_20px_-10px_rgba(29,78,216,.8)]"
                   >
                     <Download className="w-4 h-4" />
                     <span>farmadesk.exe (7.2 MB)</span>
@@ -346,58 +346,58 @@ export const FarmaDeskDocsModal: React.FC<FarmaDeskDocsModalProps> = ({
 
           {activeTab === 'directory' && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="space-y-2">
-                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Archivos Disponibles</h4>
+              <div className="space-y-2.5">
+                <h4 className="text-[13px] font-medium text-slate-600 dark:text-slate-400">Archivos Disponibles</h4>
                 {scriptsData.map(script => (
                   <button
                     key={script.id}
                     type="button"
                     onClick={() => setSelectedScriptId(script.id)}
-                    className={`w-full text-left p-3 rounded-xl transition-all border ${
+                    className={`w-full min-h-[52px] text-left p-3.5 rounded-2xl transition border cursor-pointer ${
                       selectedScriptId === script.id
-                        ? 'bg-blue-500/10 border-blue-500 text-blue-900 dark:text-blue-200 shadow-xs'
-                        : 'bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        ? 'border-2 border-blue-700 bg-gradient-to-b from-blue-50 to-blue-100 text-blue-900 dark:border-blue-400 dark:from-blue-500/20 dark:to-blue-500/10 dark:text-blue-100'
+                        : 'wz-tile bg-white dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:-translate-y-px'
                     }`}
                   >
-                    <div className="font-bold text-xs">{script.name}</div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{script.categoryLabel}</div>
+                    <div className="font-semibold text-sm">{script.name}</div>
+                    <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">{script.categoryLabel}</div>
                   </button>
                 ))}
               </div>
 
               <div className="md:col-span-2 space-y-4">
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
-                  <div className="flex items-center justify-between">
+                <div className="wz-tile p-5 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3.5">
+                  <div className="flex items-center justify-between gap-3 flex-wrap">
                     <div>
-                      <h3 className="font-black text-sm text-slate-900 dark:text-white">{currentScript.name}</h3>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">
+                      <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">{currentScript.name}</h3>
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 dark:bg-blue-500/15 dark:text-blue-200 border border-blue-200 dark:border-blue-500/30">
                         {currentScript.orderBadge}
                       </span>
                     </div>
                     <a
                       href={currentScript.downloadUrl}
                       download={currentScript.name}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-xs"
+                      className="min-h-[44px] flex items-center gap-2 px-4 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 hover:-translate-y-0.5 dark:from-blue-500 dark:to-blue-600 text-white text-sm font-semibold transition shadow-[0_10px_20px_-10px_rgba(29,78,216,.8)]"
                     >
-                      <Download className="w-3.5 h-3.5" />
+                      <Download className="w-4 h-4" />
                       <span>Descargar</span>
                     </a>
                   </div>
 
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                     {currentScript.description}
                   </p>
 
                   <div className="relative">
-                    <pre className="p-3 rounded-xl bg-slate-900 text-slate-200 font-mono text-[11px] overflow-x-auto border border-slate-800">
+                    <pre className="p-4 rounded-2xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto border border-slate-800">
                       <code>{currentScript.codeSnippet}</code>
                     </pre>
                     <button
                       type="button"
                       onClick={() => handleCopyCode(currentScript.id, currentScript.codeSnippet)}
-                      className="absolute top-2 right-2 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs flex items-center gap-1"
+                      className="absolute top-2.5 right-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs flex items-center justify-center cursor-pointer"
                     >
-                      {copiedId === currentScript.id ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                      {copiedId === currentScript.id ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                     </button>
                   </div>
                 </div>
@@ -407,22 +407,22 @@ export const FarmaDeskDocsModal: React.FC<FarmaDeskDocsModalProps> = ({
 
           {activeTab === 'simulator' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <p className="text-xs text-slate-600 dark:text-slate-400">
+              <div className="flex items-center justify-between flex-wrap gap-3">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Prueba el handshake del cliente FarmaDesk Pro con el servidor central:
                 </p>
                 <button
                   type="button"
                   onClick={handleRunSimulation}
                   disabled={isSimulating}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+                  className="min-h-[44px] flex items-center gap-2 px-4 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 hover:-translate-y-0.5 dark:from-blue-500 dark:to-blue-600 text-white text-sm font-semibold transition shadow-[0_10px_20px_-10px_rgba(29,78,216,.8)] disabled:opacity-50 cursor-pointer"
                 >
-                  <Play className="w-3.5 h-3.5" />
+                  <Play className="w-4 h-4" />
                   <span>{isSimulating ? 'Verificando Handshake...' : 'Simular Ejecución'}</span>
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-950 font-mono text-xs text-cyan-400 border border-slate-800 space-y-1 min-h-[180px]">
+              <div className="p-4 rounded-2xl bg-slate-950 font-mono text-xs text-sky-300 border border-slate-800 space-y-1 min-h-[180px]">
                 {simConsoleOutput.map((line, idx) => (
                   <div key={idx} className="leading-relaxed">{line}</div>
                 ))}
@@ -432,38 +432,38 @@ export const FarmaDeskDocsModal: React.FC<FarmaDeskDocsModalProps> = ({
 
           {activeTab === 'architecture' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-                <h4 className="font-bold text-xs text-blue-700 dark:text-blue-300 uppercase">
+              <div className="wz-tile p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                <h4 className="font-bold text-sm text-blue-800 dark:text-blue-300">
                   Identidad Criptográfica Ed25519
                 </h4>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
                   A diferencia de soluciones que rotan contraseñas aleatorias que expiran, FarmaDesk Pro genera un par de llaves Ed25519 basado en el hardware de la máquina. El ID permanece constante e inmune a reinicios.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-                <h4 className="font-bold text-xs text-cyan-700 dark:text-cyan-300 uppercase">
+              <div className="wz-tile p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                <h4 className="font-bold text-sm text-sky-800 dark:text-sky-300">
                   Renderizado GDI a 60 FPS
                 </h4>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
                   Captura optimizada en memoria RAM con detección de regiones sucias (dirty rects). Solo se transmiten los píxeles que cambiaron, reduciendo el consumo de ancho de banda hasta en un 85%.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-                <h4 className="font-bold text-xs text-purple-700 dark:text-purple-300 uppercase">
+              <div className="wz-tile p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                <h4 className="font-bold text-sm text-slate-900 dark:text-white">
                   Servidor de Señalización en Rust (Puerto 9050)
                 </h4>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
                   El servidor de relay y rendezvous opera en el puerto 9050 con WebSocket <code>/ws</code> y ruta de diagnóstico <code>/health</code>. Se integra con el POS y permite atravesar routers NAT y firewalls corporativos.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-                <h4 className="font-bold text-xs text-emerald-700 dark:text-emerald-300 uppercase">
+              <div className="wz-tile p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                <h4 className="font-bold text-sm text-emerald-800 dark:text-emerald-300">
                   Instancia Única Garantizada (19060)
                 </h4>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
                   Evita que múltiples operadores abran duplicados accidentales mediante un socket de exclusión mutua en el puerto 19060. Si ya está abierto, el segundo intento simplemente enfoca la ventana existente.
                 </p>
               </div>
@@ -472,12 +472,12 @@ export const FarmaDeskDocsModal: React.FC<FarmaDeskDocsModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-          <span className="text-slate-500 font-mono">FarmaDesk Pro v1.3.0 • Puerto Señalización: 9050</span>
+        <div className="px-6 py-4 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs gap-3 flex-wrap">
+          <span className="text-slate-600 dark:text-slate-400 font-mono tabular-nums">FarmaDesk Pro v1.3.0 • Puerto Señalización: 9050</span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold text-slate-700 dark:text-slate-200 transition-colors"
+            className="min-h-[44px] px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-sm text-slate-800 dark:border-slate-600 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-100 transition cursor-pointer"
           >
             Cerrar Guía
           </button>
