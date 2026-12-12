@@ -73,7 +73,8 @@ POS de parqueadero multi-sede: entradas/salidas, cobro y tarifas, turnos y cierr
 | #36 | 2026-12-12 | `2e31d80` | **Docs — revisión y actualización:** bitácora, roadmap, README (usuarios de fábrica sin contraseñas en claro y sección de documentación), `AGENTS.md` y `CLAUDE.md` (`src/App.tsx` ~6.0k líneas) |
 | #37 | 2026-12-12 | `ab861a5` | **Patio — valor actual con categorías de vehículo (roadmap 1.3):** la tabla de vehículos activos de `OperationsView.tsx` ahora pasa `vehicleCategories` a `calculateParkingFee`, igual que el mapa y el cobro; prueba agregada en `tests/billing.test.ts` |
 | #38 | 2026-12-12 | `f9f8310` | **Reportes — horas pico reales (roadmap 1.5):** `computePeakHourRanges` (`src/utils/peakHours.ts`) calcula las horas pico a partir de `hourlyActivity.data` en `RealTimeReports.tsx` en lugar del texto fijo "08:00 - 10:00 y 16:00 - 18:30"; pruebas en `tests/peakHours.test.ts` |
-| #39 | 2026-12-12 | (al integrar) | **FarmaDesk — limpieza (roadmap 3.3):** eliminado el duplicado `public/assets/farmadesk.exe` (7,2 MB), actualizado el fallback de `Iniciar-FarmaDesk.bat` a `public\farmadesk.exe` y reemplazada la ruta fija de desarrollo en `server/routes/farmadesk.ts` por `FARMADESK_EXE_PATH` |
+| #39 | 2026-12-12 | `90f7203` | **FarmaDesk — limpieza (roadmap 3.3):** eliminado el duplicado `public/assets/farmadesk.exe` (7,2 MB), actualizado el fallback de `Iniciar-FarmaDesk.bat` a `public\farmadesk.exe` y reemplazada la ruta fija de desarrollo en `server/routes/farmadesk.ts` por `FARMADESK_EXE_PATH` |
+| #40 | 2026-12-12 | (al integrar) | **UI — `WebNotificationSettingsCard` (roadmap 2.2):** rediseño "Taquilla Clara" cambiando solo `className` (`check-style-only.ts` OK), claro/oscuro y superficies `wz-surface`/`wz-tile` |
 
 Patio: una sola pantalla (completa, con el diseño nuevo), con Cristal opcional. Mapa: selector Clásica/Nueva (clásica por defecto).
 
