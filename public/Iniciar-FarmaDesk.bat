@@ -66,9 +66,9 @@ echo [*] Iniciando cliente nativo FarmaDesk Pro...
 if exist "%~dp0farmadesk.exe" (
     start "" "%~dp0farmadesk.exe"
     echo [OK] FarmaDesk Pro ejecutado correctamente.
-) else if exist "%~dp0public\assets\farmadesk.exe" (
-    start "" "%~dp0public\assets\farmadesk.exe"
-    echo [OK] FarmaDesk Pro ejecutado desde public/assets.
+) else if exist "%~dp0public\farmadesk.exe" (
+    start "" "%~dp0public\farmadesk.exe"
+    echo [OK] FarmaDesk Pro ejecutado desde public.
 ) else (
     echo [!] No se encontro farmadesk.exe en el directorio actual.
     pause
